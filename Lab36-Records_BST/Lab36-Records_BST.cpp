@@ -11,7 +11,7 @@ void displayTreeMenu(IntBinaryTree BST);
 
 int main() {
 	
-	string file = "even.txt";
+	string file = "codes.txt";
 	IntBinaryTree tree;
 
     int size = 0;
@@ -115,7 +115,7 @@ int main_menu() {
     cout << "Records BST" << endl;
     cout << "[1] Insert Node" << endl << "[2] Search Node" << endl;
     cout << "[3] Delete Node" << endl << "[4] Modify Records" << endl;
-    cout << "[5 Display Tree" << endl << "[6] Quit" << endl;
+    cout << "[5] Display Tree" << endl << "[6] Quit" << endl;
 
     while (in < 1 || in > 6) {
         cout << "choice -->";
