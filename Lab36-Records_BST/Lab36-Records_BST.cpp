@@ -33,7 +33,7 @@ int main() {
     int input = 0;
     while (input != 6) {
 
-        input = main_menu();
+        input = main_menu(); 
 
         switch (input) {
         case 1: {
