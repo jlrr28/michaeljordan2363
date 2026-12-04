@@ -38,14 +38,15 @@ int main() {
 	cout << numOfData << " PIECES OF DATA ENTERED" << endl;
 
 
-	auto pair = hashTable.begin();
+
 	cout << HOWMANYTOPRINT << " pieces of data to be printed " << endl;
-	int x = 0;
-
+	auto pair = hashTable.begin();
 	for (int i = 0; i < HOWMANYTOPRINT; i++) {
-
-
-		
+		cout << "Key" << pair->first << " || Value:";
+		for (auto value : hashTable.at(pair->first)) {
+			cout << value << endl;
+		}
+		pair++;
 		
 	}
 
