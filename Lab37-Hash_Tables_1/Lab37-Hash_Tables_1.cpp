@@ -16,14 +16,15 @@ int gen_hash_index(string str) {
 	return aSum;
 }
 
+const int HOWMANYTOPRINT = 100;
 
 int main() {
 	
-	string file = "small.txt";
+	string file = "data.txt";
 	
 	map <int, list<string>> hashTable;
 
-	int dataSum = 0;
+	int numOfData = 0;
 	ifstream fin;
 	fin.open(file);
 	string in;
@@ -31,8 +32,8 @@ int main() {
 		while (fin >> in) {
 			
 			
-			hashTable.insert({ gen_hash_index(in),{in}});
-
+			hashTable.insert({ gen_hash_index(in),{ in  }  });
+			numOfData++;
 
 			//sum_ascii(in);
 			//cout << sum_ascii(in) << endl;
@@ -40,7 +41,7 @@ int main() {
 		}
 	}
 	fin.close();
-	cout << dataSum << endl;
+	cout << numOfData << " PIECES OF DATA ENTERED" << endl;
 
 	for (auto pair : hashTable) {
 		cout << "Key:" << pair.first << " || Value:";
@@ -49,9 +50,6 @@ int main() {
 		}
 	}
 
-	//string stringy = "abcde";
-	//sum_ascii(stringy);
-	//cout << "sum of " << stringy << " is:" << sum_ascii(stringy) << endl;
 	return 0;
 }
 /*
