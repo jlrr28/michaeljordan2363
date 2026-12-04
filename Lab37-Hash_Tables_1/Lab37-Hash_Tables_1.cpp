@@ -18,7 +18,7 @@ int sum_ascii(string str) {
 
 int main() {
 	
-	string file = "small.txt";
+	string file = "data.txt";
 	
 	char a = 'A';
 	cout << a << endl;
@@ -27,18 +27,19 @@ int main() {
 	cout << b << endl;
 	cout << (char)b << endl;
 	
-	ifstream fin(file);
+	int dataSum = 0;
+	ifstream fin;
 	fin.open(file);
 	string in;
 	if (fin.good()) {
 		while (fin >> in) {
-			sum_ascii(in);
-			cout << sum_ascii << endl;
+			//sum_ascii(in);
+			//cout << sum_ascii(in) << endl;
+			dataSum += sum_ascii(in);
 		}
-
 	}
 	fin.close();
-
+	cout << dataSum << endl;
 
 	string stringy = "abcde";
 	//sum_ascii(stringy);
