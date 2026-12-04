@@ -42,6 +42,13 @@ int main() {
 	fin.close();
 	cout << dataSum << endl;
 
+	for (auto pair : hashTable) {
+		cout << "Key:" << pair.first << " || Value:";
+		for (auto value : hashTable.at(pair.first)) {
+			cout << value << endl;
+		}
+	}
+
 	//string stringy = "abcde";
 	//sum_ascii(stringy);
 	//cout << "sum of " << stringy << " is:" << sum_ascii(stringy) << endl;
