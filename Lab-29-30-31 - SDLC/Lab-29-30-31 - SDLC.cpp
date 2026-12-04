@@ -14,7 +14,7 @@ using namespace std;
 //THIS IS THE BETA
 int rng1to3();
 int rng1to100();
-const int YEARS = 26, STARTYEAR = 2000, REGIONS = 3, STATES = 3, CITIES = 3;
+const int YEARS = 50, STARTYEAR = 2000, REGIONS = 3, STATES = 3, CITIES = 3;
 
 class City {
 private:
