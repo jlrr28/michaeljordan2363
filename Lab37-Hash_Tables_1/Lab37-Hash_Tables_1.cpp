@@ -5,7 +5,7 @@
 #include <fstream>
 using namespace std;
 
-int sum_ascii(string str) {
+int gen_hash_index(string str) {
 	int aSum = 0;
 	//cout << str << endl;
 	for (int i = 0; i < str.length(); i++) {
@@ -19,32 +19,32 @@ int sum_ascii(string str) {
 
 int main() {
 	
-	string file = "data.txt";
+	string file = "small.txt";
 	
-	char a = 'A';
-	cout << a << endl;
-	cout << (int)a << endl;
-	int b = 66;
-	cout << b << endl;
-	cout << (char)b << endl;
-	
+	map <int, list<string>> hashTable;
+
 	int dataSum = 0;
 	ifstream fin;
 	fin.open(file);
 	string in;
 	if (fin.good()) {
 		while (fin >> in) {
+			
+			
+			hashTable.insert({ gen_hash_index(in),{in}});
+
+
 			//sum_ascii(in);
 			//cout << sum_ascii(in) << endl;
-			dataSum += sum_ascii(in);
+			//dataSum += gen_hash_index(in);
 		}
 	}
 	fin.close();
 	cout << dataSum << endl;
 
-	string stringy = "abcde";
+	//string stringy = "abcde";
 	//sum_ascii(stringy);
-	cout << "sum of " << stringy << " is:" << sum_ascii(stringy) << endl;
+	//cout << "sum of " << stringy << " is:" << sum_ascii(stringy) << endl;
 	return 0;
 }
 /*
