@@ -1,9 +1,20 @@
 #include <iostream>
 #include <map>
+#include <string>
 
 using namespace std;
 
-
+int sum_ascii(string str) {
+	int aSum = 0;
+	cout << str << endl;
+	for (int i = 0; i < str.length(); i++) {
+		
+		cout << str.at(i) << endl;
+	
+	};
+	
+	return aSum;
+}
 
 
 int main() {
@@ -15,6 +26,8 @@ int main() {
 	cout << (char)b << endl;
 	return 0;
 	
+	string stringy = "abcde";
+	sum_ascii(stringy);
 
 }
 /*
