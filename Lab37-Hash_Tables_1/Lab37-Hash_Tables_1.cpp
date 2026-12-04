@@ -6,11 +6,10 @@ using namespace std;
 
 int sum_ascii(string str) {
 	int aSum = 0;
-	cout << str << endl;
+	//cout << str << endl;
 	for (int i = 0; i < str.length(); i++) {
-		
-		cout << str.at(i) << endl;
-	
+		//cout << (int)str.at(i) << endl;
+		aSum += (int)str.at(i);
 	};
 	
 	return aSum;
@@ -24,11 +23,12 @@ int main() {
 	int b = 66;
 	cout << b << endl;
 	cout << (char)b << endl;
-	return 0;
+
 	
 	string stringy = "abcde";
-	sum_ascii(stringy);
-
+	//sum_ascii(stringy);
+	cout << "sum of " << stringy << " is:" << sum_ascii(stringy) << endl;
+	return 0;
 }
 /*
 These targets are present in the dataset and can be used for testing:
