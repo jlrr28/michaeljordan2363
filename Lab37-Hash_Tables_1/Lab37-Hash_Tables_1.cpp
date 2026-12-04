@@ -1,7 +1,7 @@
 #include <iostream>
 #include <map>
 #include <string>
-
+#include <fstream>
 using namespace std;
 
 int sum_ascii(string str) {
@@ -17,14 +17,29 @@ int sum_ascii(string str) {
 
 
 int main() {
+	
+	string file = "small.txt";
+	
 	char a = 'A';
 	cout << a << endl;
 	cout << (int)a << endl;
 	int b = 66;
 	cout << b << endl;
 	cout << (char)b << endl;
-
 	
+	ifstream fin(file);
+	fin.open(file);
+	string in;
+	if (fin.good()) {
+		while (fin >> in) {
+			sum_ascii(in);
+			cout << sum_ascii << endl;
+		}
+
+	}
+	fin.close();
+
+
 	string stringy = "abcde";
 	//sum_ascii(stringy);
 	cout << "sum of " << stringy << " is:" << sum_ascii(stringy) << endl;
