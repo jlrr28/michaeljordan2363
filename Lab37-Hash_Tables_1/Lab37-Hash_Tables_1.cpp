@@ -30,29 +30,23 @@ int main() {
 	string in;
 	if (fin.good()) {
 		while (fin >> in) {
-			
-			
 			hashTable[gen_hash_index(in)].push_front(in);
 			numOfData++;
-
-			//sum_ascii(in);
-			//cout << sum_ascii(in) << endl;
-			//dataSum += gen_hash_index(in);
 		}
 	}
 	fin.close();
 	cout << numOfData << " PIECES OF DATA ENTERED" << endl;
 
 
-	auto pair = hashTable;
+	auto pair = hashTable.begin();
 	cout << HOWMANYTOPRINT << " pieces of data to be printed " << endl;
+	int x = 0;
+
 	for (int i = 0; i < HOWMANYTOPRINT; i++) {
 
 
-		for (auto value : hashTable.at(pair.first)) {
-			cout << value << endl;
-		}
-	
+		
+		
 	}
 
 
