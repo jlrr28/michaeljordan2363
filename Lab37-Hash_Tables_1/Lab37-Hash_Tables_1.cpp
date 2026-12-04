@@ -32,7 +32,7 @@ int main() {
 		while (fin >> in) {
 			
 			
-			hashTable.insert({ gen_hash_index(in),{ in  }  });
+			hashTable[gen_hash_index(in)].push_front(in);
 			numOfData++;
 
 			//sum_ascii(in);
@@ -43,12 +43,26 @@ int main() {
 	fin.close();
 	cout << numOfData << " PIECES OF DATA ENTERED" << endl;
 
+
+	auto pair = hashTable;
+	cout << HOWMANYTOPRINT << " pieces of data to be printed " << endl;
+	for (int i = 0; i < HOWMANYTOPRINT; i++) {
+
+
+		for (auto value : hashTable.at(pair.first)) {
+			cout << value << endl;
+		}
+	
+	}
+
+
+	/* PRINT EVERYTHING
 	for (auto pair : hashTable) {
 		cout << "Key:" << pair.first << " || Value:";
 		for (auto value : hashTable.at(pair.first)) {
 			cout << value << endl;
 		}
-	}
+	}*/
 
 	return 0;
 }
