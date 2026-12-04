@@ -37,28 +37,16 @@ int main() {
 	fin.close();
 	cout << numOfData << " PIECES OF DATA ENTERED" << endl;
 
-
-
 	cout << HOWMANYTOPRINT << " pieces of data to be printed " << endl;
-	auto pair = hashTable.begin();
-	for (int i = 0; i < HOWMANYTOPRINT; i++, pair++) {
-		cout << "Key" << pair->first << " || Value:";
-		auto value = pair->second.begin();
-		for (int x = 0; x < pair->second.size(); x++, value++) {
-			cout << *value << endl;
-		}
-		//pair++;
-		
-	}
-
-
-	/* PRINT EVERYTHING
+	int x = 0;
 	for (auto pair : hashTable) {
 		cout << "Key:" << pair.first << " || Value:";
 		for (auto value : hashTable.at(pair.first)) {
 			cout << value << endl;
+			x++;
 		}
-	}*/
+		if (x == HOWMANYTOPRINT) break;
+	}
 
 	return 0;
 }
