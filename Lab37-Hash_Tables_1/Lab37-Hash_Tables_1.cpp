@@ -42,6 +42,11 @@ void printHash(map <int, list<string>> hashT) {
 
 }
 
+string searchKey(map <int, list<string>> hashT) {
+
+
+
+};
 
 int main() {
 	
@@ -105,13 +110,12 @@ These targets are present in the dataset and can be used for testing:
 E1D2665B21EA
 */
 
-	int gen_hash_index(string str) {
-		int aSum = 0;
-		//cout << str << endl;
-		for (int i = 0; i < str.length(); i++) {
-			//cout << (int)str.at(i) << endl;
-			aSum += (int)str.at(i);
-		};
-
+int gen_hash_index(string str) {
+	int aSum = 0;
+	//cout << str << endl;
+	for (int i = 0; i < str.length(); i++) {
+		//cout << (int)str.at(i) << endl;
+		aSum += (int)str.at(i);
+	};
 		return aSum;
-	}
+}
