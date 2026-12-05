@@ -62,6 +62,19 @@ void searchKey(map <int, list<string>> hashT) {
 
 };
 
+void addKey(map <int, list<string>>& hashT) {
+
+	int j = 0;
+	for (auto pair : hashT) {
+		cout << pair.first << " | ";
+		j++;
+		if ((j/10)==j%10) cout << endl;
+	}
+
+
+
+}
+
 int main() {
 	
 	string file = "data.txt";
@@ -97,7 +110,7 @@ int main() {
 			break;
 		}
 		case 3: {//add
-
+			addKey(hashTable);
 			break;
 
 		}
