@@ -65,16 +65,24 @@ void searchKey(map <int, list<string>> hashT) {
 void addKey(map <int, list<string>>& hashT) {
 
 	int j = 0;
+	cout << "EXISTING KEYS" << endl;
 	for (auto pair : hashT) {
 		cout << pair.first << " | ";
 		j++;
-		cout << j << j % 10;
-		if ((j/10)==j%10) cout << endl;
-
+		if ((j%10)==0) cout << endl;
 	}
-
-
-
+	
+	int newKey = 0;
+	cout << "enter a new key" << endl;
+	cin >> newKey;
+	
+	auto it = hashT.find(newKey);
+	if (it != hashT.end()) 
+		cout << "Key " << newKey << " already exists" << endl;
+	else {
+		cout << "Adding key " << newKey << " into table." << endl;
+		
+	}
 }
 
 int main() {
