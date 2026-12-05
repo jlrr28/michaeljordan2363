@@ -50,7 +50,7 @@ void searchKey(map <int, list<string>> hashT) {
 
 	if (it != hashT.end()) {  // the iterator points to beyond the end of the map
 		cout << "Found key " << search << " , outputting contents." << endl;
-		for (auto value : hashT.at(search.first)) {
+		for (auto value : hashT.at(search)) {
 			cout << value << endl;
 			
 			//cout << x << endl;
