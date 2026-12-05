@@ -5,23 +5,67 @@
 #include <fstream>
 using namespace std;
 
-int gen_hash_index(string str) {
-	int aSum = 0;
-	//cout << str << endl;
-	for (int i = 0; i < str.length(); i++) {
-		//cout << (int)str.at(i) << endl;
-		aSum += (int)str.at(i);
-	};
-	
-	return aSum;
+const int HOWMANYTOPRINT = 100;
+
+int gen_hash_index(string str);
+
+int main_menu() {
+	int in = 0;
+	cout << endl;
+	cout << "Records BST" << endl;
+	cout << "[1] Display first 100" << endl << "[2] Search Key" << endl;
+	cout << "[3] Add Key" << endl << "[4] Remove a Key" << endl;
+	cout << "[5] Modify a Key" << endl << "[6] Quit" << endl;
+
+	while (in < 1 || in > 6) {
+		cout << "choice -->";
+		cin >> in;
+		if (in < 1 || in > 6)
+			cout << "Invalid input\n" << endl;
+	}
+
+	return in;
+};
+
+void printHash(map <int, list<string>> hashT) {
+	cout << HOWMANYTOPRINT << " pieces of data to be printed " << endl;
+	int x = 0;
+	for (auto pair : hashT) {
+		cout << "Key:" << pair.first << " || Value:";
+		for (auto value : hashT.at(pair.first)) {
+			cout << value << endl;
+			x++;
+			//cout << x << endl;
+		}
+		if (x == HOWMANYTOPRINT) break;
+	}
+
 }
 
-const int HOWMANYTOPRINT = 100;
+void searchKey(map <int, list<string>> hashT) {
+	int search = 0;
+	cout << "enter Key to search" << endl;
+	cin >> search;
+	auto it = hashT.find(search);
+
+	if (it != hashT.end()) {  // the iterator points to beyond the end of the map
+		cout << "Found key " << search << " , outputting contents." << endl;
+		int x = 0;
+		for (auto value : hashT.at(search)) {
+			cout << value << endl;
+			x++;
+		}
+		cout << x << " pieces of data in key " << search << endl;
+	}
+	else
+		cout << "Key " << search << " not found." << endl;
+
+};
 
 int main() {
 	
 	string file = "data.txt";
-	
+	 
 	map <int, list<string>> hashTable;
 
 	int numOfData = 0;
@@ -37,15 +81,37 @@ int main() {
 	fin.close();
 	cout << numOfData << " PIECES OF DATA ENTERED" << endl;
 
-	cout << HOWMANYTOPRINT << " pieces of data to be printed " << endl;
-	int x = 0;
-	for (auto pair : hashTable) {
-		cout << "Key:" << pair.first << " || Value:";
-		for (auto value : hashTable.at(pair.first)) {
-			cout << value << endl;
-			x++;
+    int input = 0;
+	while (input != 6) {
+
+		input = main_menu();
+
+		switch (input) {
+		case 1: {//print first 100
+			printHash(hashTable);
+			break;
+		case 2: {//search
+			searchKey(hashTable);
+			break;
 		}
-		if (x == HOWMANYTOPRINT) break;
+		case 3: {//add
+
+			break;
+
+		}
+		case 4: {//remove
+
+			break;
+
+		}
+		case 5://modify
+
+			break;
+		}
+		default: break;
+		
+		}
+
 	}
 
 	return 0;
@@ -57,3 +123,13 @@ These targets are present in the dataset and can be used for testing:
 666D109AA22E
 E1D2665B21EA
 */
+
+int gen_hash_index(string str) {
+	int aSum = 0;
+	//cout << str << endl;
+	for (int i = 0; i < str.length(); i++) {
+		//cout << (int)str.at(i) << endl;
+		aSum += (int)str.at(i);
+	};
+		return aSum;
+}
