@@ -5,25 +5,17 @@
 #include <fstream>
 using namespace std;
 
-int gen_hash_index(string str) {
-	int aSum = 0;
-	//cout << str << endl;
-	for (int i = 0; i < str.length(); i++) {
-		//cout << (int)str.at(i) << endl;
-		aSum += (int)str.at(i);
-	};
-	
-	return aSum;
-}
+const int HOWMANYTOPRINT = 100;
 
+int gen_hash_index(string str);
 
 int main_menu() {
 	int in = 0;
 	cout << endl;
 	cout << "Records BST" << endl;
-	cout << "[1] Insert Node" << endl << "[2] Search Node" << endl;
-	cout << "[3] Delete Node" << endl << "[4] Modify Records" << endl;
-	cout << "[5] Display Tree" << endl << "[6] Quit" << endl;
+	cout << "[1] Display first 100" << endl << "[2] Search Key" << endl;
+	cout << "[3] Add Key" << endl << "[4] Remove a Key" << endl;
+	cout << "[5] Modify a Key" << endl << "[6] Quit" << endl;
 
 	while (in < 1 || in > 6) {
 		cout << "choice -->";
@@ -35,8 +27,21 @@ int main_menu() {
 	return in;
 };
 
+void printHash(map <int, list<string>> hashT) {
+	cout << HOWMANYTOPRINT << " pieces of data to be printed " << endl;
+	int x = 0;
+	for (auto pair : hashT) {
+		cout << "Key:" << pair.first << " || Value:";
+		for (auto value : hashT.at(pair.first)) {
+			cout << value << endl;
+			x++;
+			cout << x << endl;
+		}
+		if (x == HOWMANYTOPRINT) break;
+	}
 
-const int HOWMANYTOPRINT = 100;
+}
+
 
 int main() {
 	
@@ -57,47 +62,35 @@ int main() {
 	fin.close();
 	cout << numOfData << " PIECES OF DATA ENTERED" << endl;
 
-	cout << HOWMANYTOPRINT << " pieces of data to be printed " << endl;
-	int x = 0;
-	for (auto pair : hashTable) {
-		cout << "Key:" << pair.first << " || Value:";
-		for (auto value : hashTable.at(pair.first)) {
-			cout << value << endl;
-			x++;
-			cout << x << endl;
-		}
-		if (x == HOWMANYTOPRINT) break;
-	}
-
     int input = 0;
 	while (input != 6) {
 
 		input = main_menu();
 
 		switch (input) {
-		case 1: {
-
+		case 1: {//print first 100
+			printHash(hashTable);
 			break;
-		case 2: {
+		case 2: {//search
 
 			break;
 		}
-		case 3: {//delete node
-
-			break;
-
-		}
-		case 4: {//modify node
+		case 3: {//add
 
 			break;
 
 		}
-		case 5://display tree
+		case 4: {//remove
 
 			break;
 
+		}
+		case 5://modify
+
+			break;
+		}
 		default: break;
-		}
+		
 		}
 
 	}
