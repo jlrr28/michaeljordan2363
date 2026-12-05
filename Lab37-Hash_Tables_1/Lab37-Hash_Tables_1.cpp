@@ -81,6 +81,8 @@ int main() {
 	fin.close();
 	cout << numOfData << " PIECES OF DATA ENTERED" << endl;
 
+
+
     int input = 0;
 	while (input != 6) {
 
