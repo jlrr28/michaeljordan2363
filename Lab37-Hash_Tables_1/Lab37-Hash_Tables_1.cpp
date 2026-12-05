@@ -68,7 +68,9 @@ void addKey(map <int, list<string>>& hashT) {
 	for (auto pair : hashT) {
 		cout << pair.first << " | ";
 		j++;
+		cout << j << j % 10;
 		if ((j/10)==j%10) cout << endl;
+
 	}
 
 
