@@ -21,7 +21,7 @@ const int HOWMANYTOPRINT = 100;
 int main() {
 	
 	string file = "data.txt";
-	
+	 
 	map <int, list<string>> hashTable;
 
 	int numOfData = 0;
