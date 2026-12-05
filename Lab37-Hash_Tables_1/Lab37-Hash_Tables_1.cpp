@@ -35,16 +35,30 @@ void printHash(map <int, list<string>> hashT) {
 		for (auto value : hashT.at(pair.first)) {
 			cout << value << endl;
 			x++;
-			cout << x << endl;
+			//cout << x << endl;
 		}
 		if (x == HOWMANYTOPRINT) break;
 	}
 
 }
 
-string searchKey(map <int, list<string>> hashT) {
+void searchKey(map <int, list<string>> hashT) {
+	int search = 0;
+	cout << "enter Key to search" << endl;
+	cin >> search;
+	auto it = hashT.find(search);
 
+	if (it != hashT.end()) {  // the iterator points to beyond the end of the map
+		cout << "Found key " << search << " , outputting contents." << endl;
+		for (auto value : hashT.at(search.first)) {
+			cout << value << endl;
+			
+			//cout << x << endl;
+		}
 
+	}
+	else
+		cout << "Key " << search << " not found." << endl;
 
 };
 
@@ -77,7 +91,7 @@ int main() {
 			printHash(hashTable);
 			break;
 		case 2: {//search
-
+			searchKey(hashTable);
 			break;
 		}
 		case 3: {//add
