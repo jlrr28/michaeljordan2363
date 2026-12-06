@@ -9,6 +9,18 @@ const int HOWMANYTOPRINT = 100;
 
 int gen_hash_index(string str);
 
+int print3Column(list<string> p) {
+	int x = 0;
+	int j = 0;
+	for (auto value : p) {
+		cout << value << " | ";
+		j++;
+		if ((j % 3) == 0) { j = 1, cout << "\n"; }
+		//cout << x << endl;
+	}
+	return x;
+}
+
 int main_menu() {
 	int in = 0;
 	cout << endl;
@@ -30,18 +42,9 @@ int main_menu() {
 void printHash(map <int, list<string>> hashT) {
 	cout << HOWMANYTOPRINT << " pieces of data to be printed " << endl;
 	int x = 0;
-	int j = 3;
+	int j = 0;
 	for (auto pair : hashT) {
-		cout << "Key:" << pair.first << " || Data:\n";
-		for (auto value : hashT.at(pair.first)) {
-			cout << value << " | ";
-			x++;
-			j++;
-			if ((j % 3) == 0) { j = 1, cout << "\n"; }
-
-			//cout << x << endl;
-		}
-		cout << "\n";
+		x+= print3Column(hashT.at(pair.first));
 		if (x == HOWMANYTOPRINT) break;
 	}
 }
@@ -55,9 +58,11 @@ void searchKey(map <int, list<string>> hashT) {
 	if (it != hashT.end()) {  // the iterator points to beyond the end of the map
 		cout << "Found key " << search << " , outputting contents." << endl;
 		int x = 0;
+		int j = 0;
 		for (auto value : hashT.at(search)) {
-			cout << value << endl;
-			x++;
+			cout << value << " | ";
+			x++; j++;
+			if ((j % 3) == 0) { j = 1, cout << "\n"; }
 		}
 		cout << x << " pieces of data in key " << search << endl;
 	}
