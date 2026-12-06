@@ -23,6 +23,18 @@ int print3Column(list<string> p) {
 	return x;
 } 
 
+void printAllKeys(map <int, list<string>> hashT) {
+	int j = 0;
+	cout << "|| EXISTING KEYS ||" << endl;
+	for (auto pair : hashT) {
+		cout << pair.first << " | ";
+		j++;
+		if ((j % 10) == 0) cout << endl;
+	}
+}
+
+int countDataInKey();
+
 int main_menu() {
 	int in = 0;
 	cout << endl;
@@ -58,7 +70,7 @@ void searchKey(map <int, list<string>> hashT) {
 	cin >> search;
 	auto it = hashT.find(search);
 
-	if (it != hashT.end()) {  // the iterator points to beyond the end of the map
+	if (it != hashT.end()) {
 		cout << "Found key " << search << " , outputting contents." << endl;
 		int x = 0;
 		x += print3Column(hashT.at(search));
@@ -70,15 +82,9 @@ void searchKey(map <int, list<string>> hashT) {
 };
 
 void addKey(map <int, list<string>>& hashT) {
-
-	int j = 0;
-	cout << "|| EXISTING KEYS ||" << endl;
-	for (auto pair : hashT) {
-		cout << pair.first << " | ";
-		j++;
-		if ((j%10)==0) cout << endl;
-	}
 	
+	printAllKeys(hashT);
+
 	int newKey = 0;
 	cout << endl << "enter a new key" << endl;
 	cin >> newKey;
@@ -94,13 +100,7 @@ void addKey(map <int, list<string>>& hashT) {
 
 void removeKey(map <int, list<string>>& hashT) {
 
-	int j = 0;
-	cout << "|| EXISTING KEYS ||" << endl;
-	for (auto pair : hashT) {
-		cout << pair.first << " | ";
-		j++;
-		if ((j % 10) == 0) cout << endl;
-	}
+	printAllKeys(hashT);
 
 	int newKey = 0;
 	cout << endl << "enter a key to delete" << endl;
@@ -115,6 +115,26 @@ void removeKey(map <int, list<string>>& hashT) {
 	else 
 		cout << "Key " << newKey << " not found" << endl;
 	
+}
+
+void modifyKey(map <int, list<string>>& hashT) {
+
+	printAllKeys(hashT);
+
+	int search = 0;
+	cout << "enter Key to modify" << endl;
+	cin >> search;
+	auto it = hashT.find(search);
+
+	if (it != hashT.end()) { 
+		cout << "Found key " << search << " , outputting contents." << endl;
+		int x = 0;
+		x += print3Column(hashT.at(search));
+		cout << x << " pieces of data in key " << search << endl;
+	}
+	else
+		cout << "Key " << search << " not found." << endl;
+
 }
 
 int main() {
