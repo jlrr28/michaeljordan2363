@@ -110,7 +110,7 @@ void removeKey(map <int, list<string>>& hashT) {
 	if (it != hashT.end()){
 		cout << "Removing " << newKey << " and it's " << print3Column(hashT.at(newKey))
 		<< " pieces of data from table ." << endl;
-	//hashT.remove(newKey);
+		hashT.erase(newKey);
 	}
 	else 
 		cout << "Key " << newKey << " not found" << endl;
