@@ -127,10 +127,22 @@ void modifyKey(map <int, list<string>>& hashT) {
 	auto it = hashT.find(search);
 
 	if (it != hashT.end()) { 
-		cout << "Found key " << search << " , outputting contents." << endl;
-		int x = 0;
-		x += print3Column(hashT.at(search));
-		cout << x << " pieces of data in key " << search << endl;
+		//adding new data like this would invalidate the point of a hashtable so I won't 
+		// code this in
+		int x = print3Column(hashT.at(search));
+		cout << "Key: " << search << " has " << x << 
+		" pieces of data, how would you like to modify it?: " << endl;
+		cout << "[1] PopFront\n" << "[2] PopBack\n";
+		cout << "[3] Delete Data\n" << "[4] Clear\n";
+
+
+
+		//popback
+		//popfront
+		//delete
+		//clear
+
+
 	}
 	else
 		cout << "Key " << search << " not found." << endl;
