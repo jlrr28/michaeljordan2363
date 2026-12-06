@@ -65,7 +65,7 @@ void searchKey(map <int, list<string>> hashT) {
 void addKey(map <int, list<string>>& hashT) {
 
 	int j = 0;
-	cout << "EXISTING KEYS" << endl;
+	cout << "|| EXISTING KEYS ||" << endl;
 	for (auto pair : hashT) {
 		cout << pair.first << " | ";
 		j++;
@@ -73,7 +73,7 @@ void addKey(map <int, list<string>>& hashT) {
 	}
 	
 	int newKey = 0;
-	cout << "enter a new key" << endl;
+	cout << endl << "enter a new key" << endl;
 	cin >> newKey;
 	
 	auto it = hashT.find(newKey);
@@ -81,7 +81,7 @@ void addKey(map <int, list<string>>& hashT) {
 		cout << "Key " << newKey << " already exists" << endl;
 	else {
 		cout << "Adding key " << newKey << " into table." << endl;
-		
+		hashT.insert({ newKey, {} });
 	} 
 }
 
