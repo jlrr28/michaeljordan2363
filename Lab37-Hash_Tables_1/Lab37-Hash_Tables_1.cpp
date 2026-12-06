@@ -16,9 +16,10 @@ int print3Column(list<string> p) {
 		cout << value << " | ";
 		j++;
 		x++;
-		if ((j % 3) == 0) { j = 1, cout << "\n"; }
+		if ((j % 3) == 0) { j = 0, cout << "\n"; }
 		//cout << x << endl;
 	}
+	cout << endl;
 	return x;
 } 
 
@@ -45,6 +46,7 @@ void printHash(map <int, list<string>> hashT) {
 	int x = 0;
 	int j = 0;
 	for (auto pair : hashT) {
+		cout << "Key: " << pair.first << endl;
 		x+= print3Column(hashT.at(pair.first));
 		if (x == HOWMANYTOPRINT) break;
 	}
@@ -61,9 +63,7 @@ void searchKey(map <int, list<string>> hashT) {
 		int x = 0;
 		int j = 0;
 		for (auto value : hashT.at(search)) {
-			cout << value << " | ";
-			x++; j++;
-			if ((j % 3) == 0) { j = 1, cout << "\n"; }
+			x += print3Column(hashT.at(search));
 		}
 		cout << x << " pieces of data in key " << search << endl;
 	}
@@ -113,8 +113,8 @@ void removeKey(map <int, list<string>>& hashT) {
 	if (it != hashT.end())
 		cout << "Key " << newKey << " not found" << endl;
 	else {
-		cout << "Adding key " << newKey << " into table." << endl;
-		hashT.insert({ newKey, {} });
+		cout << "Removing " << newKey << " from table." << endl;
+		//hashT.remove(newKey);
 	}
 }
 
