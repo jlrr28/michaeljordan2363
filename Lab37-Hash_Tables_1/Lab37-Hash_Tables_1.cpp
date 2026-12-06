@@ -30,16 +30,20 @@ int main_menu() {
 void printHash(map <int, list<string>> hashT) {
 	cout << HOWMANYTOPRINT << " pieces of data to be printed " << endl;
 	int x = 0;
+	int j = 3;
 	for (auto pair : hashT) {
-		cout << "Key:" << pair.first << " || Value:";
+		cout << "Key:" << pair.first << " || Data:\n";
 		for (auto value : hashT.at(pair.first)) {
-			cout << value << endl;
+			cout << value << " | ";
 			x++;
+			j++;
+			if ((j % 3) == 0) { j = 1, cout << "\n"; }
+
 			//cout << x << endl;
 		}
+		cout << "\n";
 		if (x == HOWMANYTOPRINT) break;
 	}
-
 }
 
 void searchKey(map <int, list<string>> hashT) {
@@ -85,6 +89,29 @@ void addKey(map <int, list<string>>& hashT) {
 	} 
 }
 
+void removeKey(map <int, list<string>>& hashT) {
+
+	int j = 0;
+	cout << "|| EXISTING KEYS ||" << endl;
+	for (auto pair : hashT) {
+		cout << pair.first << " | ";
+		j++;
+		if ((j % 10) == 0) cout << endl;
+	}
+
+	int newKey = 0;
+	cout << endl << "enter a key to delete" << endl;
+	cin >> newKey;
+
+	auto it = hashT.find(newKey);
+	if (it != hashT.end())
+		cout << "Key " << newKey << " not found" << endl;
+	else {
+		cout << "Adding key " << newKey << " into table." << endl;
+		hashT.insert({ newKey, {} });
+	}
+}
+
 int main() {
 	
 	string file = "data.txt";
@@ -125,7 +152,7 @@ int main() {
 
 		}
 		case 4: {//remove
-
+			removeKey(hashTable);
 			break;
 
 		}
