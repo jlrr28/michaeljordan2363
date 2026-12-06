@@ -31,6 +31,7 @@ void printAllKeys(map <int, list<string>> hashT) {
 		j++;
 		if ((j % 10) == 0) cout << endl;
 	}
+	cout << endl;
 }
 
 int countDataInKey();
@@ -114,7 +115,6 @@ void removeKey(map <int, list<string>>& hashT) {
 	}
 	else 
 		cout << "Key " << newKey << " not found" << endl;
-	
 }
 
 void modifyKey(map <int, list<string>>& hashT) {
@@ -129,19 +129,49 @@ void modifyKey(map <int, list<string>>& hashT) {
 	if (it != hashT.end()) { 
 		//adding new data like this would invalidate the point of a hashtable so I won't 
 		// code this in
-		int x = print3Column(hashT.at(search));
+		//int x = print3Column(hashT.at(search));
+		list<string>& keyList = hashT.at(search);
+		int x = print3Column(keyList);
+		
 		cout << "Key: " << search << " has " << x << 
 		" pieces of data, how would you like to modify it?: " << endl;
 		cout << "[1] PopFront\n" << "[2] PopBack\n";
 		cout << "[3] Delete Data\n" << "[4] Clear\n";
 
+		int in = 0;
+		while (in < 1 || in > 4) {
+			cout << "choice -->";
+			cin >> in;
+			if (in < 1 || in > 4)
+				cout << "Invalid input\n" << endl;
+		}
 
 
-		//popback
-		//popfront
-		//delete
-		//clear
+		switch (in) {
+		case 1: {//popFront
+			cout << "Deleting " << keyList.front() << " from key " << search << endl;
+			keyList.pop_front();
+			break;
+		case 2: {//popBack
+			cout << "Deleting " << keyList.back() << " from key " << search << endl;
+			keyList.pop_back();
+			break;
+		}
+		case 3: {//delete
+			
+			break;
 
+		}
+		case 4: {//clear
+			keyList.clear();
+			break;
+
+		}
+		default: break;
+
+		}
+
+		}
 
 	}
 	else
@@ -194,7 +224,7 @@ int main() {
 
 		}
 		case 5://modify
-
+			modifyKey(hashTable);
 			break;
 		}
 		default: break;
