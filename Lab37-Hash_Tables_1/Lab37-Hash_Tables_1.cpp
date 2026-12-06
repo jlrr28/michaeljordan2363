@@ -105,15 +105,16 @@ void removeKey(map <int, list<string>>& hashT) {
 	int newKey = 0;
 	cout << endl << "enter a key to delete" << endl;
 	cin >> newKey;
-
 	auto it = hashT.find(newKey);
-	if (it != hashT.end())
-		cout << "Key " << newKey << " not found" << endl;
-	else {
-		cout << "Removing " << newKey << " and it's " << print3Column(hashT.at(newKey)) 
+
+	if (it != hashT.end()){
+		cout << "Removing " << newKey << " and it's " << print3Column(hashT.at(newKey))
 		<< " pieces of data from table ." << endl;
-		//hashT.remove(newKey);
+	//hashT.remove(newKey);
 	}
+	else 
+		cout << "Key " << newKey << " not found" << endl;
+	
 }
 
 int main() {
