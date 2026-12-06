@@ -82,7 +82,7 @@ void addKey(map <int, list<string>>& hashT) {
 	else {
 		cout << "Adding key " << newKey << " into table." << endl;
 		
-	}
+	} 
 }
 
 int main() {
