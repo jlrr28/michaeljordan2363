@@ -15,11 +15,12 @@ int print3Column(list<string> p) {
 	for (auto value : p) {
 		cout << value << " | ";
 		j++;
+		x++;
 		if ((j % 3) == 0) { j = 1, cout << "\n"; }
 		//cout << x << endl;
 	}
 	return x;
-}
+} 
 
 int main_menu() {
 	int in = 0;
