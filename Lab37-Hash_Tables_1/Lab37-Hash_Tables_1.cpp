@@ -61,10 +61,7 @@ void searchKey(map <int, list<string>> hashT) {
 	if (it != hashT.end()) {  // the iterator points to beyond the end of the map
 		cout << "Found key " << search << " , outputting contents." << endl;
 		int x = 0;
-		int j = 0;
-		for (auto value : hashT.at(search)) {
-			x += print3Column(hashT.at(search));
-		}
+		x += print3Column(hashT.at(search));
 		cout << x << " pieces of data in key " << search << endl;
 	}
 	else
@@ -113,7 +110,8 @@ void removeKey(map <int, list<string>>& hashT) {
 	if (it != hashT.end())
 		cout << "Key " << newKey << " not found" << endl;
 	else {
-		cout << "Removing " << newKey << " from table." << endl;
+		cout << "Removing " << newKey << " and it's " << print3Column(hashT.at(newKey)) 
+		<< " pieces of data from table ." << endl;
 		//hashT.remove(newKey);
 	}
 }
