@@ -16,8 +16,7 @@ int print3Column(list<string> p) {
 		cout << value << " | ";
 		j++;
 		x++;
-		if ((j % 3) == 0) { j = 0, cout << "\n"; }
-		//cout << x << endl;
+		if ((j % 5) == 0) { j = 0, cout << "\n"; }
 	}
 	cout << endl;
 	return x;
@@ -34,7 +33,12 @@ void printAllKeys(map <int, list<string>> hashT) {
 	cout << endl;
 }
 
-int countDataInKey();
+int countDataInKey(list<string> p) {
+	int x = 0;
+	for (auto value : p) x++;
+	cout << endl;
+	return x;
+}
 
 int main_menu() {
 	int in = 0;
@@ -110,7 +114,7 @@ void removeKey(map <int, list<string>>& hashT) {
 	auto it = hashT.find(newKey);
 
 	if (it != hashT.end()){
-		cout << "Removing " << newKey << " and it's " << print3Column(hashT.at(newKey))
+		cout << "Removing key " << newKey << " and it's " << countDataInKey(hashT.at(newKey))
 		<< " pieces of data from table ." << endl;
 		hashT.erase(newKey);
 	}
@@ -183,9 +187,9 @@ void modifyKey(map <int, list<string>>& hashT) {
 }
 
 int main() {
-	
+
 	string file = "data.txt";
-	 
+
 	map <int, list<string>> hashTable;
 
 	int numOfData = 0;
@@ -201,7 +205,7 @@ int main() {
 	fin.close();
 	cout << numOfData << " PIECES OF DATA ENTERED" << endl;
 
-    int input = 0;
+	int input = 0;
 	while (input != 7) {
 
 		input = main_menu();
@@ -217,7 +221,6 @@ int main() {
 		case 3: {//add
 			addKey(hashTable);
 			break;
-
 		}
 		case 4: {//remove
 			removeKey(hashTable);
@@ -228,12 +231,21 @@ int main() {
 			modifyKey(hashTable);
 			break;
 		}
-		case 7:
-		default: break;
-		
+		case 6: {
+			printAllKeys(hashTable);
+			break;
 		}
+		default: break;
+
+
+		}
+			  return 0;
+		}
+
+
 	}
-	return 0;
+
+
 }
 /*
 These targets are present in the dataset and can be used for testing:
