@@ -42,12 +42,13 @@ int main_menu() {
 	cout << "Records BST" << endl;
 	cout << "[1] Display first 100" << endl << "[2] Search Key" << endl;
 	cout << "[3] Add Key" << endl << "[4] Remove a Key" << endl;
-	cout << "[5] Modify a Key" << endl << "[6] Quit" << endl;
+	cout << "[5] Modify a Key" << endl << "[6] Show all Keys" << endl;
+	cout << "[7] Quit" << endl;
 
-	while (in < 1 || in > 6) {
+	while (in < 1 || in > 7) {
 		cout << "choice -->";
 		cin >> in;
-		if (in < 1 || in > 6)
+		if (in < 1 || in > 7)
 			cout << "Invalid input\n" << endl;
 	}
 
@@ -146,7 +147,6 @@ void modifyKey(map <int, list<string>>& hashT) {
 				cout << "Invalid input\n" << endl;
 		}
 
-
 		switch (in) {
 		case 1: {//popFront
 			cout << "Deleting " << keyList.front() << " from key " << search << endl;
@@ -162,9 +162,8 @@ void modifyKey(map <int, list<string>>& hashT) {
 			string deleteData;
 			cout << "Enter piece of data to delete: ";
 			getline(cin, deleteData);
-			auto it = keylist.
-
-
+			//auto it = keylist.
+			keyList.remove(deleteData);
 			break;
 		}
 		case 4: {//clear
@@ -175,7 +174,6 @@ void modifyKey(map <int, list<string>>& hashT) {
 		default: break;
 
 		}
-
 		}
 
 	}
@@ -203,10 +201,8 @@ int main() {
 	fin.close();
 	cout << numOfData << " PIECES OF DATA ENTERED" << endl;
 
-
-
     int input = 0;
-	while (input != 6) {
+	while (input != 7) {
 
 		input = main_menu();
 
@@ -228,16 +224,15 @@ int main() {
 			break;
 
 		}
-		case 5://modify
+		case 5: {//modify
 			modifyKey(hashTable);
 			break;
 		}
+		case 7:
 		default: break;
 		
 		}
-
 	}
-
 	return 0;
 }
 /*
