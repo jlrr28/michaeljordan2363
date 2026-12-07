@@ -36,7 +36,6 @@ void printAllKeys(map <int, list<string>> hashT) {
 int countDataInKey(list<string> p) {
 	int x = 0;
 	for (auto value : p) x++;
-	cout << endl;
 	return x;
 }
 
