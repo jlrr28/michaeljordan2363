@@ -127,9 +127,9 @@ void modifyKey(map <int, list<string>>& hashT) {
 	auto it = hashT.find(search);
 
 	if (it != hashT.end()) { 
-		//adding new data like this would invalidate the point of a hashtable so I won't 
-		// code this in
-		//int x = print3Column(hashT.at(search));
+		//Since data is entered based on the key that is generated from the piece of data,
+		// I don't think it's a good idea to skip that step, since that ivalidates the point of
+		// a hash table. So I will only put in delete operations and not insertion operations.
 		list<string>& keyList = hashT.at(search);
 		int x = print3Column(keyList);
 		
@@ -158,14 +158,19 @@ void modifyKey(map <int, list<string>>& hashT) {
 			break;
 		}
 		case 3: {//delete
-			
-			break;
+			cin.ignore();
+			string deleteData;
+			cout << "Enter piece of data to delete: ";
+			getline(cin, deleteData);
+			auto it = keylist.
 
+
+			break;
 		}
 		case 4: {//clear
+			cout << x << " pieces of data cleared from key " << search << endl;
 			keyList.clear();
 			break;
-
 		}
 		default: break;
 
