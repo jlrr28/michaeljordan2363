@@ -53,7 +53,11 @@ public:
 
 		auto gm = Games.at(0);
 		cout << "Data from first game " << endl;
-		cout << " oppTeam: " << gm.oppTeam << " played?:" << gm.playedInGame << " "
+		cout << "oppTeam: " << gm.oppTeam << " played?:" << gm.playedInGame << " MIN:"
+		<< gm.MIN << " PTS:" << gm.PTS << " FG:" << gm.madeFGoal << "/" << gm.attemptFGoal
+		<< " 3PTS:" << gm.made3PTS << "/" << gm.attempt3PTS << " FT:" << gm.madeFT << "/"
+		<< gm.attemptFT << " REB:" << gm.REB << " AST:" << gm.AST << " STL:" << gm.STL <<
+		" BLK:" << gm.BLK << " TO:" << gm.TO << " PF:" << gm.PF << endl;
 
 	}
 
@@ -66,5 +70,9 @@ int main()
 	Game game1;
 	player1.insertGame(game1);
 	player1.print();
+
+	
+
+
 }
 
