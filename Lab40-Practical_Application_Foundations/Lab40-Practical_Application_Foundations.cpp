@@ -38,10 +38,10 @@ struct Game {
 	REB = 999; AST = 999; STL = 999; BLK = 999; TO = 999; PF = 999; } 
 	Game(bool WL, string oppT, bool pG, int m, int p, int mFG, int aFG, int m3PTS,
 	int a3PTS, int mFT, int aFT, int r, int a, int s, int b, int t, int pF) {
-		winLoss = WL; oppTeam = oppT; playedInGame = pG; MIN = m; PTS = p; madeFGoal = mFG;
-		attemptFGoal = aFG; made3PTS = m3PTS; attempt3PTS = a3PTS;
+	winLoss = WL; oppTeam = oppT; playedInGame = pG; MIN = m; PTS = p; madeFGoal = mFG;
+	attemptFGoal = aFG; made3PTS = m3PTS; attempt3PTS = a3PTS; madeFT = mFT; attemptFT = aFT;
+	REB = r; AST = a; STL = s; BLK = b; TO = t; PF = pF;
 	}
-	
 };
 
 class Player {
@@ -95,9 +95,7 @@ int main()
 		for (int i = 0; i < playerFiles.size(); i++) {
 			
 			cout << "Opening " << playerFiles.at(0) << endl;
-			
-			Game tempGame;
-			
+						
 			string abreviation;
 			getline(fin, abreviation);
 			string teamName;
@@ -108,6 +106,7 @@ int main()
 			string playerName;
 			getline(fin, playerName);
 			cout << playerName << endl;
+			//fin.ignore();
 			int age;
 			fin >> age;
 			int playerNum;
@@ -117,43 +116,49 @@ int main()
 			
 			bool winLoss;
 			fin >> winLoss;
-
-
+			//cout << winLoss << endl;
+			fin.ignore();
 			string oppTeam;
-			getline(fin, tempGame.oppTeam);
-			tempGame.oppTeam = oppTeam;
-			cout << tempGame.oppTeam << endl;
+			getline(fin, oppTeam);
+			cout << oppTeam << endl;
 			
-
+			bool played;
+			fin >> played;
 			int MIN;
 			fin >> MIN;
-			tempGame.MIN = MIN;
-			cout << tempGame.MIN << endl;
-			//int PTS;
-			fin >> tempGame.PTS;
-			cout << tempGame.PTS << endl;
-			//int mFG;
-			fin >> tempGame.madeFGoal;
-			//int aFG;
-			fin >> tempGame.attemptFGoal;
-			//int m3PTS;
-			fin >> tempGame.made3PTS;
-			//int a3PTS;
-			fin >> tempGame.attempt3PTS;
-			//int mFT;
-			fin >> tempGame.madeFT;
-			//int aFT;
-			fin >> tempGame.attemptFT;
-			fin >> tempGame.REB;
-			fin >> tempGame.STL;
-			fin >> tempGame.BLK;
-			fin >> tempGame.TO;
-			fin >> tempGame.PF;
+			int PTS;
+			fin >> PTS;
 			
+			int mFG;
+			fin >> mFG;
+			int aFG;
+			fin >> aFG;
+			int m3PTS;
+			fin >> m3PTS;
+			int a3PTS;
+			fin >> a3PTS;
+			int mFT;
+			fin >> mFT;
+			int aFT;
+			fin >> aFT;
+
+			int REB;
+			fin >> REB;
+			int STL;
+			fin >> STL;
+			int BLK;
+			fin >> BLK;
+			int TO;
+			fin >> TO;
+			int PF;
+			fin >> PF;
+
 			fin.ignore();
 
-			tempPlayer.insertGame(tempGame);
-			tempPlayer.print();
+			Game tempGame(winLoss,oppTeam,played,MIN,PTS,mFG,aFG,m3PTS,a3PTS,mFT,aFT,REB,STL,BLK,TO,PF);
+
+			//tempPlayer.insertGame(tempGame);
+			//tempPlayer.print();
 
 
 			//City temp(state, name, pop, popRate);
