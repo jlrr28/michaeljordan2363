@@ -32,11 +32,15 @@ struct Game {
 	int BLK;
 	int TO;
 	int PF;
-	
-	Game() {winLoss = 0; oppTeam = "N/A"; playedInGame = 0; MIN = 0; PTS = 0; madeFGoal = 0;
-	attemptFGoal = 0; made3PTS = 0; attempt3PTS = 0; madeFT = 0; attemptFT = 0;
-	REB = 0; AST = 0; STL = 0; BLK = 0; TO = 0; PF = 0; }
-
+	//Doing 999 instead of 0 to make it more obovious something went wrong
+	Game() {winLoss = 0; oppTeam = "N/A"; playedInGame = 0; MIN = 999; PTS = 999; madeFGoal = 99;
+	attemptFGoal = 999; made3PTS = 99; attempt3PTS = 999; madeFT = 99; attemptFT = 99;
+	REB = 999; AST = 999; STL = 999; BLK = 999; TO = 999; PF = 999; } 
+	Game(bool WL, string oppT, bool pG, int m, int p, int mFG, int aFG, int m3PTS,
+	int a3PTS, int mFT, int aFT, int r, int a, int s, int b, int t, int pF) {
+		winLoss = WL; oppTeam = oppT; playedInGame = pG; MIN = m; PTS = p; madeFGoal = mFG
+		
+	}
 	
 };
 
