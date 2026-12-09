@@ -10,7 +10,7 @@
 #include <fstream>
 using namespace std;
 
-const int GAMESMEASURED = 2;
+const int GAMESMEASURED = 1;
 
 //Choosing to name some of my variables to mirror the way stats are traditionally displayed,
 //rather than name them based on normal coding convention, hope you are good with that
@@ -99,7 +99,7 @@ int main()
 			string teamName;
 			getline(fin, teamName);
 			
-			array<string, 2> tempArray {abreviation, teamName};
+			array<string, 2> tempArray = {abreviation, teamName};
 			
 			string playerName;
 			getline(fin, playerName);
@@ -108,11 +108,11 @@ int main()
 			fin >> age;
 			int playerNum;
 			fin >> playerNum;
-			Player tempPlayer(tempArray, playerName);
-			
+			Player tempPlayer(tempArray, playerName, age, playerNum);
 			
 			bool winLoss;
 			fin >> winLoss;
+			
 			string oppTeam;
 			getline(fin, tempGame.oppTeam);
 			
@@ -145,8 +145,8 @@ int main()
 			
 			fin.ignore();
 
-			//tempPlayer.insertGame(tempGame);
-			//tempPlayer.print();
+			tempPlayer.insertGame(tempGame);
+			tempPlayer.print();
 
 
 			//City temp(state, name, pop, popRate);
