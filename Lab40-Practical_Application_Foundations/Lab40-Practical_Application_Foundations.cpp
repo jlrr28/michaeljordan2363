@@ -69,11 +69,18 @@ int menuInput(int i);
 
 int main()
 {
+	vector<string> playerFiles = { "VWembanyama.txt", "SCastle.txt"};
+
 	Player player1;
 
 	Game game1;
 	player1.insertGame(game1);
 	player1.print();
+	
+
+	
+	
+	
 	int input = 0;
 	while (input != 7) {
 
