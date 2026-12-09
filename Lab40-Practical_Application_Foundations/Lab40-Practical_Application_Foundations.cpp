@@ -36,6 +36,8 @@ struct Game {
 	Game() {winLoss = 0; oppTeam = "N/A"; playedInGame = 0; MIN = 0; PTS = 0; madeFGoal = 0;
 	attemptFGoal = 0; made3PTS = 0; attempt3PTS = 0; madeFT = 0; attemptFT = 0;
 	REB = 0; AST = 0; STL = 0; BLK = 0; TO = 0; PF = 0; }
+
+	
 };
 
 class Player {
@@ -47,8 +49,13 @@ private:
 	vector<Game> Games;
 
 public:
+	//constructors
 	Player() { team = { "NOT", "No Team" }; name = "Nobody"; age = 999; playerNum = 100; }
-	 
+	Player(array<string, 2> t, string n, int a, int pN) { team = t; name = n; age = a;  };
+	// Set/Get
+
+
+
 	void insertGame(Game g) { Games.push_back(g); }
 
 	void print() {
@@ -79,11 +86,11 @@ int main()
 	//player1.print();
 	
 	ifstream fin;
-	fin.open(playerFiles.at(0));
+	fin.open("VWembanyama.txt");
 	if (fin.good()) {
 		for (int i = 0; i < playerFiles.size(); i++) {
 			
-			cout << "Openning " << playerFiles.at(0) << endl;
+			cout << "Opening " << playerFiles.at(0) << endl;
 			
 			Player tempPlayer;
 			Game tempGame;
@@ -94,6 +101,7 @@ int main()
 			getline(fin, teamName);
 			string playerName;
 			getline(fin, playerName);
+			cout << playerName << endl;
 			int age;
 			fin >> age;
 			int playerNum;
@@ -102,10 +110,11 @@ int main()
 			fin >> winLoss;
 			string oppTeam;
 			getline(fin, tempGame.oppTeam);
+			cout << tempGame.oppTeam << endl;
 			int MIN;
 			fin >> MIN;
-			
-			cout << tempGame.MIN;
+			tempGame.MIN = MIN;
+			cout << tempGame.MIN << endl;
 			//int PTS;
 			fin >> tempGame.PTS;
 			//int mFG;
