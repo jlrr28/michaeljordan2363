@@ -10,8 +10,23 @@
 #include <fstream>
 using namespace std;
 
+//Choosing to name some of my variables to mirror the way stats are usually displayed,
+//rather than name them based on normal coding convention, hope you are good with that
 struct Game {
-
+	string oppTeam;
+	bool playedInGame;
+	int MIN;
+	int PTS;
+	int madeFG;
+	int attemptFG;
+	int made3PTS;
+	int attemptFT;
+	int REB;
+	int AST;
+	int STL;
+	int BLK;
+	int TO;
+	int PF;
 };
 
 class Player {
@@ -27,12 +42,19 @@ public:
 
 	void insertGame(Game g) { Games.push_back(g); }
 
+	void print() {
+		cout << team[0] << " " << name << " age " << age << endl;
 
+
+
+	}
 
 };
 
 int main()
 {
-	std::cout << "Hello World!\n";
+	Player player1;
+
+
 }
 
