@@ -51,7 +51,7 @@ private:
 public:
 	//constructors
 	Player() { team = { "NOT", "No Team" }; name = "Nobody"; age = 999; playerNum = 100; }
-	Player(array<string, 2> t, string n, int a, int pN) { team = t; name = n; age = a;  };
+	Player(array<string, 2> t, string n, int a, int pN) { team = t; name = n; age = a;  playerNum = pN; }
 	// Set/Get
 
 
@@ -59,7 +59,7 @@ public:
 	void insertGame(Game g) { Games.push_back(g); }
 
 	void print() {
-		cout << team[0] << " " << name << " age " << age << " #" << playerNum << endl;
+		cout << team[0] << " "  << team[1] << " " << name << " age " << age << " #" << playerNum << endl;
 
 		auto gm = Games.at(0);
 		cout << "Data from first game " << endl;
@@ -92,13 +92,15 @@ int main()
 			
 			cout << "Opening " << playerFiles.at(0) << endl;
 			
-			Player tempPlayer;
 			Game tempGame;
 			
 			string abreviation;
 			getline(fin, abreviation);
 			string teamName;
 			getline(fin, teamName);
+			
+			array<string, 2> tempArray {abreviation, teamName};
+			
 			string playerName;
 			getline(fin, playerName);
 			cout << playerName << endl;
@@ -106,17 +108,23 @@ int main()
 			fin >> age;
 			int playerNum;
 			fin >> playerNum;
+			Player tempPlayer(tempArray, playerName);
+			
+			
 			bool winLoss;
 			fin >> winLoss;
 			string oppTeam;
 			getline(fin, tempGame.oppTeam);
+			
 			cout << tempGame.oppTeam << endl;
+			
 			int MIN;
 			fin >> MIN;
 			tempGame.MIN = MIN;
 			cout << tempGame.MIN << endl;
 			//int PTS;
 			fin >> tempGame.PTS;
+			cout << tempGame.PTS << endl;
 			//int mFG;
 			fin >> tempGame.madeFGoal;
 			//int aFG;
@@ -137,8 +145,8 @@ int main()
 			
 			fin.ignore();
 
-			tempPlayer.insertGame(tempGame);
-			tempPlayer.print();
+			//tempPlayer.insertGame(tempGame);
+			//tempPlayer.print();
 
 
 			//City temp(state, name, pop, popRate);
