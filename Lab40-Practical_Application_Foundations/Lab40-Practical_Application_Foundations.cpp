@@ -38,8 +38,8 @@ struct Game {
 	REB = 999; AST = 999; STL = 999; BLK = 999; TO = 999; PF = 999; } 
 	Game(bool WL, string oppT, bool pG, int m, int p, int mFG, int aFG, int m3PTS,
 	int a3PTS, int mFT, int aFT, int r, int a, int s, int b, int t, int pF) {
-		winLoss = WL; oppTeam = oppT; playedInGame = pG; MIN = m; PTS = p; madeFGoal = mFG
-		
+		winLoss = WL; oppTeam = oppT; playedInGame = pG; MIN = m; PTS = p; madeFGoal = mFG;
+		attemptFGoal = aFG; made3PTS = m3PTS; attempt3PTS = a3PTS;
 	}
 	
 };
