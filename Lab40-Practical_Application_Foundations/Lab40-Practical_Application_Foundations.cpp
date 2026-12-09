@@ -10,6 +10,8 @@
 #include <fstream>
 using namespace std;
 
+const int GAMESMEASURED = 2;
+
 //Choosing to name some of my variables to mirror the way stats are traditionally displayed,
 //rather than name them based on normal coding convention, hope you are good with that
 struct Game {
@@ -72,45 +74,41 @@ int main()
 	Game game1;
 	player1.insertGame(game1);
 	player1.print();
-	input - 0;
+	int input = 0;
 	while (input != 7) {
 
 		input = menuInput(7);
 
 		switch (input) {
-		case 1: {
-
+		case 1: 
+			//Search Player -> player menu
 			break;
-		case 2: {
-
+		case 2: 
+			//Pick 2 players to compre
 			break;
-		}
-		case 3: {//add
-
+		
+		case 3: 
+			//Leaderboard -> Leaderboard menu
 			break;
-		}
-		case 4: {//remove
-			
+		
+		case 4: 
+			//Print team roster
 			break;
-
-		}
-		case 5: {
-
+		
+		case 5: 
+			//
 			break;
-		}
-		case 6: {
-
+		
+		case 6: 
+			//
 			break;
-		}
+		
 		default: break;
 
-
 		}
-			  return 0;
-		}
-
-
 	}
+
+	return 0;
 
 }
 
