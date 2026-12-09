@@ -10,15 +10,15 @@
 #include <fstream>
 using namespace std;
 
-//Choosing to name some of my variables to mirror the way stats are usually displayed,
+//Choosing to name some of my variables to mirror the way stats are traditionally displayed,
 //rather than name them based on normal coding convention, hope you are good with that
 struct Game {
 	string oppTeam;
 	bool playedInGame;
 	int MIN;
 	int PTS;
-	int madeFG;
-	int attemptFG;
+	int madeFGoal;
+	int attemptFGoal;
 	int made3PTS;
 	int attempt3PTS;
 	int madeFT;
@@ -30,9 +30,9 @@ struct Game {
 	int TO;
 	int PF;
 	
-	Game() { oppTeam = "N/A"; playedInGame = 0; MIN = 0; PTS = 0; madeFG = 0; 
-	attemptFG = 0; made3PTS = 0; attempt3PTS;
-	}
+	Game() { oppTeam = "N/A"; playedInGame = 0; MIN = 0; PTS = 0; madeFGoal = 0; 
+	attemptFGoal = 0; made3PTS = 0; attempt3PTS = 0; madeFT = 0; attemptFT = 0;
+	REB = 0; AST = 0; STL = 0; BLK = 0; TO = 0; PF = 0; }
 };
 
 class Player {
@@ -51,7 +51,9 @@ public:
 	void print() {
 		cout << team[0] << " " << name << " age " << age << " #" << playerNum << endl;
 
-
+		auto gm = Games.at(0);
+		cout << "Data from first game " << endl;
+		cout << " oppTeam: " << gm.oppTeam << " played?:" << gm.playedInGame << " "
 
 	}
 
@@ -60,9 +62,9 @@ public:
 int main()
 {
 	Player player1;
-	player1.print();
-	Game game1;
-	
 
+	Game game1;
+	player1.insertGame(game1);
+	player1.print();
 }
 
