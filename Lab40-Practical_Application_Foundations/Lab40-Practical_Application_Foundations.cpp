@@ -77,7 +77,54 @@ int main()
 	player1.insertGame(game1);
 	player1.print();
 	
+	ifstream fin;
+	fin.open(playerFiles.at(0));
+	if (fin.good()) {
+		for (int i = 0; i < playerFiles.size(); i++) {
+			Player tempPlayer;
+			game 
+			
+			string abreviation;
+			getline(fin, abreviation);
+			string teamName;
+			getline(fin, teamName);
+			string playerName;
+			getline(fin, playerName);
+			int age;
+			fin >> age;
+			int playerNum;
+			fin >> playerNum;
+			bool winLoss;
+			fin >> winLoss;
+			string oppTeam;
+			getline(fin, oppTeam);
+			int MIN;
+			fin >> MIN;
+			int PTS;
+			fin >> PTS;
+			int mFG;
+			fin >> mFG;
+			int aFG;
+			fin >> aFG;
+			int m3PTS;
+			fin >> m3PTS;
+			int a3PTS;
+			fin >> a3PTS;
+			int mFT;
+			fin >> mFT;
+			int aFT;
+			fin >> aFT;
+			
+			
+			fin.ignore();
 
+			//City temp(state, name, pop, popRate);
+
+			//rM[r][i].push_back(temp);
+			
+		}
+	}
+	fin.close();
 	
 	
 	
