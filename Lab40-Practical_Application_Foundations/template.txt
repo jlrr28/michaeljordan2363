@@ -1,0 +1,21 @@
+SAS
+San Antonio Spurs
+Name
+Age
+Player#
+win/loss
+oppTeam
+p y/n
+MIN
+PTS
+mFG
+aFG
+m3PTS
+a3PTS
+mFT
+aFT
+REB
+STL
+BLK
+TO
+PF

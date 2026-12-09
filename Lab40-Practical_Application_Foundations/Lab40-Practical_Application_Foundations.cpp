@@ -47,7 +47,7 @@ private:
 
 public:
 	Player() { team = { "NOT", "No Team" }; name = "Nobody"; age = 999; playerNum = 100; }
-
+	 
 	void insertGame(Game g) { Games.push_back(g); }
 
 	void print() {
