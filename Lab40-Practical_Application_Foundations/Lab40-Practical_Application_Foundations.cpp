@@ -36,6 +36,7 @@ struct Game {
 	Game() {winLoss = 0; oppTeam = "N/A"; playedInGame = 0; MIN = 999; PTS = 999; madeFGoal = 99;
 	attemptFGoal = 999; made3PTS = 99; attempt3PTS = 999; madeFT = 99; attemptFT = 99;
 	REB = 999; AST = 999; STL = 999; BLK = 999; TO = 999; PF = 999; } 
+	
 	Game(bool WL, string oppT, bool pG, int m, int p, int mFG, int aFG, int m3PTS,
 	int a3PTS, int mFT, int aFT, int r, int a, int s, int b, int t, int pF) {
 	winLoss = WL; oppTeam = oppT; playedInGame = pG; MIN = m; PTS = p; madeFGoal = mFG;
@@ -83,9 +84,9 @@ int main()
 {
 	vector<string> playerFiles = { "VWembanyama.txt", "SCastle.txt"};
 
-	Player player1;
+	//Player player1;
 
-	Game game1;
+	//Game game1;
 	//player1.insertGame(game1);
 	//player1.print();
 	
@@ -133,10 +134,12 @@ int main()
 			fin >> mFG;
 			int aFG;
 			fin >> aFG;
+			
 			int m3PTS;
 			fin >> m3PTS;
 			int a3PTS;
 			fin >> a3PTS;
+			
 			int mFT;
 			fin >> mFT;
 			int aFT;
@@ -144,6 +147,8 @@ int main()
 
 			int REB;
 			fin >> REB;
+			int AST;
+			fin >> AST;
 			int STL;
 			fin >> STL;
 			int BLK;
@@ -155,10 +160,17 @@ int main()
 
 			fin.ignore();
 
-			Game tempGame(winLoss,oppTeam,played,MIN,PTS,mFG,aFG,m3PTS,a3PTS,mFT,aFT,REB,STL,BLK,TO,PF);
+			Game tempGame(winLoss,oppTeam,played,MIN,PTS,mFG,aFG,m3PTS,a3PTS,mFT,aFT,REB,AST,STL,BLK,TO,PF);
 
-			//tempPlayer.insertGame(tempGame);
-			//tempPlayer.print();
+			//Game(bool WL, string oppT, bool pG, int m, int p, int mFG, int aFG, int m3PTS,
+			//	int a3PTS, int mFT, int aFT, int r, int a, int s, int b, int t, int pF) {
+			//	winLoss = WL; oppTeam = oppT; playedInGame = pG; MIN = m; PTS = p; madeFGoal = mFG;
+			//	attemptFGoal = aFG; made3PTS = m3PTS; attempt3PTS = a3PTS; madeFT = mFT; attemptFT = aFT;
+			//	REB = r; AST = a; STL = s; BLK = b; TO = t; PF = pF;
+			//}
+
+			tempPlayer.insertGame(tempGame);
+			tempPlayer.print();
 
 
 			//City temp(state, name, pop, popRate);
