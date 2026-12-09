@@ -109,15 +109,18 @@ int main()
 			int playerNum;
 			fin >> playerNum;
 			Player tempPlayer(tempArray, playerName, age, playerNum);
+			//fin.ignore();
 			
 			bool winLoss;
 			fin >> winLoss;
-			
+
+
 			string oppTeam;
 			getline(fin, tempGame.oppTeam);
-			
+			tempGame.oppTeam = oppTeam;
 			cout << tempGame.oppTeam << endl;
 			
+
 			int MIN;
 			fin >> MIN;
 			tempGame.MIN = MIN;
