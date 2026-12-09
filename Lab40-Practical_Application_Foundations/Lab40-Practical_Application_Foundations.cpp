@@ -10,7 +10,7 @@
 #include <fstream>
 using namespace std;
 
-const int GAMESMEASURED = 1;
+const int GAMESMEASURED = 2;
 
 //Choosing to name some of my variables to mirror the way stats are traditionally displayed,
 //rather than name them based on normal coding convention, hope you are good with that
@@ -66,14 +66,15 @@ public:
 	void print() {
 		cout << team[0] << " "  << team[1] << " " << name << " age " << age << " #" << playerNum << endl;
 
-		auto gm = Games.at(0);
-		cout << "Data from first game " << endl;
-		cout << "oppTeam: " << gm.oppTeam << " played?:" << gm.playedInGame << " MIN:"
-		<< gm.MIN << " PTS:" << gm.PTS << " FG:" << gm.madeFGoal << "/" << gm.attemptFGoal
-		<< " 3PTS:" << gm.made3PTS << "/" << gm.attempt3PTS << " FT:" << gm.madeFT << "/"
-		<< gm.attemptFT << " REB:" << gm.REB << " AST:" << gm.AST << " STL:" << gm.STL <<
-		" BLK:" << gm.BLK << " TO:" << gm.TO << " PF:" << gm.PF << endl;
-
+		for (int i = 0; i < GAMESMEASURED ; i++) {
+			auto gm = Games.at(i);
+			cout << "Data from game #" << i << endl;
+			cout << "oppTeam: " << gm.oppTeam << " played?:" << gm.playedInGame << " MIN:"
+			<< gm.MIN << " PTS:" << gm.PTS << " FG:" << gm.madeFGoal << "/" << gm.attemptFGoal
+			<< " 3PTS:" << gm.made3PTS << "/" << gm.attempt3PTS << " FT:" << gm.madeFT << "/"
+			<< gm.attemptFT << " REB:" << gm.REB << " AST:" << gm.AST << " STL:" << gm.STL <<
+			" BLK:" << gm.BLK << " TO:" << gm.TO << " PF:" << gm.PF << endl;
+		}
 	}
 
 };
@@ -115,61 +116,58 @@ int main()
 			Player tempPlayer(tempArray, playerName, age, playerNum);
 			//fin.ignore();
 			
-			bool winLoss;
-			fin >> winLoss;
-			//cout << winLoss << endl;
-			fin.ignore();
-			string oppTeam;
-			getline(fin, oppTeam);
-			cout << oppTeam << endl;
-			
-			bool played;
-			fin >> played;
-			int MIN;
-			fin >> MIN;
-			int PTS;
-			fin >> PTS;
-			
-			int mFG;
-			fin >> mFG;
-			int aFG;
-			fin >> aFG;
-			
-			int m3PTS;
-			fin >> m3PTS;
-			int a3PTS;
-			fin >> a3PTS;
-			
-			int mFT;
-			fin >> mFT;
-			int aFT;
-			fin >> aFT;
+			for (int j = 0; j < GAMESMEASURED ; j++) {
+				bool winLoss;
+				fin >> winLoss;
+				//cout << winLoss << endl;
+				fin.ignore();
+				string oppTeam;
+				getline(fin, oppTeam);
+				cout << oppTeam << endl;
 
-			int REB;
-			fin >> REB;
-			int AST;
-			fin >> AST;
-			int STL;
-			fin >> STL;
-			int BLK;
-			fin >> BLK;
-			int TO;
-			fin >> TO;
-			int PF;
-			fin >> PF;
+				bool played;
+				fin >> played;
+				int MIN;
+				fin >> MIN;
+				int PTS;
+				fin >> PTS;
 
-			fin.ignore();
+				int mFG;
+				fin >> mFG;
+				int aFG;
+				fin >> aFG;
 
-			Game tempGame(winLoss,oppTeam,played,MIN,PTS,mFG,aFG,m3PTS,a3PTS,mFT,aFT,REB,AST,STL,BLK,TO,PF);
+				int m3PTS;
+				fin >> m3PTS;
+				int a3PTS;
+				fin >> a3PTS;
 
-			//Game(bool WL, string oppT, bool pG, int m, int p, int mFG, int aFG, int m3PTS,
-			//	int a3PTS, int mFT, int aFT, int r, int a, int s, int b, int t, int pF) {
-			//	winLoss = WL; oppTeam = oppT; playedInGame = pG; MIN = m; PTS = p; madeFGoal = mFG;
-			//	attemptFGoal = aFG; made3PTS = m3PTS; attempt3PTS = a3PTS; madeFT = mFT; attemptFT = aFT;
-			//	REB = r; AST = a; STL = s; BLK = b; TO = t; PF = pF;
-			//}
+				int mFT;
+				fin >> mFT;
+				int aFT;
+				fin >> aFT;
 
-			tempPlayer.insertGame(tempGame);
+				int REB;
+				fin >> REB;
+				int AST;
+				fin >> AST;
+				int STL;
+				fin >> STL;
+				int BLK;
+				fin >> BLK;
+				int TO;
+				fin >> TO;
+				int PF;
+				fin >> PF;
+
+				fin.ignore();
+
+				Game tempGame(winLoss, oppTeam, played, MIN, PTS, mFG, aFG, m3PTS, a3PTS, mFT, aFT, REB, AST, STL, BLK, TO, PF);
+				tempPlayer.insertGame(tempGame);
+			}
+
+
+
 			tempPlayer.print();
 
 
