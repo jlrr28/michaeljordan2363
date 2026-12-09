@@ -94,8 +94,6 @@ int main()
 	ifstream fin;
 	fin.open("VWembanyama.txt");
 	if (fin.good()) {
-		for (int i = 0; i < playerFiles.size(); i++) {
-			
 			cout << "Opening " << playerFiles.at(0) << endl;
 						
 			string abreviation;
@@ -165,17 +163,8 @@ int main()
 				Game tempGame(winLoss, oppTeam, played, MIN, PTS, mFG, aFG, m3PTS, a3PTS, mFT, aFT, REB, AST, STL, BLK, TO, PF);
 				tempPlayer.insertGame(tempGame);
 			}
-
-
-
 			tempPlayer.print();
-
-
-			//City temp(state, name, pop, popRate);
-
-			//rM[r][i].push_back(temp);
 			
-		}
 	}
 	fin.close();
 	
