@@ -15,6 +15,7 @@ const int GAMESMEASURED = 2;
 //Choosing to name some of my variables to mirror the way stats are traditionally displayed,
 //rather than name them based on normal coding convention, hope you are good with that
 struct Game {
+	bool winLoss;
 	string oppTeam;
 	bool playedInGame;
 	int MIN;
@@ -32,7 +33,7 @@ struct Game {
 	int TO;
 	int PF;
 	
-	Game() { oppTeam = "N/A"; playedInGame = 0; MIN = 0; PTS = 0; madeFGoal = 0; 
+	Game() {winLoss = 0; oppTeam = "N/A"; playedInGame = 0; MIN = 0; PTS = 0; madeFGoal = 0;
 	attemptFGoal = 0; made3PTS = 0; attempt3PTS = 0; madeFT = 0; attemptFT = 0;
 	REB = 0; AST = 0; STL = 0; BLK = 0; TO = 0; PF = 0; }
 };
@@ -74,15 +75,18 @@ int main()
 	Player player1;
 
 	Game game1;
-	player1.insertGame(game1);
-	player1.print();
+	//player1.insertGame(game1);
+	//player1.print();
 	
 	ifstream fin;
 	fin.open(playerFiles.at(0));
 	if (fin.good()) {
 		for (int i = 0; i < playerFiles.size(); i++) {
+			
+			cout << "Openning " << playerFiles.at(0) << endl;
+			
 			Player tempPlayer;
-			game 
+			Game tempGame;
 			
 			string abreviation;
 			getline(fin, abreviation);
@@ -97,26 +101,36 @@ int main()
 			bool winLoss;
 			fin >> winLoss;
 			string oppTeam;
-			getline(fin, oppTeam);
+			getline(fin, tempGame.oppTeam);
 			int MIN;
 			fin >> MIN;
-			int PTS;
-			fin >> PTS;
-			int mFG;
-			fin >> mFG;
-			int aFG;
-			fin >> aFG;
-			int m3PTS;
-			fin >> m3PTS;
-			int a3PTS;
-			fin >> a3PTS;
-			int mFT;
-			fin >> mFT;
-			int aFT;
-			fin >> aFT;
 			
+			cout << tempGame.MIN;
+			//int PTS;
+			fin >> tempGame.PTS;
+			//int mFG;
+			fin >> tempGame.madeFGoal;
+			//int aFG;
+			fin >> tempGame.attemptFGoal;
+			//int m3PTS;
+			fin >> tempGame.made3PTS;
+			//int a3PTS;
+			fin >> tempGame.attempt3PTS;
+			//int mFT;
+			fin >> tempGame.madeFT;
+			//int aFT;
+			fin >> tempGame.attemptFT;
+			fin >> tempGame.REB;
+			fin >> tempGame.STL;
+			fin >> tempGame.BLK;
+			fin >> tempGame.TO;
+			fin >> tempGame.PF;
 			
 			fin.ignore();
+
+			tempPlayer.insertGame(tempGame);
+			tempPlayer.print();
+
 
 			//City temp(state, name, pop, popRate);
 
