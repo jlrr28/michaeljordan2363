@@ -63,6 +63,8 @@ public:
 
 };
 
+int menuInput(int i);
+
 int main()
 {
 	Player player1;
@@ -70,9 +72,56 @@ int main()
 	Game game1;
 	player1.insertGame(game1);
 	player1.print();
+	input - 0;
+	while (input != 7) {
 
-	
+		input = menuInput(7);
+
+		switch (input) {
+		case 1: {
+
+			break;
+		case 2: {
+
+			break;
+		}
+		case 3: {//add
+
+			break;
+		}
+		case 4: {//remove
+			
+			break;
+
+		}
+		case 5: {
+
+			break;
+		}
+		case 6: {
+
+			break;
+		}
+		default: break;
 
 
+		}
+			  return 0;
+		}
+
+
+	}
+
+}
+
+int menuInput(int i) {
+	int in = 0;
+	while (in < 1 || in > i) {
+		cout << "Choose: ";
+		cin >> in;
+		if (in < 1 || in > i)
+			cout << "Invalid input\n" << endl;
+	}
+	return in;
 }
 
