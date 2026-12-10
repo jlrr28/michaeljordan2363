@@ -175,7 +175,7 @@ int main()
 		Player p = playerVec.at(i);
 		p.print();
 	}
-
+	 
 	
 	int input = 0;
 	while (input != 7) {
