@@ -221,7 +221,7 @@ int main()
 	//cout << playerFiles.at(1);
 
 	//Temporary vector for testingbefore I get the map and hastable ready, 
-	vector<Player> playerVec;
+	vector<Player> playerVec; 
 
 
 	//ifstream fin;
