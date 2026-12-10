@@ -190,7 +190,7 @@ void playerMenu(Player p) {
 	int choice = menuInput(3);
 	//cout << p.getName() << " pick game 1 to " << GAMESMEASURED << endl
 	switch (choice) {
-	case 1: {
+	case 1: { 
 		cout << p.getName() << " Pick Game 1 to " << GAMESMEASURED << endl;
 		choice = menuInput(GAMESMEASURED);
 		p.printGameStats(choice - 1);
