@@ -181,10 +181,14 @@ int main()
 	while (input != 7) {
 
 		input = menuInput(7);
+		cout << "NBA STS"
+
 
 		switch (input) {
 		case 1: 
-			//Search Player -> player menu
+			
+
+
 			break;
 		case 2: 
 			//Pick 2 players to compre
