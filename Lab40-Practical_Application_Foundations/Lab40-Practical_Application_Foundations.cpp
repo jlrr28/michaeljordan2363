@@ -104,7 +104,10 @@ int menuInput(int i);
 
 int main()
 {
-	vector<string> playerFiles = { "VWembanyama10.txt", "SCastle10.txt","LDoncic10.txt"};
+	vector<string> playerFiles = { "VWembanyama10.txt", "SCastle10.txt", "DVassel.txt", "DHarper.txt", 
+	"DFox.txt", "GSantos.txt", "BPodziemski.txt", "Curry.txt", "DGreen.txt", "YLendeborg.txt", 
+	"JSmithJr.txt", "ASengun.txt", "FVanVleet.txt", "KDurant.txt", "AThompson.txt", "JLaravia.txt", 
+	"LDoncic10.txt", "WKessler.txt", "AReaves.txt", "MThybulle.txt"};
 	//cout << playerFiles.at(1);
 	
 	//Temporary vector for testingbefore I get the map and hastable ready, 
@@ -191,11 +194,14 @@ int main()
 		fin.close();
 	}
 
+	/*
 	for (int i = 0; i < playerVec.size(); i++) {
 		cout << "|||||||||||||||||" << endl;
 		Player p = playerVec.at(i);
 		p.print();
 	}
+	*/
+	cout << playerVec.size() << " players input" << endl;
 	cout << "NBA STATS PROGRAM" << endl;
 	
 	int input = 0;
