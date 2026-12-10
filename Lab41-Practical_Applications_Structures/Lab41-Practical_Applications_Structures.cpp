@@ -183,7 +183,8 @@ public:
 int menuInput(int i);
 
 void playerMenu(Player p) {
-	cout << "|| " << p.getAbreviation() << " || " << p.getName() << " #" << p.
+	cout << "|| " << p.getAbreviation() << " || " << p.getName() << " #" << p.getPlayerNum()
+		<< " || " << endl;
 	cout << "[1]Pick A Game\n" << "[2]Print All Game Stat Lines\n"
 	<< "[3]Print All Game Averages\n";
 	int choice = menuInput(3);
@@ -197,7 +198,7 @@ void playerMenu(Player p) {
 	}
 	case 2: {
 		p.printAllGameStatLines();
-		cout << "AVERAGES AND PERCANTAGES FROM " << GAMESMEASURED << endl;
+		cout << "AVERAGES AND PERCENTAGES FROM " << GAMESMEASURED << endl;
 		p.printAllGamesAverages();
 		break;
 	}
