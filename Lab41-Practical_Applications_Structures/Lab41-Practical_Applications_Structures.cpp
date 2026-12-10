@@ -11,6 +11,7 @@
 #include <numeric>
 #include <fstream>
 #include <iomanip>
+#include <cctype>
 using namespace std;
 
 const int GAMESMEASURED = 10;
@@ -183,7 +184,9 @@ public:
 int gen_hash_index(string str) {
 	int aSum = 0;
 	//cout << str << endl;
+	
 	for (int i = 0; i < str.length(); i++) {
+		putchar(tolower(str.at(i)));
 		//cout << (int)str.at(i) << endl;
 		aSum += (int)str.at(i);
 	};
@@ -337,10 +340,10 @@ int main()
 		cout << endl;
 	}
 
-	cout << "PRINTING PLAYER  CONTENTS" << endl;
-	for (auto pair : teamMap) {
-		cout << "TEAM:" << pair.first << endl;
-		for (auto player : teamMap.at(pair.first)) {
+	cout << "PRINTING PLAYER HASH CONTENTS" << endl;
+	for (auto pair : playerHash) {
+		cout << "Player Key:" << pair.first << endl;
+		for (auto player : playerHash.at(pair.first)) {
 			cout << player.getName() << endl;
 
 		}
