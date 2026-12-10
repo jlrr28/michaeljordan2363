@@ -6,7 +6,9 @@
 #include<vector>
 #include<array>
 
+#include <algorithm>
 #include <iostream>
+#include <numeric>
 #include <fstream>
 using namespace std;
 
@@ -91,7 +93,8 @@ public:
 
 	//Averages and totals
 	int averagePTS() {
-
+		double average = accumulate(Games.begin(), Games.end(), 0, [](int a, Game& g) { return a + g.PTS; });
+		return average;
 	}
 
 
@@ -215,7 +218,7 @@ int main()
 			cout << p.getName() << " pick game 1 to " << GAMESMEASURED << endl;
 			choice = menuInput(GAMESMEASURED);
 			p.printGameStats(choice - 1);
-
+			cout << "Average points " << p.averagePTS() << endl;
 			break;
 		}
 		case 2: 
