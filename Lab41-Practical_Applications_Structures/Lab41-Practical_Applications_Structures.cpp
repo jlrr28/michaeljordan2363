@@ -64,7 +64,8 @@ public:
 	Player(array<string, 2> t, string n, int a, int pN) { team = t; name = n; age = a;  playerNum = pN; }
 	// Set/Get
 	string getName() { return name; }
-
+	string getAbreviation() { return team[0]; }
+	int getPlayerNum() { return playerNum; }
 
 	void insertGame(Game g) { Games.push_back(g); }
 
@@ -133,7 +134,7 @@ public:
 
 
 	//Prints
-	void printAllGamesStats() {
+	void printAllGamesAverages() {
 		cout << setprecision(3);
 		cout << GAMESMEASURED << " games" << " ||" << team[0] << "|| " << name << " #" << playerNum << " Age:" << age << endl;
 		cout << " MIN:" << averageMIN() << " PTS:" << averagePTS() << " FG%:" << FGpercentage() << " 3PTS%:" << ThreePTpercentage()
@@ -164,7 +165,7 @@ public:
 		<< gm.made3PTS << "/" << gm.attempt3PTS << " FT:" << gm.madeFT << "/" << gm.attemptFT << " REB:" << gm.REB << " AST:" 
 		<< gm.AST << " STL:" << gm.STL << " BLK:" << gm.BLK << " TO:" << gm.TO << " PF:" << gm.PF << endl << endl;
 	}
-	void printAllGameStats() {
+	void printAllGameStatLines() {
 		
 		for (int i = 0; i < Games.size(); i++) {
 			Game gm = Games.at(i);
@@ -182,21 +183,32 @@ public:
 int menuInput(int i);
 
 void playerMenu(Player p) {
-	
+	cout << "|| " << p.getAbreviation() << " || " << p.getName() << " #" << p.
+	cout << "[1]Pick A Game\n" << "[2]Print All Game Stat Lines\n"
+	<< "[3]Print All Game Averages\n";
 	int choice = menuInput(3);
-	//cout << p.getName() << " pick game 1 to " << GAMESMEASURED << endl;
-	choice = menuInput(GAMESMEASURED);
-	p.printGameStats(choice - 1);
-	cout << "leaving the all game stats here temp" << endl;
-	p.printAllGamesStats();
-	switch (input) {
+	//cout << p.getName() << " pick game 1 to " << GAMESMEASURED << endl
+	switch (choice) {
 	case 1: {
-		cout << "Pick 1 to " << GAMESMEASURED << endl;
-			choice = menuInput(GAMESMEASURED);
+		cout << p.getName() << " Pick Game 1 to " << GAMESMEASURED << endl;
+		choice = menuInput(GAMESMEASURED);
 		p.printGameStats(choice - 1);
 		break;
 	}
-
+	case 2: {
+		p.printAllGameStatLines();
+		cout << "AVERAGES AND PERCANTAGES FROM " << GAMESMEASURED << endl;
+		p.printAllGamesAverages();
+		break;
+	}
+	case 3: {
+		p.printAllGamesAverages();
+		break;
+	}
+	default:
+		break;
+	
+	}
 }
 
 int main()
