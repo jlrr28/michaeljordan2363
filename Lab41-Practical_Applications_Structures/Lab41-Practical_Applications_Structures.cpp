@@ -182,6 +182,17 @@ public:
 
 	}
 
+	void printStatLineSimple(int i) {
+		Game gm = Games.at(i);
+		cout << name << " #" << playerNum << " :" ;
+		if (gm.playedInGame == 0) cout << "  *DID NOT PLAY*\n";
+		else {
+			cout << " MIN:" << gm.MIN << " PTS:" << gm.PTS << " FG:" << gm.madeFGoal << "/" << gm.attemptFGoal << " 3PTS:"
+			<< gm.made3PTS << "/" << gm.attempt3PTS << " FT:" << gm.madeFT << "/" << gm.attemptFT << " REB:" << gm.REB << " AST:"
+			<< gm.AST << " STL:" << gm.STL << " BLK:" << gm.BLK << " TO:" << gm.TO << " PF:" << gm.PF << endl;
+		}
+	}
+
 };
 
 int gen_hash_index(string str) {
@@ -236,7 +247,7 @@ void teamMenu(list<Player> t) {
 	Player first = t.front();
 	cout << "|| " << first.getAbreviation() << " || " << first.getTeamName() << " || "
 	<< t.size() << " player input to roster ||\n";
-	cout << "[1]Print Roster\n" << "[2]Print All Game Stat Lines\n"
+	cout << "[1]Print Roster\n" << "[2]Pick Game\n"
 		<< "[3]Print All Game Averages\n";
 	int choice = menuInput(3);
 	//cout << p.getName() << " pick game 1 to " << GAMESMEASURED << endl
@@ -248,9 +259,12 @@ void teamMenu(list<Player> t) {
 		break;
 	}
 	case 2: {
-		//p.printAllGameStatLines();
-		cout << "AVERAGES AND PERCENTAGES FROM " << GAMESMEASURED << endl;
-		//p.printAllGamesAverages();
+		cout << " Pick Game 1 to " << GAMESMEASURED << endl;
+		choice = menuInput(GAMESMEASURED);
+		for (Player p : t) {
+			p.printStatLineSimple(choice-1);
+		}
+
 		break;
 	}
 	case 3: {
