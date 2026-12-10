@@ -94,7 +94,7 @@ public:
 	//Averages and totals
 	int averagePTS() {
 		double average = accumulate(Games.begin(), Games.end(), 0, [](int a, Game& g) { return a + g.PTS; });
-		return average;
+		return average/Games.size();
 	}
 
 
