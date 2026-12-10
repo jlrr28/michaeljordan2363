@@ -155,6 +155,7 @@ public:
 	}
 
 	void printAllGamesStats() {
+		cout << setprecision(3);
 		cout << GAMESMEASURED << " games" << " ||" << team[0] << "|| " << name << " #" << playerNum << " Age:" << age << endl;
 		cout << " MIN:" << averageMIN() << " PTS:" << averagePTS ()<< " FG%:" << FGpercentage() << " 3PTS%:" << ThreePTpercentage() 
 		<< " FT%:" << FTpercentage() << " REB:" << averageREB() << " AST:" << averageAST() << " STL:" << averageSTL() << " BLK:" 
@@ -289,6 +290,7 @@ int main()
 			cout << p.getName() << " pick game 1 to " << GAMESMEASURED << endl;
 			choice = menuInput(GAMESMEASURED);
 			p.printGameStats(choice - 1);
+			cout << "leaving the all game stats here temp" << endl;
 			p.printAllGamesStats();
 			//cout << "Average points " << p.averagePTS() << endl;
 			break;
