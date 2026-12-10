@@ -1,0 +1,273 @@
+#include <string>
+
+#include<list>
+#include<map>
+#include<set>
+#include<vector>
+#include<array>
+
+#include <algorithm>
+#include <iostream>
+#include <numeric>
+#include <fstream>
+using namespace std;
+
+const int GAMESMEASURED = 10;
+
+//Choosing to name some of my variables to mirror the way stats are traditionally displayed,
+//rather than name them based on normal coding convention, hope you are good with that
+struct Game {
+	bool winLoss;
+	string oppTeam;
+	bool playedInGame;
+	int MIN;
+	int PTS;
+	int madeFGoal;
+	int attemptFGoal;
+	int made3PTS;
+	int attempt3PTS;
+	int madeFT;
+	int attemptFT;
+	int REB;
+	int AST;
+	int STL;
+	int BLK;
+	int TO;
+	int PF;
+	//Doing 999 instead of 0 to make it more obovious something went wrong
+	Game() {winLoss = 0; oppTeam = "N/A"; playedInGame = 0; MIN = 999; PTS = 999; madeFGoal = 99;
+	attemptFGoal = 999; made3PTS = 99; attempt3PTS = 999; madeFT = 99; attemptFT = 99;
+	REB = 999; AST = 999; STL = 999; BLK = 999; TO = 999; PF = 999; } 
+	
+	Game(bool WL, string oppT, bool pG, int m, int p, int mFG, int aFG, int m3PTS,
+	int a3PTS, int mFT, int aFT, int r, int a, int s, int b, int t, int pF) {
+	winLoss = WL; oppTeam = oppT; playedInGame = pG; MIN = m; PTS = p; madeFGoal = mFG;
+	attemptFGoal = aFG; made3PTS = m3PTS; attempt3PTS = a3PTS; madeFT = mFT; attemptFT = aFT;
+	REB = r; AST = a; STL = s; BLK = b; TO = t; PF = pF;
+	}
+};
+
+class Player {
+private:
+	array<string, 2> team;
+	string name;
+	int age;
+	int playerNum;
+	vector<Game> Games;
+
+public:
+	//constructors
+	Player() { team = { "NOT", "No Team" }; name = "Nobody"; age = 999; playerNum = 100; }
+	Player(array<string, 2> t, string n, int a, int pN) { team = t; name = n; age = a;  playerNum = pN; }
+	// Set/Get
+	string getName() { return name; }
+
+
+	void insertGame(Game g) { Games.push_back(g); }
+
+	//print methods
+	void print() {
+		cout << team[0] << " "  << team[1] << " " << name << " age " << age << " #" << playerNum << endl;
+
+		for (int i = 0; i < GAMESMEASURED ; i++) {
+			Game gm = Games.at(i);
+			cout << "Data from game #" << i + 1 << endl;
+			cout << "oppTeam: " << gm.oppTeam << " played?:" << gm.playedInGame << " MIN:"
+			<< gm.MIN << " PTS:" << gm.PTS << " FG:" << gm.madeFGoal << "/" << gm.attemptFGoal
+			<< " 3PTS:" << gm.made3PTS << "/" << gm.attempt3PTS << " FT:" << gm.madeFT << "/"
+			<< gm.attemptFT << " REB:" << gm.REB << " AST:" << gm.AST << " STL:" << gm.STL <<
+			" BLK:" << gm.BLK << " TO:" << gm.TO << " PF:" << gm.PF << endl;
+		}
+	}
+
+	void printGameStats(int i) {
+		Game gm = Games.at(i);
+		cout << "Game:" << i + 1 << " ||" << team[0] << " vs " << gm.oppTeam << "|| " << name << " #" << playerNum << " Age:" << age << endl;
+		cout << " MIN:" << gm.MIN << " PTS:" << gm.PTS << " FG:" << gm.madeFGoal << "/" << gm.attemptFGoal
+		<< " 3PTS:" << gm.made3PTS << "/" << gm.attempt3PTS << " FT:" << gm.madeFT << "/"
+		<< gm.attemptFT << " REB:" << gm.REB << " AST:" << gm.AST << " STL:" << gm.STL <<
+		" BLK:" << gm.BLK << " TO:" << gm.TO << " PF:" << gm.PF << endl << endl;
+
+
+	}
+
+	//Averages and totals
+	int averagePTS() {
+		double average = accumulate(Games.begin(), Games.end(), 0, [](int a, Game& g) { return a + g.PTS; });
+		return average/Games.size();
+	}
+
+
+};
+
+int menuInput(int i);
+
+int main()
+{
+	vector<string> playerFiles = { "VWembanyama10.txt", "SCastle10.txt", "DVassel.txt", "DHarper.txt", 
+	"DFox.txt", "GSantos.txt", "BPodziemski.txt", "Curry.txt", "DGreen.txt", "YLendeborg.txt", 
+	"JSmithJr.txt", "ASengun.txt", "FVanVleet.txt", "KDurant.txt", "AThompson.txt", "JLaravia.txt", 
+	"LDoncic10.txt", "WKessler.txt", "AReaves.txt", "MThybulle.txt"};
+	//cout << playerFiles.at(1);
+	
+	//Temporary vector for testingbefore I get the map and hastable ready, 
+	vector<Player> playerVec;
+
+	
+	//ifstream fin;
+	for (int i = 0; i < playerFiles.size(); i++) {
+		ifstream fin;
+		fin.open(playerFiles.at(i));
+		if (fin.good()) {
+			cout << "Opening " << playerFiles.at(i) << endl;
+
+			string abreviation;
+			getline(fin, abreviation);
+			string teamName;
+			getline(fin, teamName);
+
+			array<string, 2> tempArray = { abreviation, teamName };
+
+			string playerName;
+			getline(fin, playerName);
+			//cout << playerName << endl;
+			//fin.ignore();
+			int age;
+			fin >> age;
+			int playerNum;
+			fin >> playerNum;
+			Player tempPlayer(tempArray, playerName, age, playerNum);
+			//fin.ignore();
+
+			for (int j = 0; j < GAMESMEASURED; j++) {
+				bool winLoss;
+				fin >> winLoss;
+				//cout << winLoss << endl;
+				fin.ignore();
+				string oppTeam;
+				getline(fin, oppTeam);
+				//cout << oppTeam << endl;
+
+				bool played;
+				fin >> played;
+				int MIN;
+				fin >> MIN;
+				int PTS;
+				fin >> PTS;
+
+				int mFG;
+				fin >> mFG;
+				int aFG;
+				fin >> aFG;
+
+				int m3PTS;
+				fin >> m3PTS;
+				int a3PTS;
+				fin >> a3PTS;
+
+				int mFT;
+				fin >> mFT;
+				int aFT;
+				fin >> aFT;
+
+				int REB;
+				fin >> REB;
+				int AST;
+				fin >> AST;
+				int STL;
+				fin >> STL;
+				int BLK;
+				fin >> BLK;
+				int TO;
+				fin >> TO;
+				int PF;
+				fin >> PF;
+
+				fin.ignore();
+
+				Game tempGame(winLoss, oppTeam, played, MIN, PTS, mFG, aFG, m3PTS, a3PTS, mFT, aFT, REB, AST, STL, BLK, TO, PF);
+				tempPlayer.insertGame(tempGame);
+			}
+			//tempPlayer.print();
+			playerVec.push_back(tempPlayer);
+		}
+		fin.close();
+	}
+
+	/*
+	for (int i = 0; i < playerVec.size(); i++) {
+		cout << "|||||||||||||||||" << endl;
+		Player p = playerVec.at(i);
+		p.print();
+	}
+	*/
+	cout << playerVec.size() << " players input" << endl;
+	cout << "NBA STATS PROGRAM" << endl;
+	
+	int input = 0;
+	while (input != 7) {
+
+		cout << "[1]Player Search\n" << "[2]Compare Players\n"
+			<< "[3]Leaderboard\n" << "[4]Team menu\n" << "[5] \n";
+
+		input = menuInput(7);
+
+		switch (input) {
+		case 1: {
+			cout << "Player Search Menu (temporary, search by name when hash is implemented), pick index" << endl;
+			for (int i = 0; i < playerVec.size(); i++) {
+				Player p = playerVec.at(i);
+				cout << p.getName() << " index (" << i + 1 << ")\n";
+			}
+			int choice = menuInput(playerVec.size());
+			Player p = playerVec.at(choice - 1);
+			cout << p.getName() << " pick game 1 to " << GAMESMEASURED << endl;
+			choice = menuInput(GAMESMEASURED);
+			p.printGameStats(choice - 1);
+			cout << "Average points " << p.averagePTS() << endl;
+			break;
+		}
+		case 2: 
+			//Pick 2 players to compre
+			cout << "coming soon" << endl;
+			break;
+		
+		case 3: 
+			//Leaderboard -> Leaderboard menu
+			cout << "coming soon" << endl;
+			break;
+		
+		case 4: 
+			//Print team roster
+			cout << "coming soon" << endl;
+			break;
+		case 5: 
+			//
+			cout << "coming soon" << endl;
+			break;
+		
+		case 6: 
+			//
+			cout << "coming soon" << endl;
+			break;
+		
+		default: break;
+
+		}
+	}
+
+	return 0;
+
+}
+
+int menuInput(int i) {
+	int in = 0;
+	while (in < 1 || in > i) {
+		cout << "Choose: ";
+		cin >> in;
+		if (in < 1 || in > i)
+			cout << "Invalid input\n" << endl;
+	}
+	return in;
+}
+

@@ -10,6 +10,7 @@
 #include <iostream>
 #include <numeric>
 #include <fstream>
+#include <iomanip>
 using namespace std;
 
 const int GAMESMEASURED = 10;
@@ -82,7 +83,7 @@ public:
 
 	void printGameStats(int i) {
 		Game gm = Games.at(i);
-		cout << "Game:" << i << " ||" << team[0] << " vs " << gm.oppTeam << "|| " << name << " #" << playerNum << " Age:" << age << endl;
+		cout << "Game:" << i + 1 << " ||" << team[0] << " vs " << gm.oppTeam << "|| " << name << " #" << playerNum << " Age:" << age << endl;
 		cout << " MIN:" << gm.MIN << " PTS:" << gm.PTS << " FG:" << gm.madeFGoal << "/" << gm.attemptFGoal
 		<< " 3PTS:" << gm.made3PTS << "/" << gm.attempt3PTS << " FT:" << gm.madeFT << "/"
 		<< gm.attemptFT << " REB:" << gm.REB << " AST:" << gm.AST << " STL:" << gm.STL <<
@@ -92,9 +93,48 @@ public:
 	}
 
 	//Averages and totals
-	int averagePTS() {
+	double averagePTS() {
 		double average = accumulate(Games.begin(), Games.end(), 0, [](int a, Game& g) { return a + g.PTS; });
 		return average/Games.size();
+	}
+
+	double averageREB() {
+		double average = accumulate(Games.begin(), Games.end(), 0, [](int a, Game& g) { return a + g.REB; });
+		return average / Games.size();
+	}
+
+	double averageAST() {
+		double average = accumulate(Games.begin(), Games.end(), 0, [](int a, Game& g) { return a + g.AST; });
+		return average / Games.size();
+	}
+
+	double averageSTL() {
+		double average = accumulate(Games.begin(), Games.end(), 0, [](int a, Game& g) { return a + g.STL; });
+		return average / Games.size();
+	}
+
+	double averageBLK() {
+		double average = accumulate(Games.begin(), Games.end(), 0, [](int a, Game& g) { return a + g.BLK; });
+		return average / Games.size();
+	}
+
+	double averageTO() {
+		double average = accumulate(Games.begin(), Games.end(), 0, [](int a, Game& g) { return a + g.TO; });
+		return average / Games.size();
+	}
+
+	double averagePF() {
+		double average = accumulate(Games.begin(), Games.end(), 0, [](int a, Game& g) { return a + g.PF; });
+		return average / Games.size();
+	}
+
+	//Percentages
+
+	double FGpercentage() {
+		int made = accumulate(Games.begin(), Games.end(), 0, [](int a, Game& g) { return a + g.madeFGoal; });
+		int attempt = accumulate(Games.begin(), Games.end(), 0, [](int a, Game& g) { return a + g.TO; });
+		
+
 	}
 
 
@@ -224,7 +264,7 @@ int main()
 			cout << p.getName() << " pick game 1 to " << GAMESMEASURED << endl;
 			choice = menuInput(GAMESMEASURED);
 			p.printGameStats(choice - 1);
-			cout << "Average points " << p.averagePTS() << endl;
+			//cout << "Average points " << p.averagePTS() << endl;
 			break;
 		}
 		case 2: 
