@@ -67,7 +67,8 @@ public:
 	string getName() { return name; }
 	string getAbreviation() { return team[0]; }
 	string getTeamName() { return team[1]; }
-	
+	string getOppTeamName(int i) { Game n = Games[i]; return n.oppTeam; }
+
 	int getPlayerNum() { return playerNum; }
 
 	void insertGame(Game g) { Games.push_back(g); }
@@ -185,11 +186,11 @@ public:
 	void printStatLineSimple(int i) {
 		Game gm = Games.at(i);
 		cout << name << " #" << playerNum << " :" ;
-		if (gm.playedInGame == 0) cout << "  *DID NOT PLAY*\n";
+		if (gm.playedInGame == 0) cout << "  *DID NOT PLAY*";
 		else {
 			cout << " MIN:" << gm.MIN << " PTS:" << gm.PTS << " FG:" << gm.madeFGoal << "/" << gm.attemptFGoal << " 3PTS:"
 			<< gm.made3PTS << "/" << gm.attempt3PTS << " FT:" << gm.madeFT << "/" << gm.attemptFT << " REB:" << gm.REB << " AST:"
-			<< gm.AST << " STL:" << gm.STL << " BLK:" << gm.BLK << " TO:" << gm.TO << " PF:" << gm.PF << endl;
+			<< gm.AST << " STL:" << gm.STL << " BLK:" << gm.BLK << " TO:" << gm.TO << " PF:" << gm.PF;
 		}
 	}
 
@@ -261,8 +262,12 @@ void teamMenu(list<Player> t) {
 	case 2: {
 		cout << " Pick Game 1 to " << GAMESMEASURED << endl;
 		choice = menuInput(GAMESMEASURED);
+		cout << first.getTeamName() << " Game " << choice << " vs " << first.getOppTeamName(choice - 1) << endl;
+		cout << setfill('-') << setw(100) << "\n";
 		for (Player p : t) {
 			p.printStatLineSimple(choice-1);
+			cout << endl;
+			cout << setfill('-') << setw(100) << "\n";
 		}
 
 		break;
