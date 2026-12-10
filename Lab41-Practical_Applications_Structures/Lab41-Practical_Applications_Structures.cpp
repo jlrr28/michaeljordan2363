@@ -368,8 +368,23 @@ int main()
 				Player p = playerVec.at(i);
 				cout << p.getName() << " index (" << i + 1 << ")\n";
 			}
-			int choice = menuInput(playerVec.size());
-			Player p = playerVec.at(choice - 1);
+			//int choice = menuInput(playerVec.size());
+			string search;
+			cout << "Enter Name (Case Doesn't Matter)" << endl;
+			cin >> search;
+			int searchKey = gen_hash_index(search);
+			auto it = playerHash.find(searchKey);
+
+			if (it != playerHash.end()) {
+				cout << "Found key " << search << " , outputting contents." << endl;
+				auto find = playerHash.at(searchKey);
+				auto p = find.find(search);
+			}
+			else
+				cout << "Player " << search << " not found." << endl;
+			
+			
+			//Player p = playerVec.at(choice - 1);
 			playerMenu(p);
 			
 			//cout << "Average points " << p.averagePTS() << endl;
