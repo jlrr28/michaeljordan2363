@@ -239,8 +239,8 @@ void playerMenu(Player p) {
 }
 
 void teamMenu(list<Player> t) {
-	Player p = t.front();
-	cout << "|| " << p.getAbreviation() << " || " << p.getTeamName() << " || "
+	Player first = t.front();
+	cout << "|| " << first.getAbreviation() << " || " << first.getTeamName() << " || "
 	<< t.size() << " player input to roster ||\n";
 	cout << "[1]Print Roster\n" << "[2]Print All Game Stat Lines\n"
 		<< "[3]Print All Game Averages\n";
@@ -248,19 +248,19 @@ void teamMenu(list<Player> t) {
 	//cout << p.getName() << " pick game 1 to " << GAMESMEASURED << endl
 	switch (choice) {
 	case 1: {
-		cout << p.getName() << " Pick Game 1 to " << GAMESMEASURED << endl;
-		choice = menuInput(GAMESMEASURED);
-		p.printGameStats(choice - 1);
+		for (Player p : t) {
+			cout << "|| " << p.getName() << " #" << p.getPlayerNum() << endl;
+		}
 		break;
 	}
 	case 2: {
-		p.printAllGameStatLines();
+		//p.printAllGameStatLines();
 		cout << "AVERAGES AND PERCENTAGES FROM " << GAMESMEASURED << endl;
-		p.printAllGamesAverages();
+		//p.printAllGamesAverages();
 		break;
 	}
 	case 3: {
-		p.printAllGamesAverages();
+		//p.printAllGamesAverages();
 		break;
 	}
 	default:
@@ -268,6 +268,8 @@ void teamMenu(list<Player> t) {
 
 	}
 }
+
+void inputPlayers(vector<Player> &pV, map<string,list<Player>> &teamMap, map<int, list<Player>> pH){}
 
 int main()
 {
@@ -279,7 +281,6 @@ int main()
 
 	//Temporary vector for testingbefore I get the map and hastable ready, 
 	vector<Player> playerVec; 
-
 	map<string, list<Player>> teamMap;
 	map<int, list<Player>> playerHash;
 
@@ -400,7 +401,7 @@ int main()
 	int input = 0;
 	while (input != 7) {
 
-		cout << "[1]Player Search\n" << "[2]Compare Players\n"
+		cout << "\n[1]Player Search\n" << "[2]Compare Players\n"
 			<< "[3]Team Menu\n" << "[4]Leader Board\n" << "[5] \n";
 
 		input = menuInput(7);
@@ -454,7 +455,7 @@ int main()
 			Player p;
 			if (it != teamMap.end()) {
 				cout << "Found key " << search << " " << endl;
-				
+				teamMenu(teamMap.at(search));
 			}
 			else
 				cout << "Team " << search << " not found." << endl;
