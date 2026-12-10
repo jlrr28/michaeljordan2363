@@ -68,31 +68,6 @@ public:
 
 	void insertGame(Game g) { Games.push_back(g); }
 
-	//print methods
-	void print() {
-		cout << team[0] << " " << team[1] << " " << name << " age " << age << " #" << playerNum << endl;
-
-		for (int i = 0; i < GAMESMEASURED; i++) {
-			Game gm = Games.at(i);
-			cout << "Data from game #" << i + 1 << endl;
-			cout << "oppTeam: " << gm.oppTeam << " played?:" << gm.playedInGame << " MIN:"
-				<< gm.MIN << " PTS:" << gm.PTS << " FG:" << gm.madeFGoal << "/" << gm.attemptFGoal
-				<< " 3PTS:" << gm.made3PTS << "/" << gm.attempt3PTS << " FT:" << gm.madeFT << "/"
-				<< gm.attemptFT << " REB:" << gm.REB << " AST:" << gm.AST << " STL:" << gm.STL <<
-				" BLK:" << gm.BLK << " TO:" << gm.TO << " PF:" << gm.PF << endl;
-		}
-	}
-
-	void printGameStats(int i) {
-		Game gm = Games.at(i);
-		cout << "Game:" << i + 1 << " ||" << team[0] << " vs " << gm.oppTeam << "|| " << name << " #" << playerNum << " Age:" << age << endl;
-		cout << " MIN:" << gm.MIN << " PTS:" << gm.PTS << " FG:" << gm.madeFGoal << "/" << gm.attemptFGoal
-			<< " 3PTS:" << gm.made3PTS << "/" << gm.attempt3PTS << " FT:" << gm.madeFT << "/"
-			<< gm.attemptFT << " REB:" << gm.REB << " AST:" << gm.AST << " STL:" << gm.STL <<
-			" BLK:" << gm.BLK << " TO:" << gm.TO << " PF:" << gm.PF << endl << endl;
-
-
-	}
 
 	//Averages and totals
 	double averageMIN() {
@@ -167,9 +142,62 @@ public:
 
 	}
 
+	void print() {
+		cout << team[0] << " " << team[1] << " " << name << " age " << age << " #" << playerNum << endl;
+
+		for (int i = 0; i < GAMESMEASURED; i++) {
+			Game gm = Games.at(i);
+			cout << "Data from game #" << i + 1 << endl;
+			cout << "oppTeam: " << gm.oppTeam << " played?:" << gm.playedInGame << " MIN:"
+				<< gm.MIN << " PTS:" << gm.PTS << " FG:" << gm.madeFGoal << "/" << gm.attemptFGoal
+				<< " 3PTS:" << gm.made3PTS << "/" << gm.attempt3PTS << " FT:" << gm.madeFT << "/"
+				<< gm.attemptFT << " REB:" << gm.REB << " AST:" << gm.AST << " STL:" << gm.STL <<
+				" BLK:" << gm.BLK << " TO:" << gm.TO << " PF:" << gm.PF << endl;
+		}
+	}
+
+	void printGameStats(int i) {
+		Game gm = Games.at(i);
+		cout << "Game:" << i + 1 << " ||" << team[0] << " vs " << gm.oppTeam << "|| " << name << " #" << playerNum << " Age:" << age;
+		if (gm.playedInGame == 0) cout << "  *DID NOT PLAY*";
+		cout << endl << " MIN:" << gm.MIN << " PTS:" << gm.PTS << " FG:" << gm.madeFGoal << "/" << gm.attemptFGoal << " 3PTS:"
+		<< gm.made3PTS << "/" << gm.attempt3PTS << " FT:" << gm.madeFT << "/" << gm.attemptFT << " REB:" << gm.REB << " AST:" 
+		<< gm.AST << " STL:" << gm.STL << " BLK:" << gm.BLK << " TO:" << gm.TO << " PF:" << gm.PF << endl << endl;
+	}
+	void printAllGameStats() {
+		
+		for (int i = 0; i < Games.size(); i++) {
+			Game gm = Games.at(i);
+			cout << "Game:" << i + 1 << " ||" << team[0] << " vs " << gm.oppTeam << "|| " << name << " #" << playerNum << " Age:" << age;
+			if (gm.playedInGame == 0) cout << "  *DID NOT PLAY*";
+			cout << endl << " MIN:" << gm.MIN << " PTS:" << gm.PTS << " FG:" << gm.madeFGoal << "/" << gm.attemptFGoal << " 3PTS:"
+			<< gm.made3PTS << "/" << gm.attempt3PTS << " FT:" << gm.madeFT << "/" << gm.attemptFT << " REB:" << gm.REB << " AST:"
+			<< gm.AST << " STL:" << gm.STL << " BLK:" << gm.BLK << " TO:" << gm.TO << " PF:" << gm.PF << endl << endl;
+		}
+
+	}
+
 };
 
 int menuInput(int i);
+
+void playerMenu(Player p) {
+	
+	int choice = menuInput(3);
+	//cout << p.getName() << " pick game 1 to " << GAMESMEASURED << endl;
+	choice = menuInput(GAMESMEASURED);
+	p.printGameStats(choice - 1);
+	cout << "leaving the all game stats here temp" << endl;
+	p.printAllGamesStats();
+	switch (input) {
+	case 1: {
+		cout << "Pick 1 to " << GAMESMEASURED << endl;
+			choice = menuInput(GAMESMEASURED);
+		p.printGameStats(choice - 1);
+		break;
+	}
+
+}
 
 int main()
 {
@@ -291,11 +319,8 @@ int main()
 			}
 			int choice = menuInput(playerVec.size());
 			Player p = playerVec.at(choice - 1);
-			cout << p.getName() << " pick game 1 to " << GAMESMEASURED << endl;
-			choice = menuInput(GAMESMEASURED);
-			p.printGameStats(choice - 1);
-			cout << "leaving the all game stats here temp" << endl;
-			p.printAllGamesStats();
+			playerMenu(p);
+			
 			//cout << "Average points " << p.averagePTS() << endl;
 			break;
 		}
