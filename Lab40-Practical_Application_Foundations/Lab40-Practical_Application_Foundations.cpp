@@ -67,7 +67,7 @@ public:
 		cout << team[0] << " "  << team[1] << " " << name << " age " << age << " #" << playerNum << endl;
 
 		for (int i = 0; i < GAMESMEASURED ; i++) {
-			auto gm = Games.at(i);
+			Game gm = Games.at(i);
 			cout << "Data from game #" << i + 1 << endl;
 			cout << "oppTeam: " << gm.oppTeam << " played?:" << gm.playedInGame << " MIN:"
 			<< gm.MIN << " PTS:" << gm.PTS << " FG:" << gm.madeFGoal << "/" << gm.attemptFGoal
@@ -75,6 +75,18 @@ public:
 			<< gm.attemptFT << " REB:" << gm.REB << " AST:" << gm.AST << " STL:" << gm.STL <<
 			" BLK:" << gm.BLK << " TO:" << gm.TO << " PF:" << gm.PF << endl;
 		}
+	}
+
+	void printGameStats(int i) {
+		Game gm = Games.at(i);
+		cout << "Data from game #" << i + 1 << endl;
+		cout << "oppTeam: " << gm.oppTeam << " played?:" << gm.playedInGame << " MIN:"
+			<< gm.MIN << " PTS:" << gm.PTS << " FG:" << gm.madeFGoal << "/" << gm.attemptFGoal
+			<< " 3PTS:" << gm.made3PTS << "/" << gm.attempt3PTS << " FT:" << gm.madeFT << "/"
+			<< gm.attemptFT << " REB:" << gm.REB << " AST:" << gm.AST << " STL:" << gm.STL <<
+			" BLK:" << gm.BLK << " TO:" << gm.TO << " PF:" << gm.PF << endl;
+
+
 	}
 
 };
@@ -175,23 +187,27 @@ int main()
 		Player p = playerVec.at(i);
 		p.print();
 	}
-	 
+	cout << "NBA STATS PROGRAM" << endl;
 	
 	int input = 0;
 	while (input != 7) {
 
-		input = menuInput(7);
-		cout << "NBA STATS PROGRAM" << endl;
+		cout << "[1]Player Search\n" ;
 
+		input = menuInput(7);
 
 		switch (input) {
 		case 1: {
-			cout << "Player Search Menu (temporary, search by name when has is implemented), pick index" << endl;
+			cout << "Player Search Menu (temporary, search by name when hash is implemented), pick index" << endl;
 			for (int i = 0; i < playerVec.size(); i++) {
 				Player p = playerVec.at(i);
-				p.print();
+				cout << p.getName() << " index (" << i + 1 << ")\n";
 			}
-
+			int choice = menuInput(playerVec.size());
+			Player p = playerVec.at(choice - 1);
+			cout << p.getName() << " pick game 1 to " << GAMESMEASURED << endl;
+			choice = menuInput(GAMESMEASURED);
+			p.printGameStats(choice - 1);
 
 			break;
 		}
