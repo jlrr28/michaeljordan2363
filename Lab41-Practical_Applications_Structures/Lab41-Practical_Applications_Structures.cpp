@@ -230,7 +230,7 @@ int main()
 	vector<string> playerFiles = { "VWembanyama10.txt", "SCastle10.txt", "DVassel.txt", "DHarper.txt",
 	"DFox.txt", "GSantos.txt", "BPodziemski.txt", "Curry.txt", "DGreen.txt", "YLendeborg.txt",
 	"JSmithJr.txt", "ASengun.txt", "FVanVleet.txt", "KDurant.txt", "AThompson.txt", "JLaravia.txt",
-	"LDoncic10.txt", "WKessler.txt", "AReaves.txt", "MThybulle.txt" };
+	"LDoncic10.txt", "WKessler.txt", "AReaves.txt", "MThybulle.txt", "testPlayer.txt"};
 	//cout << playerFiles.at(1);
 
 	//Temporary vector for testingbefore I get the map and hastable ready, 
@@ -369,12 +369,13 @@ int main()
 				cout << p.getName() << " index (" << i + 1 << ")\n";
 			}
 			//int choice = menuInput(playerVec.size());
+			cin.ignore();
 			string search;
 			cout << "Enter Name (Case Doesn't Matter)" << endl;
-			cin >> search;
+			getline(cin, search);
 			int searchKey = gen_hash_index(search);
 			auto it = playerHash.find(searchKey);
-
+			Player p;
 			if (it != playerHash.end()) {
 				cout << "Found key " << search << " , outputting contents." << endl;
 				auto findList = playerHash.at(searchKey);
@@ -382,18 +383,15 @@ int main()
 				//auto it = findList.begin();
 				for (auto it : findList) {
 					if (it.getName() == search) {
-						Player p = it;
+						playerMenu(it);
 					}
 				}
-
-
 			}
 			else
 				cout << "Player " << search << " not found." << endl;
-			
+
 			
 			//Player p = playerVec.at(choice - 1);
-			playerMenu(p);
 			
 			//cout << "Average points " << p.averagePTS() << endl;
 			break;
