@@ -63,6 +63,7 @@ public:
 
 	void insertGame(Game g) { Games.push_back(g); }
 
+	//print methods
 	void print() {
 		cout << team[0] << " "  << team[1] << " " << name << " age " << age << " #" << playerNum << endl;
 
@@ -79,15 +80,20 @@ public:
 
 	void printGameStats(int i) {
 		Game gm = Games.at(i);
-		cout << "Data from game #" << i + 1 << endl;
-		cout << "oppTeam: " << gm.oppTeam << " played?:" << gm.playedInGame << " MIN:"
-			<< gm.MIN << " PTS:" << gm.PTS << " FG:" << gm.madeFGoal << "/" << gm.attemptFGoal
-			<< " 3PTS:" << gm.made3PTS << "/" << gm.attempt3PTS << " FT:" << gm.madeFT << "/"
-			<< gm.attemptFT << " REB:" << gm.REB << " AST:" << gm.AST << " STL:" << gm.STL <<
-			" BLK:" << gm.BLK << " TO:" << gm.TO << " PF:" << gm.PF << endl;
+		cout << "Game:" << i << " ||" << team[0] << " vs " << gm.oppTeam << "|| " << name << " #" << playerNum << " Age:" << age << endl;
+		cout << " MIN:" << gm.MIN << " PTS:" << gm.PTS << " FG:" << gm.madeFGoal << "/" << gm.attemptFGoal
+		<< " 3PTS:" << gm.made3PTS << "/" << gm.attempt3PTS << " FT:" << gm.madeFT << "/"
+		<< gm.attemptFT << " REB:" << gm.REB << " AST:" << gm.AST << " STL:" << gm.STL <<
+		" BLK:" << gm.BLK << " TO:" << gm.TO << " PF:" << gm.PF << endl << endl;
 
 
 	}
+
+	//Averages and totals
+	int averagePTS() {
+
+	}
+
 
 };
 
@@ -192,7 +198,8 @@ int main()
 	int input = 0;
 	while (input != 7) {
 
-		cout << "[1]Player Search\n" ;
+		cout << "[1]Player Search\n" << "[2]Compare Players\n"
+			<< "[3]Leaderboard\n" << "[4]Team menu\n" << "[5] \n";
 
 		input = menuInput(7);
 
@@ -213,22 +220,26 @@ int main()
 		}
 		case 2: 
 			//Pick 2 players to compre
+			cout << "coming soon" << endl;
 			break;
 		
 		case 3: 
 			//Leaderboard -> Leaderboard menu
+			cout << "coming soon" << endl;
 			break;
 		
 		case 4: 
 			//Print team roster
+			cout << "coming soon" << endl;
 			break;
-		
 		case 5: 
 			//
+			cout << "coming soon" << endl;
 			break;
 		
 		case 6: 
 			//
+			cout << "coming soon" << endl;
 			break;
 		
 		default: break;
