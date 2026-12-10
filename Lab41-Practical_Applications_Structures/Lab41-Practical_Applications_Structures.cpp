@@ -180,6 +180,16 @@ public:
 
 };
 
+int gen_hash_index(string str) {
+	int aSum = 0;
+	//cout << str << endl;
+	for (int i = 0; i < str.length(); i++) {
+		//cout << (int)str.at(i) << endl;
+		aSum += (int)str.at(i);
+	};
+	return aSum;
+}
+
 int menuInput(int i);
 
 void playerMenu(Player p) {
@@ -223,6 +233,8 @@ int main()
 	//Temporary vector for testingbefore I get the map and hastable ready, 
 	vector<Player> playerVec; 
 
+	map<string, list<Player>> teamMap;
+	map<int, list<Player>> playerHash;
 
 	//ifstream fin;
 	for (int i = 0; i < playerFiles.size(); i++) {
@@ -299,7 +311,10 @@ int main()
 				tempPlayer.insertGame(tempGame);
 			}
 			//tempPlayer.print();
+			
 			playerVec.push_back(tempPlayer);
+			teamMap[tempPlayer.getAbreviation()].push_back(tempPlayer);
+			playerHash[gen_hash_index(tempPlayer.getName())].push_back(tempPlayer);
 		}
 		fin.close();
 	}
@@ -311,6 +326,26 @@ int main()
 		p.print();
 	}
 	*/
+
+	cout << "PRINTING MAP CONTENTS" << endl;
+	for (auto pair : teamMap) {
+		cout << "TEAM:" << pair.first << endl;
+		for (auto player : teamMap.at(pair.first)) {
+			cout << player.getName() << endl;
+
+		}
+		cout << endl;
+	}
+
+	cout << "PRINTING PLAYER  CONTENTS" << endl;
+	for (auto pair : teamMap) {
+		cout << "TEAM:" << pair.first << endl;
+		for (auto player : teamMap.at(pair.first)) {
+			cout << player.getName() << endl;
+
+		}
+		cout << endl;
+	}
 
 	cout << playerVec.size() << " players input" << endl;
 	cout << "NBA STATS PROGRAM" << endl;
