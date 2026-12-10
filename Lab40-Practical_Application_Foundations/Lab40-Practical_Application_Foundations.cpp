@@ -58,7 +58,7 @@ public:
 	Player() { team = { "NOT", "No Team" }; name = "Nobody"; age = 999; playerNum = 100; }
 	Player(array<string, 2> t, string n, int a, int pN) { team = t; name = n; age = a;  playerNum = pN; }
 	// Set/Get
-
+	string getName() { return name; }
 
 
 	void insertGame(Game g) { Games.push_back(g); }
@@ -181,15 +181,20 @@ int main()
 	while (input != 7) {
 
 		input = menuInput(7);
-		cout << "NBA STS"
+		cout << "NBA STATS PROGRAM" << endl;
 
 
 		switch (input) {
-		case 1: 
-			
+		case 1: {
+			cout << "Player Search Menu (temporary, search by name when has is implemented), pick index" << endl;
+			for (int i = 0; i < playerVec.size(); i++) {
+				Player p = playerVec.at(i);
+				p.print();
+			}
 
 
 			break;
+		}
 		case 2: 
 			//Pick 2 players to compre
 			break;
