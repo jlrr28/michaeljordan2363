@@ -93,6 +93,11 @@ public:
 	}
 
 	//Averages and totals
+	double averageMIN() {
+		double average = accumulate(Games.begin(), Games.end(), 0, [](int a, Game& g) { return a + g.MIN; });
+		return average / Games.size();
+	}
+	
 	double averagePTS() {
 		double average = accumulate(Games.begin(), Games.end(), 0, [](int a, Game& g) { return a + g.PTS; });
 		return average/Games.size();
@@ -132,11 +137,30 @@ public:
 
 	double FGpercentage() {
 		int made = accumulate(Games.begin(), Games.end(), 0, [](int a, Game& g) { return a + g.madeFGoal; });
-		int attempt = accumulate(Games.begin(), Games.end(), 0, [](int a, Game& g) { return a + g.TO; });
-		
-
+		int attempt = accumulate(Games.begin(), Games.end(), 0, [](int a, Game& g) { return a + g.attemptFGoal; });
+		double percentage = (made / attempt) * 100;
+		return percentage;
+	}
+	double ThreePTpercentage() {
+		int made = accumulate(Games.begin(), Games.end(), 0, [](int a, Game& g) { return a + g.made3PTS; });
+		int attempt = accumulate(Games.begin(), Games.end(), 0, [](int a, Game& g) { return a + g.attempt3PTS; });
+		double percentage = (made / attempt) * 100;
+		return percentage;
+	}
+	double FTpercentage() {
+		int made = accumulate(Games.begin(), Games.end(), 0, [](int a, Game& g) { return a + g.madeFT; });
+		int attempt = accumulate(Games.begin(), Games.end(), 0, [](int a, Game& g) { return a + g.attemptFT; });
+		double percentage = (made / attempt)*100;
+		return percentage;
 	}
 
+	void printAllGamesStats() {
+		cout << GAMESMEASURED << " games" << " ||" << team[0] << "|| " << name << " #" << playerNum << " Age:" << age << endl;
+		cout << " MIN:" << averageMIN() << " PTS:" << averagePTS ()<< " FG%:" << FGpercentage() << 
+		 " 3PTS%:" << ThreePTpercentage() << " FT%:" << FTpercentage() << " REB:" << averageREB() << " AST:" << averageAST() << " STL:" << averageSTL() <<
+			" BLK:" << averageBLK() << " TO:" << averageTO() << " PF:" << averagePF() << endl << endl;
+
+	}
 
 };
 
@@ -264,6 +288,7 @@ int main()
 			cout << p.getName() << " pick game 1 to " << GAMESMEASURED << endl;
 			choice = menuInput(GAMESMEASURED);
 			p.printGameStats(choice - 1);
+			p.printAllGamesStats();
 			//cout << "Average points " << p.averagePTS() << endl;
 			break;
 		}
