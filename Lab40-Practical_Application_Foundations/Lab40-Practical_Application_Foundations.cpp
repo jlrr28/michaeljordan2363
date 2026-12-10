@@ -136,29 +136,29 @@ public:
 	//Percentages
 
 	double FGpercentage() {
-		int made = accumulate(Games.begin(), Games.end(), 0, [](int a, Game& g) { return a + g.madeFGoal; });
-		int attempt = accumulate(Games.begin(), Games.end(), 0, [](int a, Game& g) { return a + g.attemptFGoal; });
+		double made = accumulate(Games.begin(), Games.end(), 0, [](int a, Game& g) { return a + g.madeFGoal; });
+		double attempt = accumulate(Games.begin(), Games.end(), 0, [](int a, Game& g) { return a + g.attemptFGoal; });
 		double percentage = (made / attempt) * 100;
 		return percentage;
 	}
 	double ThreePTpercentage() {
-		int made = accumulate(Games.begin(), Games.end(), 0, [](int a, Game& g) { return a + g.made3PTS; });
-		int attempt = accumulate(Games.begin(), Games.end(), 0, [](int a, Game& g) { return a + g.attempt3PTS; });
+		double made = accumulate(Games.begin(), Games.end(), 0, [](int a, Game& g) { return a + g.made3PTS; });
+		double attempt = accumulate(Games.begin(), Games.end(), 0, [](int a, Game& g) { return a + g.attempt3PTS; });
 		double percentage = (made / attempt) * 100;
 		return percentage;
 	}
 	double FTpercentage() {
-		int made = accumulate(Games.begin(), Games.end(), 0, [](int a, Game& g) { return a + g.madeFT; });
-		int attempt = accumulate(Games.begin(), Games.end(), 0, [](int a, Game& g) { return a + g.attemptFT; });
+		double made = accumulate(Games.begin(), Games.end(), 0, [](int a, Game& g) { return a + g.madeFT; });
+		double attempt = accumulate(Games.begin(), Games.end(), 0, [](int a, Game& g) { return a + g.attemptFT; });
 		double percentage = (made / attempt)*100;
 		return percentage;
 	}
 
 	void printAllGamesStats() {
 		cout << GAMESMEASURED << " games" << " ||" << team[0] << "|| " << name << " #" << playerNum << " Age:" << age << endl;
-		cout << " MIN:" << averageMIN() << " PTS:" << averagePTS ()<< " FG%:" << FGpercentage() << 
-		 " 3PTS%:" << ThreePTpercentage() << " FT%:" << FTpercentage() << " REB:" << averageREB() << " AST:" << averageAST() << " STL:" << averageSTL() <<
-			" BLK:" << averageBLK() << " TO:" << averageTO() << " PF:" << averagePF() << endl << endl;
+		cout << " MIN:" << averageMIN() << " PTS:" << averagePTS ()<< " FG%:" << FGpercentage() << " 3PTS%:" << ThreePTpercentage() 
+		<< " FT%:" << FTpercentage() << " REB:" << averageREB() << " AST:" << averageAST() << " STL:" << averageSTL() << " BLK:" 
+		<< averageBLK() << " TO:" << averageTO() << " PF:" << averagePF() << endl << endl;
 
 	}
 
@@ -183,7 +183,7 @@ int main()
 		ifstream fin;
 		fin.open(playerFiles.at(i));
 		if (fin.good()) {
-			cout << "Opening " << playerFiles.at(i) << endl;
+			//cout << "Opening " << playerFiles.at(i) << endl;
 
 			string abreviation;
 			getline(fin, abreviation);
@@ -265,6 +265,7 @@ int main()
 		p.print();
 	}
 	*/
+	
 	cout << playerVec.size() << " players input" << endl;
 	cout << "NBA STATS PROGRAM" << endl;
 	
