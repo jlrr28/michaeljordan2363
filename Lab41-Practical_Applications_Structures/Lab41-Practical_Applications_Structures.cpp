@@ -186,22 +186,16 @@ public:
 
 int gen_hash_index(string str) {
 	int aSum = 0;
-	//cout << str << endl;
-	
 	for (int i = 0; i < str.length(); i++) {
-		str.at(i) = putchar(tolower(str.at(i)));
-		//cout << (int)str.at(i) << endl;
+		str.at(i) = char(tolower(str.at(i)));
 		aSum += (int)str.at(i);
 	};
 	return aSum;
 }
 
 string lower(string str) {
-
 	for (int i = 0; i < str.length(); i++) {
-		str.at(i) = putchar(tolower(str.at(i)));
-		//cout << (int)str.at(i) << endl;
-		//aSum += (int)str.at(i);
+		str.at(i) = char(tolower(str.at(i)));
 	};
 	return str;
 }
@@ -269,7 +263,81 @@ void teamMenu(list<Player> t) {
 	}
 }
 
-void inputPlayers(vector<Player> &pV, map<string,list<Player>> &teamMap, map<int, list<Player>> pH){}
+void inputPlayers(vector<Player> &pV, map<string,list<Player>> &tM, map<int, list<Player>> &pH, string f){
+	ifstream fin;
+	fin.open(f);
+	if (fin.good()) {
+		//cout << "Opening " << playerFiles.at(i) << endl;
+
+		string abreviation;
+		getline(fin, abreviation);
+		string teamName;
+		getline(fin, teamName);
+
+		array<string, 2> tempArray = { abreviation, teamName };
+		string playerName;
+		getline(fin, playerName);
+
+		int age;
+		fin >> age;
+		int playerNum;
+		fin >> playerNum;
+		Player tempPlayer(tempArray, playerName, age, playerNum);
+
+		for (int j = 0; j < GAMESMEASURED; j++) {
+			bool winLoss;
+			fin >> winLoss;
+
+			fin.ignore();
+			string oppTeam;
+			getline(fin, oppTeam);
+
+			bool played;
+			fin >> played;
+			int MIN;
+			fin >> MIN;
+			int PTS;
+			fin >> PTS;
+
+			int mFG;
+			fin >> mFG;
+			int aFG;
+			fin >> aFG;
+
+			int m3PTS;
+			fin >> m3PTS;
+			int a3PTS;
+			fin >> a3PTS;
+
+			int mFT;
+			fin >> mFT;
+			int aFT;
+			fin >> aFT;
+
+			int REB;
+			fin >> REB;
+			int AST;
+			fin >> AST;
+			int STL;
+			fin >> STL;
+			int BLK;
+			fin >> BLK;
+			int TO;
+			fin >> TO;
+			int PF;
+			fin >> PF;
+
+			fin.ignore();
+
+			Game tempGame(winLoss, oppTeam, played, MIN, PTS, mFG, aFG, m3PTS, a3PTS, mFT, aFT, REB, AST, STL, BLK, TO, PF);
+			tempPlayer.insertGame(tempGame);
+		}
+		pV.push_back(tempPlayer);
+		tM[tempPlayer.getAbreviation()].push_back(tempPlayer);
+		pH[gen_hash_index(tempPlayer.getName())].push_back(tempPlayer);
+	}
+	fin.close();
+}
 
 int main()
 {
@@ -277,104 +345,15 @@ int main()
 	"DFox.txt", "GSantos.txt", "BPodziemski.txt", "Curry.txt", "DGreen.txt", "YLendeborg.txt",
 	"JSmithJr.txt", "ASengun.txt", "FVanVleet.txt", "KDurant.txt", "AThompson.txt", "JLaravia.txt",
 	"LDoncic10.txt", "WKessler.txt", "AReaves.txt", "MThybulle.txt", "testPlayer.txt"};
-	//cout << playerFiles.at(1);
 
-	//Temporary vector for testingbefore I get the map and hastable ready, 
 	vector<Player> playerVec; 
 	map<string, list<Player>> teamMap;
 	map<int, list<Player>> playerHash;
 
-	//ifstream fin;
 	for (int i = 0; i < playerFiles.size(); i++) {
-		ifstream fin;
-		fin.open(playerFiles.at(i));
-		if (fin.good()) {
-			//cout << "Opening " << playerFiles.at(i) << endl;
-
-			string abreviation;
-			getline(fin, abreviation);
-			string teamName;
-			getline(fin, teamName);
-
-			array<string, 2> tempArray = { abreviation, teamName };
-
-			string playerName;
-			getline(fin, playerName);
-			//cout << playerName << endl;
-			//fin.ignore();
-			int age;
-			fin >> age;
-			int playerNum;
-			fin >> playerNum;
-			Player tempPlayer(tempArray, playerName, age, playerNum);
-			//fin.ignore();
-
-			for (int j = 0; j < GAMESMEASURED; j++) {
-				bool winLoss;
-				fin >> winLoss;
-				//cout << winLoss << endl;
-				fin.ignore();
-				string oppTeam;
-				getline(fin, oppTeam);
-				//cout << oppTeam << endl;
-
-				bool played;
-				fin >> played;
-				int MIN;
-				fin >> MIN;
-				int PTS;
-				fin >> PTS;
-
-				int mFG;
-				fin >> mFG;
-				int aFG;
-				fin >> aFG;
-
-				int m3PTS;
-				fin >> m3PTS;
-				int a3PTS;
-				fin >> a3PTS;
-
-				int mFT;
-				fin >> mFT;
-				int aFT;
-				fin >> aFT;
-
-				int REB;
-				fin >> REB;
-				int AST;
-				fin >> AST;
-				int STL;
-				fin >> STL;
-				int BLK;
-				fin >> BLK;
-				int TO;
-				fin >> TO;
-				int PF;
-				fin >> PF;
-
-				fin.ignore();
-
-				Game tempGame(winLoss, oppTeam, played, MIN, PTS, mFG, aFG, m3PTS, a3PTS, mFT, aFT, REB, AST, STL, BLK, TO, PF);
-				tempPlayer.insertGame(tempGame);
-			}
-			//tempPlayer.print();
-			
-			playerVec.push_back(tempPlayer);
-			teamMap[tempPlayer.getAbreviation()].push_back(tempPlayer);
-			playerHash[gen_hash_index(tempPlayer.getName())].push_back(tempPlayer);
-		}
-		fin.close();
+		inputPlayers(playerVec, teamMap, playerHash, playerFiles.at(i));
 	}
-
 	/*
-	for (int i = 0; i < playerVec.size(); i++) {
-		cout << "|||||||||||||||||" << endl;
-		Player p = playerVec.at(i);
-		p.print();
-	}
-	*/
-
 	cout << "PRINTING MAP CONTENTS" << endl;
 	for (auto pair : teamMap) {
 		cout << "TEAM:" << pair.first << endl;
@@ -393,7 +372,7 @@ int main()
 
 		}
 		cout << endl;
-	}
+	}*/
 
 	cout << playerVec.size() << " players input" << endl;
 	cout << "NBA STATS PROGRAM" << endl;
