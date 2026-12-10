@@ -368,7 +368,7 @@ int main()
 	while (input != 7) {
 
 		cout << "[1]Player Search\n" << "[2]Compare Players\n"
-			<< "[3]Leaderboard\n" << "[4]Team menu\n" << "[5] \n";
+			<< "[3]Team Menu\n" << "[4]Leader Board\n" << "[5] \n";
 
 		input = menuInput(7);
 
@@ -390,8 +390,6 @@ int main()
 			if (it != playerHash.end()) {
 				cout << "Found key " << search << " , outputting contents." << endl;
 				auto findList = playerHash.at(searchKey);
-				//auto p = find.find(search);
-				//auto it = findList.begin();
 				for (auto it : findList) {
 					if (lower(it.getName()) == search) {
 						playerMenu(it);
@@ -412,11 +410,14 @@ int main()
 			cout << "coming soon" << endl;
 			break;
 
-		case 3:
-			//Leaderboard -> Leaderboard menu
-			cout << "coming soon" << endl;
+		case 3: {
+			
+			cin.ignore();
+			string search;
+			cout << "Enter Name (Case Doesn't Matter)" << endl;
+			getline(cin, search);
 			break;
-
+		}
 		case 4:
 			//Print team roster
 			cout << "coming soon" << endl;
