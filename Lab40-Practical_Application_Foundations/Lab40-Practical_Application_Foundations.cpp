@@ -83,7 +83,7 @@ int menuInput(int i);
 
 int main()
 {
-	vector<string> playerFiles = { "VWembanyama.txt", "SCastle.txt"};
+	vector<string> playerFiles = { "VWembanyama.txt", "SCastle.txt","LDoncic.txt"};
 	//cout << playerFiles.at(1);
 	
 	//Temporary vector for testingbefore I get the map and hastable ready, 
@@ -164,15 +164,18 @@ int main()
 				Game tempGame(winLoss, oppTeam, played, MIN, PTS, mFG, aFG, m3PTS, a3PTS, mFT, aFT, REB, AST, STL, BLK, TO, PF);
 				tempPlayer.insertGame(tempGame);
 			}
-			tempPlayer.print();
+			//tempPlayer.print();
 			playerVec.push_back(tempPlayer);
 		}
 		fin.close();
 	}
 
-	
-	//Player p = playerVec.at(1);
-	//p.print();
+	for (int i = 0; i < playerVec.size(); i++) {
+		cout << "|||||||||||||||||" << endl;
+		Player p = playerVec.at(i);
+		p.print();
+	}
+
 	
 	int input = 0;
 	while (input != 7) {
