@@ -377,8 +377,16 @@ int main()
 
 			if (it != playerHash.end()) {
 				cout << "Found key " << search << " , outputting contents." << endl;
-				auto find = playerHash.at(searchKey);
-				auto p = find.find(search);
+				auto findList = playerHash.at(searchKey);
+				//auto p = find.find(search);
+				//auto it = findList.begin();
+				for (auto it : findList) {
+					if (it.getName() == search) {
+						Player p = it;
+					}
+				}
+
+
 			}
 			else
 				cout << "Player " << search << " not found." << endl;
