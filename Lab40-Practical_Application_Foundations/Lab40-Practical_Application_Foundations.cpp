@@ -68,7 +68,7 @@ public:
 
 		for (int i = 0; i < GAMESMEASURED ; i++) {
 			auto gm = Games.at(i);
-			cout << "Data from game #" << i << endl;
+			cout << "Data from game #" << i + 1 << endl;
 			cout << "oppTeam: " << gm.oppTeam << " played?:" << gm.playedInGame << " MIN:"
 			<< gm.MIN << " PTS:" << gm.PTS << " FG:" << gm.madeFGoal << "/" << gm.attemptFGoal
 			<< " 3PTS:" << gm.made3PTS << "/" << gm.attempt3PTS << " FT:" << gm.madeFT << "/"
@@ -84,28 +84,29 @@ int menuInput(int i);
 int main()
 {
 	vector<string> playerFiles = { "VWembanyama.txt", "SCastle.txt"};
-
-	//Player player1;
-
-	//Game game1;
-	//player1.insertGame(game1);
-	//player1.print();
+	//cout << playerFiles.at(1);
 	
-	ifstream fin;
-	fin.open("VWembanyama.txt");
-	if (fin.good()) {
-			cout << "Opening " << playerFiles.at(0) << endl;
-						
+	//Temporary vector for testingbefore I get the map and hastable ready, 
+	vector<Player> playerVec;
+
+	
+	//ifstream fin;
+	for (int i = 0; i < playerFiles.size(); i++) {
+		ifstream fin;
+		fin.open(playerFiles.at(i));
+		if (fin.good()) {
+			cout << "Opening " << playerFiles.at(i) << endl;
+
 			string abreviation;
 			getline(fin, abreviation);
 			string teamName;
 			getline(fin, teamName);
-			
-			array<string, 2> tempArray = {abreviation, teamName};
-			
+
+			array<string, 2> tempArray = { abreviation, teamName };
+
 			string playerName;
 			getline(fin, playerName);
-			cout << playerName << endl;
+			//cout << playerName << endl;
 			//fin.ignore();
 			int age;
 			fin >> age;
@@ -113,15 +114,15 @@ int main()
 			fin >> playerNum;
 			Player tempPlayer(tempArray, playerName, age, playerNum);
 			//fin.ignore();
-			
-			for (int j = 0; j < GAMESMEASURED ; j++) {
+
+			for (int j = 0; j < GAMESMEASURED; j++) {
 				bool winLoss;
 				fin >> winLoss;
 				//cout << winLoss << endl;
 				fin.ignore();
 				string oppTeam;
 				getline(fin, oppTeam);
-				cout << oppTeam << endl;
+				//cout << oppTeam << endl;
 
 				bool played;
 				fin >> played;
@@ -164,11 +165,14 @@ int main()
 				tempPlayer.insertGame(tempGame);
 			}
 			tempPlayer.print();
-			
+			playerVec.push_back(tempPlayer);
+		}
+		fin.close();
 	}
-	fin.close();
+
 	
-	
+	//Player p = playerVec.at(1);
+	//p.print();
 	
 	int input = 0;
 	while (input != 7) {
