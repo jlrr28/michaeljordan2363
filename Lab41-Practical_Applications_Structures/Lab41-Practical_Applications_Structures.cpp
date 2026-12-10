@@ -135,16 +135,7 @@ public:
 
 
 	//Prints
-	void printAllGamesAverages() {
-		cout << setprecision(3);
-		cout << GAMESMEASURED << " games" << " ||" << team[0] << "|| " << name << " #" << playerNum << " Age:" << age << endl;
-		cout << " MIN:" << averageMIN() << " PTS:" << averagePTS() << " FG%:" << FGpercentage() << " 3PTS%:" << ThreePTpercentage()
-			<< " FT%:" << FTpercentage() << " REB:" << averageREB() << " AST:" << averageAST() << " STL:" << averageSTL() << " BLK:"
-			<< averageBLK() << " TO:" << averageTO() << " PF:" << averagePF() << endl << endl;
-
-	}
-
-	void print() {
+	void printRaw() {
 		cout << team[0] << " " << team[1] << " " << name << " age " << age << " #" << playerNum << endl;
 
 		for (int i = 0; i < GAMESMEASURED; i++) {
@@ -158,9 +149,19 @@ public:
 		}
 	}
 
+
+	void printAllGamesAverages() {
+		cout << setprecision(3);
+		cout << GAMESMEASURED << " games" << " ||" << team[1] << "|| " << name << " #" << playerNum << " Age:" << age << endl;
+		cout << " MIN:" << averageMIN() << " PTS:" << averagePTS() << " FG%:" << FGpercentage() << " 3PTS%:" << ThreePTpercentage()
+			<< " FT%:" << FTpercentage() << " REB:" << averageREB() << " AST:" << averageAST() << " STL:" << averageSTL() << " BLK:"
+			<< averageBLK() << " TO:" << averageTO() << " PF:" << averagePF() << endl << endl;
+
+	}
+
 	void printGameStats(int i) {
 		Game gm = Games.at(i);
-		cout << "Game:" << i + 1 << " ||" << team[0] << " vs " << gm.oppTeam << "|| " << name << " #" << playerNum << " Age:" << age;
+		cout << "Game:" << i + 1 << " ||" << team[1] << " vs " << gm.oppTeam << "|| " << name << " #" << playerNum << " Age:" << age;
 		if (gm.playedInGame == 0) cout << "  *DID NOT PLAY*";
 		cout << endl << " MIN:" << gm.MIN << " PTS:" << gm.PTS << " FG:" << gm.madeFGoal << "/" << gm.attemptFGoal << " 3PTS:"
 		<< gm.made3PTS << "/" << gm.attempt3PTS << " FT:" << gm.madeFT << "/" << gm.attemptFT << " REB:" << gm.REB << " AST:" 
@@ -186,11 +187,21 @@ int gen_hash_index(string str) {
 	//cout << str << endl;
 	
 	for (int i = 0; i < str.length(); i++) {
-		putchar(tolower(str.at(i)));
+		str.at(i) = putchar(tolower(str.at(i)));
 		//cout << (int)str.at(i) << endl;
 		aSum += (int)str.at(i);
 	};
 	return aSum;
+}
+
+string lower(string str) {
+
+	for (int i = 0; i < str.length(); i++) {
+		str.at(i) = putchar(tolower(str.at(i)));
+		//cout << (int)str.at(i) << endl;
+		//aSum += (int)str.at(i);
+	};
+	return str;
 }
 
 int menuInput(int i);
@@ -382,7 +393,7 @@ int main()
 				//auto p = find.find(search);
 				//auto it = findList.begin();
 				for (auto it : findList) {
-					if (it.getName() == search) {
+					if (lower(it.getName()) == search) {
 						playerMenu(it);
 					}
 				}
