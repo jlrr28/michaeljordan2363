@@ -12,7 +12,7 @@
 #include <fstream>
 using namespace std;
 
-const int GAMESMEASURED = 2;
+const int GAMESMEASURED = 10;
 
 //Choosing to name some of my variables to mirror the way stats are traditionally displayed,
 //rather than name them based on normal coding convention, hope you are good with that
@@ -104,7 +104,7 @@ int menuInput(int i);
 
 int main()
 {
-	vector<string> playerFiles = { "VWembanyama.txt", "SCastle.txt","LDoncic.txt"};
+	vector<string> playerFiles = { "VWembanyama10.txt", "SCastle10.txt","LDoncic10.txt"};
 	//cout << playerFiles.at(1);
 	
 	//Temporary vector for testingbefore I get the map and hastable ready, 
