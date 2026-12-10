@@ -66,6 +66,8 @@ public:
 	// Set/Get
 	string getName() { return name; }
 	string getAbreviation() { return team[0]; }
+	string getTeamName() { return team[1]; }
+	
 	int getPlayerNum() { return playerNum; }
 
 	void insertGame(Game g) { Games.push_back(g); }
@@ -233,6 +235,37 @@ void playerMenu(Player p) {
 	default:
 		break;
 	
+	}
+}
+
+void teamMenu(list<Player> t) {
+	Player p = t.front();
+	cout << "|| " << p.getAbreviation() << " || " << p.getTeamName() << " || "
+	<< t.size() << " player input to roster ||\n";
+	cout << "[1]Print Roster\n" << "[2]Print All Game Stat Lines\n"
+		<< "[3]Print All Game Averages\n";
+	int choice = menuInput(3);
+	//cout << p.getName() << " pick game 1 to " << GAMESMEASURED << endl
+	switch (choice) {
+	case 1: {
+		cout << p.getName() << " Pick Game 1 to " << GAMESMEASURED << endl;
+		choice = menuInput(GAMESMEASURED);
+		p.printGameStats(choice - 1);
+		break;
+	}
+	case 2: {
+		p.printAllGameStatLines();
+		cout << "AVERAGES AND PERCENTAGES FROM " << GAMESMEASURED << endl;
+		p.printAllGamesAverages();
+		break;
+	}
+	case 3: {
+		p.printAllGamesAverages();
+		break;
+	}
+	default:
+		break;
+
 	}
 }
 
@@ -410,12 +443,22 @@ int main()
 			cout << "coming soon" << endl;
 			break;
 
-		case 3: {
-			
+		case 3: {//Team menu
+			cout << " || ";
+			for (auto key : teamMap) cout << key.first << " || ";
+			cout << endl << "Enter Team to Search" << endl;
 			cin.ignore();
 			string search;
-			cout << "Enter Name (Case Doesn't Matter)" << endl;
 			getline(cin, search);
+			auto it = teamMap.find(search);
+			Player p;
+			if (it != teamMap.end()) {
+				cout << "Found key " << search << " " << endl;
+				
+			}
+			else
+				cout << "Team " << search << " not found." << endl;
+			
 			break;
 		}
 		case 4:
