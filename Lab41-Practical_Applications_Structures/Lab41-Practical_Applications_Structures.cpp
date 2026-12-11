@@ -221,6 +221,26 @@ string lower(string str) {
 
 int menuInput(int i);
 
+Player playerSearch(map<int, list<Player>>pH, string s) {
+	int searchKey = gen_hash_index(s);
+	auto it = pH.find(searchKey);
+	Player p;
+	if (it != pH.end()) {
+		//cout << "Found key " << search << " , outputting contents." << endl;
+		auto findList = pH.at(searchKey);
+		for (auto it : findList) {
+			if (lower(it.getName()) == lower(s)) {
+				cout << it.getName() << endl;
+				return it;
+			}
+		}
+	}
+	else {
+		cout << "Player " << s << " not found." << endl;
+		return 0;
+	}
+}
+
 void playerMenu(Player p) {
 	cout << "|| " << p.getAbreviation() << " || " << p.getName() << " #" << p.getPlayerNum()
 		<< " || " << endl;
@@ -254,23 +274,7 @@ void playerMenu(Player p) {
 	}
 }
 
-Player playerSearch(map<int, list<Player>>pH, string s) {
-	int searchKey = gen_hash_index(s);
-	auto it = pH.find(searchKey);
-	Player p;
-	if (it != pH.end()) {
-		//cout << "Found key " << search << " , outputting contents." << endl;
-		auto findList = pH.at(searchKey);
-		for (auto it : findList) {
-			if (lower(it.getName()) == lower(s)) {
-				cout << it.getName() << endl;
-				return it;
-			}
-		}
-	}
-	else
-		cout << "Player " << s << " not found." << endl;
-}
+
 
 void teamMenu(list<Player> t) {
 	Player first = t.front();
@@ -279,8 +283,8 @@ void teamMenu(list<Player> t) {
 	int choice = 0;
 	while (choice != 4) {
 		cout << "[1]Print Roster\n" << "[2]Pick Game\n"
-			<< "[3]Print All Game Averages\n" << "[4]Leave Menu\n";
-		choice = menuInput(4);
+		<< "[3]Print All Game Averages\n" << "[4]Leave Menu\n";
+		int choice = menuInput(4);
 		switch (choice) {
 		case 1: {
 			for (Player p : t) {
@@ -451,7 +455,7 @@ int main()
 			string search;
 			cout << "Enter Name (Case Doesn't Matter)" << endl;
 			getline(cin, search);
-			
+			if(playerSearch(playerHash, search))
 			playerMenu(playerSearch(playerHash, search));
 			
 			//Player p = playerVec.at(choice - 1);
