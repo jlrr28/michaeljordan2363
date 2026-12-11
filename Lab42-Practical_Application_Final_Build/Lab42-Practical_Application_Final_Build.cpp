@@ -294,7 +294,7 @@ void printSetTotals(multiset<comparator> pS) {
 
 void leaderBoardMenu(vector<Player> pV) {
 
-
+ 
 
 	printSetTotals(setTotalPTS(pV));
 
