@@ -221,7 +221,13 @@ string lower(string str) {
 
 int menuInput(int i);
 
-Player playerSearch(map<int, list<Player>>pH, string s) {
+Player playerSearch(map<int, list<Player>>pH) {
+	
+	cin.ignore();
+	string s;
+	cout << "Enter Name (Case Doesn't Matter)" << endl;
+	getline(cin, s);
+	
 	int searchKey = gen_hash_index(s);
 	auto it = pH.find(searchKey);
 	Player p;
@@ -235,10 +241,10 @@ Player playerSearch(map<int, list<Player>>pH, string s) {
 			}
 		}
 	}
-	else {
+	else 
 		cout << "Player " << s << " not found." << endl;
-		return 0;
-	}
+
+	
 }
 
 void playerMenu(Player p) {
@@ -421,7 +427,7 @@ int main()
 		}
 		cout << endl;
 	}
-
+	
 	cout << "PRINTING PLAYER HASH CONTENTS" << endl;
 	for (auto pair : playerHash) {
 		cout << "Player Key:" << pair.first << endl;
@@ -451,12 +457,9 @@ int main()
 				cout << p.getName() << " index (" << i + 1 << ")\n";
 			}
 			//int choice = menuInput(playerVec.size());
-			cin.ignore();
-			string search;
-			cout << "Enter Name (Case Doesn't Matter)" << endl;
-			getline(cin, search);
-			if(playerSearch(playerHash, search))
-			playerMenu(playerSearch(playerHash, search));
+
+			//if(playerSearch(playerHash, search))
+			playerMenu(playerSearch(playerHash));
 			
 			//Player p = playerVec.at(choice - 1);
 			
