@@ -306,7 +306,7 @@ void teamMenu(list<Player> t) {
 			cout << setfill('-') << setw(100) << "\n";
 			for (Player p : t) {
 				p.printAllGamesAveragesSimple();
-				cout << setfill('-') << setw(100) << "\n";
+				cout << setfill('-') << setw(100) << "\n"; 
 			}
 			break;
 		}
