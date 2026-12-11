@@ -300,6 +300,8 @@ public:
 
 };
 
+
+//Total Sets 
 multiset<comparator> setTotalPTS(vector<Player> pV) {
 	multiset<comparator> playerSet;
 	cout << "TOTAL 3 POINT LEADER BOARD" << endl;
