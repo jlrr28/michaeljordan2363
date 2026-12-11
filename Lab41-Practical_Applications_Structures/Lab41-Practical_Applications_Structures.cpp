@@ -411,7 +411,7 @@ void printPlayerComparison(Player p1, Player p2){
 	if (p1.averagePTS() > p2.averagePTS()) cout << "\xfb" << p1.averagePTS() << "||" << p2.averagePTS() << endl;
 	else cout << p1.averagePTS() << "||" << p2.averagePTS() << "\xfb\n";
 
-
+	 
 }	
 
 int main()
