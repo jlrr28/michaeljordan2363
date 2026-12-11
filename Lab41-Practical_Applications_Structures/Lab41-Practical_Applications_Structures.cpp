@@ -376,16 +376,6 @@ void inputPlayers(vector<Player> &pV, map<string,list<Player>> &tM, map<int, lis
 
 Player playerSearch(map<int, list<Player>>pH) {
 
-	cout << "PRINTING PLAYER HASH CONTENTS" << endl;
-	for (auto pair : pH) {
-		cout << "Player Key:" << pair.first << endl;
-		for (auto player : pH.at(pair.first)) {
-			cout << player.getName() << endl;
-
-		}
-		cout << endl;
-	}
-
 	cin.ignore();
 	string s;
 	cout << "Enter Name (Case Doesn't Matter)" << endl;
@@ -395,7 +385,7 @@ Player playerSearch(map<int, list<Player>>pH) {
 	auto it = pH.find(searchKey);
 	Player p;
 	if (it != pH.end()) {
-		cout << "Found key " << s << " , outputting contents." << endl;
+		//cout << "Found key " << s << " , outputting contents." << endl;
 		auto findList = pH.at(searchKey);
 		for (auto it : findList) {
 			if (lower(it.getName()) == lower(s)) {
@@ -405,7 +395,12 @@ Player playerSearch(map<int, list<Player>>pH) {
 		}
 	}
 	else
-		cout << "Player " << s << " not found." << endl;
+		cout << "Player " << s << " not found. Check Spelling." << endl;
+
+}
+
+void printPlayerComparison(Player p1, Player p2){
+
 
 }
 
@@ -466,18 +461,24 @@ int main()
 
 			//if(playerSearch(playerHash, search))
 			Player p = playerSearch(playerHash);
-			playerMenu(p);
+			if(p.getName() != "") playerMenu(p);
 			
 			//Player p = playerVec.at(choice - 1);
 			
 			//cout << "Average points " << p.averagePTS() << endl;
 			break;
 		}
-		case 2:
-			//Pick 2 players to compre
-			cout << "coming soon" << endl;
+		case 2: {
+			cout << "Pick First Player" << endl;
+			Player player1 = playerSearch(playerHash);
+			if (player1.getName() != "") {
+				cout << "Pick First Player" << endl;
+				Player player2 = playerSearch(playerHash);
+				if (player1.getName() != "") printPlayerComparison(player1, player2);
+			}
+				
 			break;
-
+		}
 		case 3: {//Team menu
 			cout << " || ";
 			for (auto key : teamMap) cout << key.first << " || ";
