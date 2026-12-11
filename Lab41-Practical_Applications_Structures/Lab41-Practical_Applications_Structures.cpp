@@ -270,7 +270,7 @@ void teamMenu(list<Player> t) {
 			cout << setfill('-') << setw(100) << "\n";
 		}
 
-		break;
+		break; 
 	}
 	case 3: {
 		//p.printAllGamesAverages();
