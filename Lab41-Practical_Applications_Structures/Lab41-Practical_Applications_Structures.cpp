@@ -73,7 +73,6 @@ public:
 
 	void insertGame(Game g) { Games.push_back(g); }
 
-
 	//Averages and totals
 	double averageMIN() {
 		double average = accumulate(Games.begin(), Games.end(), 0, [](int a, Game& g) { return a + g.MIN; });
@@ -160,6 +159,7 @@ public:
 		<< " FT%:" << FTpercentage() << " REB:" << averageREB() << " AST:" << averageAST() << " STL:" << averageSTL() << " BLK:"
 		<< averageBLK() << " TO:" << averageTO() << " PF:" << averagePF() << endl;
 	}
+	
 	void printAllGamesAveragesSimple() {
 		cout << setprecision(3);
 		cout << "  " << name << " #" << playerNum << " Age:" << age << endl;
@@ -167,7 +167,6 @@ public:
 		<< " FT%:" << FTpercentage() << " REB:" << averageREB() << " AST:" << averageAST() << " STL:" << averageSTL() << " BLK:"
 		<< averageBLK() << " TO:" << averageTO() << " PF:" << averagePF() << endl;
 	}
-
 
 	void printGameStats(int i) {
 		Game gm = Games.at(i);
@@ -177,6 +176,7 @@ public:
 		<< gm.made3PTS << "/" << gm.attempt3PTS << " FT:" << gm.madeFT << "/" << gm.attemptFT << " REB:" << gm.REB << " AST:" 
 		<< gm.AST << " STL:" << gm.STL << " BLK:" << gm.BLK << " TO:" << gm.TO << " PF:" << gm.PF << endl << endl;
 	}
+	
 	void printAllGameStatLines() {
 		
 		for (int i = 0; i < Games.size(); i++) {
@@ -221,32 +221,6 @@ string lower(string str) {
 
 int menuInput(int i);
 
-Player playerSearch(map<int, list<Player>>pH) {
-	
-	cin.ignore();
-	string s;
-	cout << "Enter Name (Case Doesn't Matter)" << endl;
-	getline(cin, s);
-	
-	int searchKey = gen_hash_index(s);
-	auto it = pH.find(searchKey);
-	Player p;
-	if (it != pH.end()) {
-		//cout << "Found key " << search << " , outputting contents." << endl;
-		auto findList = pH.at(searchKey);
-		for (auto it : findList) {
-			if (lower(it.getName()) == lower(s)) {
-				cout << it.getName() << endl;
-				return it;
-			}
-		}
-	}
-	else 
-		cout << "Player " << s << " not found." << endl;
-
-	
-}
-
 void playerMenu(Player p) {
 	cout << "|| " << p.getAbreviation() << " || " << p.getName() << " #" << p.getPlayerNum()
 		<< " || " << endl;
@@ -255,7 +229,7 @@ void playerMenu(Player p) {
 	while (choice != 4) {
 		cout << "[1]Pick A Game\n" << "[2]Print All Game Stat Lines\n"
 			<< "[3]Print All Game Averages\n" << "[4] Leave Menu\n";
-		int choice = menuInput(4);
+		choice = menuInput(4);
 		switch (choice) {
 		case 1: {
 			cout << p.getName() << " Pick Game 1 to " << GAMESMEASURED << endl;
@@ -280,8 +254,6 @@ void playerMenu(Player p) {
 	}
 }
 
-
-
 void teamMenu(list<Player> t) {
 	Player first = t.front();
 	cout << "|| " << first.getAbreviation() << " || " << first.getTeamName() << " || "
@@ -290,7 +262,7 @@ void teamMenu(list<Player> t) {
 	while (choice != 4) {
 		cout << "[1]Print Roster\n" << "[2]Pick Game\n"
 		<< "[3]Print All Game Averages\n" << "[4]Leave Menu\n";
-		int choice = menuInput(4);
+		choice = menuInput(4);
 		switch (choice) {
 		case 1: {
 			for (Player p : t) {
@@ -403,6 +375,41 @@ void inputPlayers(vector<Player> &pV, map<string,list<Player>> &tM, map<int, lis
 	fin.close();
 }
 
+Player playerSearch(map<int, list<Player>>pH) {
+
+	cout << "PRINTING PLAYER HASH CONTENTS" << endl;
+	for (auto pair : pH) {
+		cout << "Player Key:" << pair.first << endl;
+		for (auto player : pH.at(pair.first)) {
+			cout << player.getName() << endl;
+
+		}
+		cout << endl;
+	}
+
+	cin.ignore();
+	string s;
+	cout << "Enter Name (Case Doesn't Matter)" << endl;
+	getline(cin, s);
+
+	int searchKey = gen_hash_index(s);
+	auto it = pH.find(searchKey);
+	Player p;
+	if (it != pH.end()) {
+		//cout << "Found key " << search << " , outputting contents." << endl;
+		auto findList = pH.at(searchKey);
+		for (auto it : findList) {
+			if (lower(it.getName()) == lower(s)) {
+				cout << it.getName() << endl;
+				return it;
+			}
+		}
+	}
+	else
+		cout << "Player " << s << " not found." << endl;
+
+}
+
 int main()
 {
 	vector<string> playerFiles = { "VWembanyama10.txt", "SCastle10.txt", "DVassel.txt", "DHarper.txt",
@@ -459,6 +466,7 @@ int main()
 			//int choice = menuInput(playerVec.size());
 
 			//if(playerSearch(playerHash, search))
+			
 			playerMenu(playerSearch(playerHash));
 			
 			//Player p = playerVec.at(choice - 1);
