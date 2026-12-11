@@ -63,7 +63,7 @@ struct comparator {
 	int getX() { return x; }
 	int getY() { return y; }
 	bool operator< (const comparator& other) const {
-		return y < other.y;
+		return y > other.y;
 	}
 
 };
@@ -520,6 +520,19 @@ int main()
 		Player p = playerVec.at(i);
 		comparator sort(p.getName(), p.averagePTS());
 
+		playerSet.insert(sort);
+	}
+
+	cout << "POINTS LEADER BOARD" << endl;
+	for (auto value : playerSet) {
+		cout << value.y << " " << value.name << endl;
+
+	}
+
+	cout << "3 POINT PERCENTAGE LEADER BOARD" << endl;
+	for (int i = 0; i < playerVec.size(); i++) {
+		Player p = playerVec.at(i);
+		comparator sort(p.getName(), p.ThreePTpercentage());
 		playerSet.insert(sort);
 	}
 
