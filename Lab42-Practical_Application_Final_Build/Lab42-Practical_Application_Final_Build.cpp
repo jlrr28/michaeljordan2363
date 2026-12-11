@@ -88,48 +88,53 @@ public:
 
 	int getPlayerNum() { return playerNum; }
 	int getAge() { return age; }
+	int getGamesPlayed() {
+		int x = 0;
+		for (Game g : Games) if (g.playedInGame)x++;
+		return x;
+	}
 
 	void insertGame(Game g) { Games.push_back(g); }
 
 	//Averages and totals
 	double averageMIN() {
 		double average = accumulate(Games.begin(), Games.end(), 0, [](int a, Game& g) { return a + g.MIN; });
-		return average / Games.size();
+		return average / getGamesPlayed();
 	}
 
 	double averagePTS() {
 		double average = accumulate(Games.begin(), Games.end(), 0, [](int a, Game& g) { return a + g.PTS; });
-		return average / Games.size();
+		return average / getGamesPlayed();
 	}
 
 	double averageREB() {
 		double average = accumulate(Games.begin(), Games.end(), 0, [](int a, Game& g) { return a + g.REB; });
-		return average / Games.size();
+		return average / getGamesPlayed();
 	}
 
 	double averageAST() {
 		double average = accumulate(Games.begin(), Games.end(), 0, [](int a, Game& g) { return a + g.AST; });
-		return average / Games.size();
+		return average / getGamesPlayed();
 	}
 
 	double averageSTL() {
 		double average = accumulate(Games.begin(), Games.end(), 0, [](int a, Game& g) { return a + g.STL; });
-		return average / Games.size();
+		return average / getGamesPlayed();
 	}
 
 	double averageBLK() {
 		double average = accumulate(Games.begin(), Games.end(), 0, [](int a, Game& g) { return a + g.BLK; });
-		return average / Games.size();
+		return average / getGamesPlayed();
 	}
 
 	double averageTO() {
 		double average = accumulate(Games.begin(), Games.end(), 0, [](int a, Game& g) { return a + g.TO; });
-		return average / Games.size();
+		return average / getGamesPlayed();
 	}
 
 	double averagePF() {
 		double average = accumulate(Games.begin(), Games.end(), 0, [](int a, Game& g) { return a + g.PF; });
-		return average / Games.size();
+		return average / getGamesPlayed();
 	}
 
 	//Percentages
@@ -171,7 +176,7 @@ public:
 
 	void printAllGamesAverages() {
 		cout << setprecision(3);
-		cout << "  " << name << " #" << playerNum << " Age:" << age << " ||" << team[1] << "|| " << GAMESMEASURED << " games" << endl;
+		cout << "  " << name << " #" << playerNum << " Age:" << age << " ||" << team[1] << "|| " << getGamesPlayed() << "/" << GAMESMEASURED << " games" << endl;
 		cout << " MIN:" << averageMIN() << " PTS:" << averagePTS() << " FG%:" << FGpercentage() << " 3PTS%:" << ThreePTpercentage()
 			<< " FT%:" << FTpercentage() << " REB:" << averageREB() << " AST:" << averageAST() << " STL:" << averageSTL() << " BLK:"
 			<< averageBLK() << " TO:" << averageTO() << " PF:" << averagePF() << endl;
@@ -477,6 +482,13 @@ void printPlayerComparison(Player p1, Player p2) {
 
 }
 
+void printSet(multiset<comparator> pS) {
+	cout << setprecision(3);
+	for (auto value : pS) {
+		cout << value.y << " " << value.name << endl;
+	}
+}
+
 int main()
 {
 	vector<string> playerFiles = { "VWembanyama10.txt", "SCastle10.txt", "DVassel.txt", "DHarper.txt",
@@ -523,11 +535,7 @@ int main()
 		playerSet.insert(sort);
 	}
 
-	cout << "POINTS LEADER BOARD" << endl;
-	for (auto value : playerSet) {
-		cout << value.y << " " << value.name << endl;
-
-	}
+	printSet(playerSet);
 
 	cout << "3 POINT PERCENTAGE LEADER BOARD" << endl;
 	for (int i = 0; i < playerVec.size(); i++) {
@@ -536,10 +544,7 @@ int main()
 		playerSet.insert(sort);
 	}
 
-	for (auto value : playerSet) {
-		cout << value.y << " " << value.name << endl;
-
-	}
+	printSet(playerSet);
 
 	cout << playerVec.size() << " players input" << endl;
 	cout << "NBA STATS PROGRAM" << endl;
