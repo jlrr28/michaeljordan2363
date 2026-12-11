@@ -13,6 +13,7 @@
 #include <fstream>
 #include <iomanip>
 #include <cctype>
+#include <StatSets.h>
 using namespace std;
 
 const int GAMESMEASURED = 10;
@@ -501,14 +502,31 @@ void printSet(multiset<comparator> pS) {
 	}
 }
 
-multiset<comparator> generateSet(vector<Player>) {
-
-
+multiset<comparator> setTotal3Points(vector<Player> pV) {
+	multiset<comparator> playerSet;
+	cout << "TOTAL 3 POINT LEADER BOARD" << endl;
+	for (int i = 0; i < pV.size(); i++) {
+		Player p = pV.at(i);
+		comparator sort(p.getName(), p.ThreePTpercentage());
+		playerSet.insert(sort);
+	}
+	return playerSet;
 }
 
-void leaderBoardMenu(vector<Player>) {
+multiset<comparator> setTotal3Points(vector<Player> pV) {
+	multiset<comparator> playerSet;
+	cout << "TOTAL 3 POINT LEADER BOARD" << endl;
+	for (int i = 0; i < pV.size(); i++) {
+		Player p = pV.at(i);
+		comparator sort(p.getName(), p.ThreePTpercentage());
+		playerSet.insert(sort);
+	}
+	return playerSet;
+}
 
-	printSet(playerSet);
+void leaderBoardMenu(vector<Player> pV) {
+
+	printSet(setTotal3Points(pV));
 
 }
 
@@ -547,6 +565,7 @@ int main()
 		cout << endl;
 	}*/
 
+	/*
 	multiset<comparator> playerSet;
 	cout << "Vector " << playerVec.size() << endl;
 	
@@ -588,6 +607,7 @@ int main()
 	}
 
 	printSet(playerSet);
+	*/
 
 	cout << playerVec.size() << " players input" << endl;
 	cout << "NBA STATS PROGRAM" << endl;
@@ -652,8 +672,7 @@ int main()
 			break;
 		}
 		case 4:
-			//Print team roster
-			cout << "coming soon" << endl;
+			leaderBoardMenu(playerVec);
 			break;
 		case 5:
 			//
