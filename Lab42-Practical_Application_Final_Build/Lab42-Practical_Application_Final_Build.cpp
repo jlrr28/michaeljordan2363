@@ -490,10 +490,19 @@ int main()
 		cout << endl;
 	}*/
 
+	set<double> playerSet;
+
+	for (int i = 0; i < playerVec.size(); i++) {
+		Player p = playerVec.at(i);
+		playerSet.insert(p.averagePTS());
 
 
+	}
 
+	for (auto value : playerSet) {
+		cout << value << endl;
 
+	}
 
 	cout << playerVec.size() << " players input" << endl;
 	cout << "NBA STATS PROGRAM" << endl;
