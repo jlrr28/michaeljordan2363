@@ -52,6 +52,20 @@ struct Game {
 	}
 };
 
+struct comparator {
+
+	string name;
+	int x = 0;
+	double y = 0;
+	comparator(string n, int i) { name = n; x = i; }
+	comparator(string n, double i) { name = n; x = i; }
+	
+	bool operator< (const Player& other) const {
+		return x < other.x;
+	}
+
+};
+
 class Player {
 private:
 	array<string, 2> team;
@@ -495,16 +509,16 @@ int main()
 		}
 		cout << endl;
 	}*/
-
-	multiset<Player> playerSet;
+	tuple<double, string> tempTuple;
+	multiset<double> playerSet;
 	cout << "Vector " << playerVec.size() << endl;
 	
 	
 	for (int i = 0; i < playerVec.size(); i++) {
-		
-		tuple<double, string>;
+		Player p = playerVec.at(i);
+		tuple<double, string> tempTuple = {p.averagePTS(),p.getName()};
 
-		playerSet.insert(playerVec.at(i));
+		playerSet.insert(tempTuple.);
 
 
 	}
