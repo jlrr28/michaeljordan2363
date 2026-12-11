@@ -55,13 +55,15 @@ struct Game {
 struct comparator {
 
 	string name;
-	int x = 0;
-	double y = 0;
-	comparator(string n, int i) { name = n; x = i; }
-	comparator(string n, double i) { name = n; x = i; }
-	
-	bool operator< (const Player& other) const {
-		return x < other.x;
+	int x;
+	double y;
+	//comparator() { name = ""; x = 0; y = 0; }
+	//comparator(string n, int i) { name = n; x = i; }
+	comparator(string n, double d) { name = n; y = d; }
+	int getX() { return x; }
+	int getY() { return y; }
+	bool operator< (const comparator& other) const {
+		return y < other.y;
 	}
 
 };
@@ -509,22 +511,20 @@ int main()
 		}
 		cout << endl;
 	}*/
-	tuple<double, string> tempTuple;
-	multiset<double> playerSet;
+
+	multiset<comparator> playerSet;
 	cout << "Vector " << playerVec.size() << endl;
 	
 	
 	for (int i = 0; i < playerVec.size(); i++) {
 		Player p = playerVec.at(i);
-		tuple<double, string> tempTuple = {p.averagePTS(),p.getName()};
+		comparator sort(p.getName(), p.averagePTS());
 
-		playerSet.insert(tempTuple.);
-
-
+		playerSet.insert(sort);
 	}
 
 	for (auto value : playerSet) {
-		cout << value.getName() << " " << value.getAge() << endl;
+		cout << value.y << " " << value.name << endl;
 
 	}
 
