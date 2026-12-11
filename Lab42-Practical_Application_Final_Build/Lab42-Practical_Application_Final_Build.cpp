@@ -5,6 +5,7 @@
 #include<set>
 #include<vector>
 #include<array>
+#include<tuple>
 
 #include <algorithm>
 #include <iostream>
@@ -70,6 +71,7 @@ public:
 	string getOppTeamName(int i) { Game n = Games[i]; return n.oppTeam; }
 
 	int getPlayerNum() { return playerNum; }
+	int getAge() { return age; }
 
 	void insertGame(Game g) { Games.push_back(g); }
 
@@ -494,10 +496,14 @@ int main()
 		cout << endl;
 	}*/
 
-	set<Player> playerSet;
-
+	multiset<Player> playerSet;
+	cout << "Vector " << playerVec.size() << endl;
+	
+	
 	for (int i = 0; i < playerVec.size(); i++) {
-		//Player p = playerVec.at(i);
+		
+		tuple<double, string>;
+
 		playerSet.insert(playerVec.at(i));
 
 
