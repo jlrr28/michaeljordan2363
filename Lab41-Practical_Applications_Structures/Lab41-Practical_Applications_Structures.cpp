@@ -402,16 +402,27 @@ Player playerSearch(map<int, list<Player>>pH) {
 
 
 void printPlayerComparison(Player p1, Player p2){
-	//string chk = 0x2713;
+	string chk = "\xfb";
 	cout << p1.getName() << " || " << p2.getName() << endl;
 	
-	if (p1.averageMIN() > p2.averageMIN()) cout << "\xfb" << p1.averageMIN() << "||" << p2.averageMIN() << endl;
-	else cout << p1.averageMIN() << "||" << p2.averageMIN() << "\xfb\n" ;
+	if (p1.averageMIN() > p2.averageMIN()) cout << chk << p1.averageMIN() << " || " << p2.averageMIN() << endl;
+	else cout << p1.averageMIN() << " || " << p2.averageMIN() << chk << endl;
 
-	if (p1.averagePTS() > p2.averagePTS()) cout << "\xfb" << p1.averagePTS() << "||" << p2.averagePTS() << endl;
-	else cout << p1.averagePTS() << "||" << p2.averagePTS() << "\xfb\n";
+	if (p1.averagePTS() > p2.averagePTS()) cout << chk << p1.averagePTS() << " || " << p2.averagePTS() << endl;
+	else cout << p1.averagePTS() << " || " << p2.averagePTS() << chk << endl;
 
-	 
+	if (p1.FGpercentage() > p2.FGpercentage()) cout << chk << p1.FGpercentage() << " || " << p2.FGpercentage() << endl;
+	else cout << p1.FGpercentage() << " || " << p2.FGpercentage() << chk << endl;
+
+	if (p1.ThreePTpercentage() > p2.ThreePTpercentage()) cout << chk << p1.ThreePTpercentage() << " || " << p2.ThreePTpercentage() << endl;
+	else cout << p1.ThreePTpercentage() << " || " << p2.ThreePTpercentage() << chk << endl;
+
+	if (p1.FTpercentage() > p2.FTpercentage()) cout << chk << p1.FTpercentage() << " || " << p2.FTpercentage() << endl;
+	else cout << p1.FTpercentage() << " || " << p2.FTpercentage() << chk << endl;
+
+	if (p1.averageREB() > p2.averageREB()) cout << chk << p1.averageREB() << " || " << p2.averageREB() << endl;
+	else cout << p1.averageREB() << " || " << p2.averageREB() << chk << endl;
+
 }	
 
 int main()
