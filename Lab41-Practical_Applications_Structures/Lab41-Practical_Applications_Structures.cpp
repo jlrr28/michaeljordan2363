@@ -472,7 +472,7 @@ int main()
 			cout << "Pick First Player" << endl;
 			Player player1 = playerSearch(playerHash);
 			if (player1.getName() != "") {
-				cout << "Pick First Player" << endl;
+				cout << "Pick First Player" << endl; 
 				Player player2 = playerSearch(playerHash);
 				if (player1.getName() != "") printPlayerComparison(player1, player2);
 			}
