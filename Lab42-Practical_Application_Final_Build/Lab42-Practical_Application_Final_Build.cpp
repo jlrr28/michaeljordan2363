@@ -271,18 +271,32 @@ void printPlayerComparison(Player p1, Player p2) {
 
 }
 
-void printSet(multiset<comparator> pS) {
+void printSetAverages(multiset<comparator> pS) {
 	cout << setprecision(3);
 	for (auto value : pS) {
 		cout << value.y << " " << value.name << endl;
 	}
 }
 
+void printSetTwoValueTotals(multiset<comparator> pS) {
+	cout << setprecision(3);
+	for (auto value : pS) {
+		cout << value.y << "/" << value.x << "||" << value.name << endl;
+	}
+}
 
+void printSetTotals(multiset<comparator> pS) {
+	cout << setprecision(3);
+	for (auto value : pS) {
+		cout << value.y << "||" << value.name << endl;
+	}
+}
 
 void leaderBoardMenu(vector<Player> pV) {
 
-	printSet(setTotal3Points(pV));
+
+
+	printSetTotals(setTotalPTS(pV));
 
 }
 

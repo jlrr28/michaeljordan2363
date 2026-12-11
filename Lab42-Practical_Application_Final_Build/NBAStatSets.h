@@ -62,6 +62,7 @@ struct comparator {
 	double y;
 	//comparator() { name = ""; x = 0; y = 0; }
 	//comparator(string n, int i) { name = n; x = i; }
+	comparator(string n, double d, int i) { name = n; y = d; x = i; }
 	comparator(string n, double d) { name = n; y = d; }
 	int getX() { return x; }
 	int getY() { return y; }
@@ -163,7 +164,7 @@ public:
 	}
 
 	int totalFGattempt() {
-		int total = accumulate(Games.begin(), Games.end(), 0, [](int a, Game& g) { return a + g.madeFGoal; });
+		int total = accumulate(Games.begin(), Games.end(), 0, [](int a, Game& g) { return a + g.attemptFGoal; });
 		return total;
 	}
 
@@ -174,6 +175,36 @@ public:
 
 	int totalFTattempt() {
 		int total = accumulate(Games.begin(), Games.end(), 0, [](int a, Game& g) { return a + g.attemptFT; });
+		return total;
+	}
+
+	int totalREB() {
+		int total = accumulate(Games.begin(), Games.end(), 0, [](int a, Game& g) { return a + g.REB; });
+		return total;
+	}
+
+	int totalAST() {
+		int total = accumulate(Games.begin(), Games.end(), 0, [](int a, Game& g) { return a + g.AST; });
+		return total;
+	}
+
+	int totalSTL() {
+		int total = accumulate(Games.begin(), Games.end(), 0, [](int a, Game& g) { return a + g.STL; });
+		return total;
+	}
+	
+	int totalBLK() {
+		int total = accumulate(Games.begin(), Games.end(), 0, [](int a, Game& g) { return a + g.BLK; });
+		return total;
+	}
+
+	int totalTO() {
+		int total = accumulate(Games.begin(), Games.end(), 0, [](int a, Game& g) { return a + g.TO; });
+		return total;
+	}
+
+	int totalPF() {
+		int total = accumulate(Games.begin(), Games.end(), 0, [](int a, Game& g) { return a + g.PTS; });
 		return total;
 	}
 
@@ -269,17 +300,49 @@ public:
 
 };
 
-multiset<comparator> setTotal3Points(vector<Player> pV) {
+multiset<comparator> setTotalPTS(vector<Player> pV) {
 	multiset<comparator> playerSet;
 	cout << "TOTAL 3 POINT LEADER BOARD" << endl;
 	for (int i = 0; i < pV.size(); i++) {
 		Player p = pV.at(i);
-		comparator sort(p.getName(), p.total3PTS());
+		comparator sort(p.getName(), p.totalPTS());
 		playerSet.insert(sort);
 	}
 	return playerSet;
 }
 
+multiset<comparator> setTotalFG(vector<Player> pV) {
+	multiset<comparator> playerSet;
+	cout << "TOTAL 3 POINT LEADER BOARD" << endl;
+	for (int i = 0; i < pV.size(); i++) {
+		Player p = pV.at(i);
+		comparator sort(p.getName(), p.totalFGmade(), p.totalFGattempt());
+		playerSet.insert(sort);
+	}
+	return playerSet;
+}
+
+multiset<comparator> setTotal3Points(vector<Player> pV) {
+	multiset<comparator> playerSet;
+	cout << "TOTAL 3 POINT LEADER BOARD" << endl;
+	for (int i = 0; i < pV.size(); i++) {
+		Player p = pV.at(i);
+		comparator sort(p.getName(), p.total3PTSmade(), p.total3PTSattempt());
+		playerSet.insert(sort);
+	}
+	return playerSet;
+}
+
+multiset<comparator> setTotalFT(vector<Player> pV) {
+	multiset<comparator> playerSet;
+	cout << "TOTAL 3 POINT LEADER BOARD" << endl;
+	for (int i = 0; i < pV.size(); i++) {
+		Player p = pV.at(i);
+		comparator sort(p.getName(), p.totalFTmade(), p.totalFTattempt());
+		playerSet.insert(sort);
+	}
+	return playerSet;
+}
 
 
 #endif
