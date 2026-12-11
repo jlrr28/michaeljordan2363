@@ -96,7 +96,7 @@ public:
 
 	void insertGame(Game g) { Games.push_back(g); }
 
-	//Averages and totals
+	//Averages
 	double averageMIN() {
 		double average = accumulate(Games.begin(), Games.end(), 0, [](int a, Game& g) { return a + g.MIN; });
 		return average / getGamesPlayed();
@@ -135,6 +135,18 @@ public:
 	double averagePF() {
 		double average = accumulate(Games.begin(), Games.end(), 0, [](int a, Game& g) { return a + g.PF; });
 		return average / getGamesPlayed();
+	}
+
+	//Totals
+
+	int totalPTS() {
+		int total = accumulate(Games.begin(), Games.end(), 0, [](int a, Game& g) { return a + g.PTS; });
+		return total;
+	}
+
+	int total3PTS() {
+		int total = accumulate(Games.begin(), Games.end(), 0, [](int a, Game& g) { return a + g.made3PTS; });
+		return total;
 	}
 
 	//Percentages
@@ -489,6 +501,17 @@ void printSet(multiset<comparator> pS) {
 	}
 }
 
+multiset<comparator> generateSet(vector<Player>) {
+
+
+}
+
+void leaderBoardMenu(vector<Player>) {
+
+	printSet(playerSet);
+
+}
+
 int main()
 {
 	vector<string> playerFiles = { "VWembanyama10.txt", "SCastle10.txt", "DVassel.txt", "DHarper.txt",
@@ -531,13 +554,33 @@ int main()
 	for (int i = 0; i < playerVec.size(); i++) {
 		Player p = playerVec.at(i);
 		comparator sort(p.getName(), p.averagePTS());
+		playerSet.insert(sort);
+	}
 
+	cout << "POINT PER GAME PERCENTAGE LEADER BOARD" << endl;
+	printSet(playerSet);
+
+
+	for (int i = 0; i < playerVec.size(); i++) {
+		Player p = playerVec.at(i);
+		comparator sort(p.getName(), p.totalPTS());
+		playerSet.insert(sort);
+	}
+
+	cout << "TOTAL POINTS LEADER BOARD: " << GAMESMEASURED << " GAMES" << endl;
+	printSet(playerSet);
+
+
+	cout << "3 POINT PERCENTAGE LEADER BOARD" << endl;
+	for (int i = 0; i < playerVec.size(); i++) {
+		Player p = playerVec.at(i);
+		comparator sort(p.getName(), p.ThreePTpercentage());
 		playerSet.insert(sort);
 	}
 
 	printSet(playerSet);
 
-	cout << "3 POINT PERCENTAGE LEADER BOARD" << endl;
+	cout << "TOTAL 3 POINT LEADER BOARD" << endl;
 	for (int i = 0; i < playerVec.size(); i++) {
 		Player p = playerVec.at(i);
 		comparator sort(p.getName(), p.ThreePTpercentage());
