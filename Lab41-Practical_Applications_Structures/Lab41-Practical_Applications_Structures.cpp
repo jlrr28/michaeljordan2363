@@ -505,14 +505,17 @@ int main()
 
 		switch (input) {
 		case 1: {
+			/*
 			cout << "Player Search Menu (temporary, search by name when hash is implemented), pick index" << endl;
 			for (int i = 0; i < playerVec.size(); i++) {
 				Player p = playerVec.at(i);
 				cout << p.getName() << " index (" << i + 1 << ")\n";
 			}
 			//int choice = menuInput(playerVec.size());
-
+			*/
 			//if(playerSearch(playerHash, search))
+			cin.ignore();
+
 			Player p = playerSearch(playerHash);
 			if(p.getName() != "") playerMenu(p);
 			
