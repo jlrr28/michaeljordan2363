@@ -376,7 +376,7 @@ void inputPlayers(vector<Player> &pV, map<string,list<Player>> &tM, map<int, lis
 
 Player playerSearch(map<int, list<Player>>pH) {
 
-	cin.ignore();
+	//cin.ignore();
 	string s;
 	cout << "Enter Name (Case Doesn't Matter)" << endl;
 	getline(cin, s);
@@ -389,7 +389,7 @@ Player playerSearch(map<int, list<Player>>pH) {
 		auto findList = pH.at(searchKey);
 		for (auto it : findList) {
 			if (lower(it.getName()) == lower(s)) {
-				cout << it.getName() << endl;
+				//cout << it.getName() << endl;
 				return it;
 			}
 		}
@@ -400,7 +400,7 @@ Player playerSearch(map<int, list<Player>>pH) {
 }
 
 void printPlayerComparison(Player p1, Player p2){
-	 
+	cout << p1.getName() << " vs " << p2.getName() << endl;
 
 }
 
@@ -470,11 +470,12 @@ int main()
 		}
 		case 2: {
 			cout << "Pick First Player" << endl;
+			cin.ignore();
 			Player player1 = playerSearch(playerHash);
 			if (player1.getName() != "") {
-				cout << "Pick First Player" << endl; 
+				cout << "Pick Second Player" << endl; 
 				Player player2 = playerSearch(playerHash);
-				if (player1.getName() != "") printPlayerComparison(player1, player2);
+				if (player2.getName() != "") printPlayerComparison(player1, player2);
 			}
 				
 			break;
@@ -487,7 +488,7 @@ int main()
 			string search;
 			getline(cin, search);
 			auto it = teamMap.find(search);
-			Player p;
+			//Player p;
 			if (it != teamMap.end()) {
 				cout << "Found key " << search << " " << endl;
 				teamMenu(teamMap.at(search));
