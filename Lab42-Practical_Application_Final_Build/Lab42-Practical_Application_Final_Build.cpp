@@ -13,7 +13,7 @@
 #include <fstream>
 #include <iomanip>
 #include <cctype>
-#include <StatSets.h>
+#include "NBAStatSets.h"
 using namespace std;
 
 const int GAMESMEASURED = 10;
