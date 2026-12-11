@@ -402,13 +402,14 @@ Player playerSearch(map<int, list<Player>>pH) {
 
 
 void printPlayerComparison(Player p1, Player p2){
+	//string chk = 0x2713;
 	cout << p1.getName() << " || " << p2.getName() << endl;
 	
-	if (p1.averageMIN() > p2.averageMIN()) cout << "\u2713" << p1.averageMIN() << "||" << p2.averageMIN() << endl;
-	else cout << p1.averageMIN() << "||" << p2.averageMIN() << "\u2713\n" ;
+	if (p1.averageMIN() > p2.averageMIN()) cout << "\xfb" << p1.averageMIN() << "||" << p2.averageMIN() << endl;
+	else cout << p1.averageMIN() << "||" << p2.averageMIN() << "\xfb\n" ;
 
-	if (p1.averagePTS() > p2.averagePTS()) cout << "\u2713" << p1.averagePTS() << "||" << p2.averagePTS() << endl;
-	else cout << p1.averagePTS() << "||" << p2.averagePTS() << "\u2713\n";
+	if (p1.averagePTS() > p2.averagePTS()) cout << "\xfb" << p1.averagePTS() << "||" << p2.averagePTS() << endl;
+	else cout << p1.averagePTS() << "||" << p2.averagePTS() << "\xfb\n";
 
 
 }	
