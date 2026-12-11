@@ -155,12 +155,19 @@ public:
 
 	void printAllGamesAverages() {
 		cout << setprecision(3);
-		cout << GAMESMEASURED << " games" << " ||" << team[1] << "|| " << name << " #" << playerNum << " Age:" << age << endl;
+		cout <<  "  " << name << " #" << playerNum << " Age:" << age << " ||" << team[1] << "|| " << GAMESMEASURED << " games" << endl;
 		cout << " MIN:" << averageMIN() << " PTS:" << averagePTS() << " FG%:" << FGpercentage() << " 3PTS%:" << ThreePTpercentage()
-			<< " FT%:" << FTpercentage() << " REB:" << averageREB() << " AST:" << averageAST() << " STL:" << averageSTL() << " BLK:"
-			<< averageBLK() << " TO:" << averageTO() << " PF:" << averagePF() << endl << endl;
-
+		<< " FT%:" << FTpercentage() << " REB:" << averageREB() << " AST:" << averageAST() << " STL:" << averageSTL() << " BLK:"
+		<< averageBLK() << " TO:" << averageTO() << " PF:" << averagePF() << endl;
 	}
+	void printAllGamesAveragesSimple() {
+		cout << setprecision(3);
+		cout << "  " << name << " #" << playerNum << " Age:" << age << endl;
+		cout << " MIN:" << averageMIN() << " PTS:" << averagePTS() << " FG%:" << FGpercentage() << " 3PTS%:" << ThreePTpercentage()
+		<< " FT%:" << FTpercentage() << " REB:" << averageREB() << " AST:" << averageAST() << " STL:" << averageSTL() << " BLK:"
+		<< averageBLK() << " TO:" << averageTO() << " PF:" << averagePF() << endl;
+	}
+
 
 	void printGameStats(int i) {
 		Game gm = Games.at(i);
@@ -273,7 +280,12 @@ void teamMenu(list<Player> t) {
 		break; 
 	}
 	case 3: {
-		//p.printAllGamesAverages();
+		cout << first.getTeamName() << " " << GAMESMEASURED << " Game Stats\n";
+		cout << setfill('-') << setw(100) << "\n";
+		for (Player p : t) {
+			p.printAllGamesAveragesSimple();
+			cout << setfill('-') << setw(100) << "\n";
+		}
 		break;
 	}
 	default:
