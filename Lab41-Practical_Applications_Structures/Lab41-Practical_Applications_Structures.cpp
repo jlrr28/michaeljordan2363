@@ -224,30 +224,33 @@ int menuInput(int i);
 void playerMenu(Player p) {
 	cout << "|| " << p.getAbreviation() << " || " << p.getName() << " #" << p.getPlayerNum()
 		<< " || " << endl;
-	cout << "[1]Pick A Game\n" << "[2]Print All Game Stat Lines\n"
-	<< "[3]Print All Game Averages\n";
-	int choice = menuInput(3);
-	//cout << p.getName() << " pick game 1 to " << GAMESMEASURED << endl
-	switch (choice) {
-	case 1: { 
-		cout << p.getName() << " Pick Game 1 to " << GAMESMEASURED << endl;
-		choice = menuInput(GAMESMEASURED);
-		p.printGameStats(choice - 1);
-		break;
-	}
-	case 2: {
-		p.printAllGameStatLines();
-		cout << "AVERAGES AND PERCENTAGES FROM " << GAMESMEASURED << endl;
-		p.printAllGamesAverages();
-		break;
-	}
-	case 3: {
-		p.printAllGamesAverages();
-		break;
-	}
-	default:
-		break;
 	
+	int choice = 0;
+	while (choice != 4) {
+		cout << "[1]Pick A Game\n" << "[2]Print All Game Stat Lines\n"
+			<< "[3]Print All Game Averages\n" << "[4] Leave Menu\n";
+		int choice = menuInput(3);
+		switch (choice) {
+		case 1: {
+			cout << p.getName() << " Pick Game 1 to " << GAMESMEASURED << endl;
+			choice = menuInput(GAMESMEASURED);
+			p.printGameStats(choice - 1);
+			break;
+		}
+		case 2: {
+			p.printAllGameStatLines();
+			cout << "AVERAGES AND PERCENTAGES FROM " << GAMESMEASURED << endl;
+			p.printAllGamesAverages();
+			break;
+		}
+		case 3: {
+			p.printAllGamesAverages();
+			break;
+		}
+		default:
+			break;
+
+		}
 	}
 }
 
@@ -255,42 +258,44 @@ void teamMenu(list<Player> t) {
 	Player first = t.front();
 	cout << "|| " << first.getAbreviation() << " || " << first.getTeamName() << " || "
 	<< t.size() << " player input to roster ||\n";
-	cout << "[1]Print Roster\n" << "[2]Pick Game\n"
-		<< "[3]Print All Game Averages\n";
-	int choice = menuInput(3);
-	//cout << p.getName() << " pick game 1 to " << GAMESMEASURED << endl
-	switch (choice) {
-	case 1: {
-		for (Player p : t) {
-			cout << "|| " << p.getName() << " #" << p.getPlayerNum() << endl;
+	int choice = 0;
+	while (choice != 4) {
+		cout << "[1]Print Roster\n" << "[2]Pick Game\n"
+			<< "[3]Print All Game Averages\n" << "[4]Leave Menu\n";
+		choice = menuInput(4);
+		switch (choice) {
+		case 1: {
+			for (Player p : t) {
+				cout << "|| " << p.getName() << " #" << p.getPlayerNum() << endl;
+			}
+			break;
 		}
-		break;
-	}
-	case 2: {
-		cout << " Pick Game 1 to " << GAMESMEASURED << endl;
-		choice = menuInput(GAMESMEASURED);
-		cout << first.getTeamName() << " Game " << choice << " vs " << first.getOppTeamName(choice - 1) << endl;
-		cout << setfill('-') << setw(100) << "\n";
-		for (Player p : t) {
-			p.printStatLineSimple(choice-1);
-			cout << endl;
+		case 2: {
+			cout << " Pick Game 1 to " << GAMESMEASURED << endl;
+			choice = menuInput(GAMESMEASURED);
+			cout << first.getTeamName() << " Game " << choice << " vs " << first.getOppTeamName(choice - 1) << endl;
 			cout << setfill('-') << setw(100) << "\n";
-		}
+			for (Player p : t) {
+				p.printStatLineSimple(choice - 1);
+				cout << endl;
+				cout << setfill('-') << setw(100) << "\n";
+			}
 
-		break; 
-	}
-	case 3: {
-		cout << first.getTeamName() << " " << GAMESMEASURED << " Game Stats\n";
-		cout << setfill('-') << setw(100) << "\n";
-		for (Player p : t) {
-			p.printAllGamesAveragesSimple();
+			break;
+		}
+		case 3: {
+			cout << first.getTeamName() << " " << GAMESMEASURED << " Game Stats\n";
 			cout << setfill('-') << setw(100) << "\n";
+			for (Player p : t) {
+				p.printAllGamesAveragesSimple();
+				cout << setfill('-') << setw(100) << "\n";
+			}
+			break;
 		}
-		break;
-	}
-	default:
-		break;
+		default:
+			break;
 
+		}
 	}
 }
 
@@ -432,7 +437,7 @@ int main()
 			auto it = playerHash.find(searchKey);
 			Player p;
 			if (it != playerHash.end()) {
-				cout << "Found key " << search << " , outputting contents." << endl;
+				//cout << "Found key " << search << " , outputting contents." << endl;
 				auto findList = playerHash.at(searchKey);
 				for (auto it : findList) {
 					if (lower(it.getName()) == search) {
