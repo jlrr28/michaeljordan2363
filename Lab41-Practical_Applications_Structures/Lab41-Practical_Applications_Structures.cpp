@@ -403,12 +403,16 @@ Player playerSearch(map<int, list<Player>>pH) {
 
 void printPlayerComparison(Player p1, Player p2){
 	string chk = "\xfb";
+	string stringLength = p1.getName();
+	int spaces = stringLength.size();
+	//string space = setw(spaces.size());
+	cout << setfill(' ') << setw(spaces) << "\n";
 	cout << p1.getName() << " || " << p2.getName() << endl;
 	
-	if (p1.averageMIN() > p2.averageMIN()) cout << chk << p1.averageMIN() << " || " << p2.averageMIN() << endl;
+	if (p1.averageMIN() > p2.averageMIN()) cout << setfill(' ') << setw(spaces) << chk << p1.averageMIN() << " || " << p2.averageMIN() << endl;
 	else cout << p1.averageMIN() << " || " << p2.averageMIN() << chk << endl;
 
-	if (p1.averagePTS() > p2.averagePTS()) cout << chk << p1.averagePTS() << " || " << p2.averagePTS() << endl;
+	if (p1.averagePTS() > p2.averagePTS()) cout << setfill(' ') << setw(spaces) << chk << p1.averagePTS() << " || " << p2.averagePTS() << endl;
 	else cout << p1.averagePTS() << " || " << p2.averagePTS() << chk << endl;
 
 	if (p1.FGpercentage() > p2.FGpercentage()) cout << chk << p1.FGpercentage() << " || " << p2.FGpercentage() << endl;
@@ -422,6 +426,18 @@ void printPlayerComparison(Player p1, Player p2){
 
 	if (p1.averageREB() > p2.averageREB()) cout << chk << p1.averageREB() << " || " << p2.averageREB() << endl;
 	else cout << p1.averageREB() << " || " << p2.averageREB() << chk << endl;
+
+	if (p1.averageAST() > p2.averageAST()) cout << chk << p1.averageAST() << " || " << p2.averageAST() << endl;
+	else cout << p1.averageAST() << " || " << p2.averageAST() << chk << endl;
+
+	if (p1.averageSTL() > p2.averageSTL()) cout << chk << p1.averageSTL() << " || " << p2.averageSTL() << endl;
+	else cout << p1.averageSTL() << " || " << p2.averageSTL() << chk << endl;
+
+	if (p1.averageBLK() > p2.averageBLK()) cout << chk << p1.averageBLK() << " || " << p2.averageBLK() << endl;
+	else cout << p1.averageBLK() << " || " << p2.averageBLK() << chk << endl;
+
+
+
 
 }	
 
