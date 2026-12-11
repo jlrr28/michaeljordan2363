@@ -151,7 +151,6 @@ public:
 		}
 	}
 
-
 	void printAllGamesAverages() {
 		cout << setprecision(3);
 		cout <<  "  " << name << " #" << playerNum << " Age:" << age << " ||" << team[1] << "|| " << GAMESMEASURED << " games" << endl;
@@ -396,7 +395,7 @@ Player playerSearch(map<int, list<Player>>pH) {
 	auto it = pH.find(searchKey);
 	Player p;
 	if (it != pH.end()) {
-		//cout << "Found key " << search << " , outputting contents." << endl;
+		cout << "Found key " << s << " , outputting contents." << endl;
 		auto findList = pH.at(searchKey);
 		for (auto it : findList) {
 			if (lower(it.getName()) == lower(s)) {
@@ -466,8 +465,8 @@ int main()
 			//int choice = menuInput(playerVec.size());
 
 			//if(playerSearch(playerHash, search))
-			
-			playerMenu(playerSearch(playerHash));
+			Player p = playerSearch(playerHash);
+			playerMenu(p);
 			
 			//Player p = playerVec.at(choice - 1);
 			
