@@ -200,6 +200,10 @@ public:
 		}
 	}
 
+	bool operator< (const Player& other) const {
+		return age < other.age;
+	}
+
 };
 
 int gen_hash_index(string str) {
@@ -490,17 +494,17 @@ int main()
 		cout << endl;
 	}*/
 
-	set<double> playerSet;
+	set<Player> playerSet;
 
 	for (int i = 0; i < playerVec.size(); i++) {
-		Player p = playerVec.at(i);
-		playerSet.insert(p.averagePTS());
+		//Player p = playerVec.at(i);
+		playerSet.insert(playerVec.at(i));
 
 
 	}
 
 	for (auto value : playerSet) {
-		cout << value << endl;
+		cout << value.getName() << " " << value.getAge() << endl;
 
 	}
 
