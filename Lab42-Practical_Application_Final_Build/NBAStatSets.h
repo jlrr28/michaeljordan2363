@@ -346,5 +346,83 @@ multiset<comparator> setTotalFT(vector<Player> pV) {
 	return playerSet;
 }
 
+multiset<comparator> setTotalREB(vector<Player> pV) {
+	multiset<comparator> playerSet;
+	cout << "TOTAL 3 POINT LEADER BOARD" << endl;
+	for (int i = 0; i < pV.size(); i++) {
+		Player p = pV.at(i);
+		comparator sort(p.getName(), p.totalREB());
+		playerSet.insert(sort);
+	}
+	return playerSet;
+}
+
+multiset<comparator> setTotalAST(vector<Player> pV) {
+	multiset<comparator> playerSet;
+	cout << "TOTAL 3 POINT LEADER BOARD" << endl;
+	for (int i = 0; i < pV.size(); i++) {
+		Player p = pV.at(i);
+		comparator sort(p.getName(), p.totalAST());
+		playerSet.insert(sort);
+	}
+	return playerSet;
+}
+
+multiset<comparator> setTotalSTL(vector<Player> pV) {
+	multiset<comparator> playerSet;
+	cout << "TOTAL 3 POINT LEADER BOARD" << endl;
+	for (int i = 0; i < pV.size(); i++) {
+		Player p = pV.at(i);
+		comparator sort(p.getName(), p.totalSTL());
+		playerSet.insert(sort);
+	}
+	return playerSet;
+}
+
+multiset<comparator> setTotalBLK(vector<Player> pV) {
+	multiset<comparator> playerSet;
+	cout << "TOTAL 3 POINT LEADER BOARD" << endl;
+	for (int i = 0; i < pV.size(); i++) {
+		Player p = pV.at(i);
+		comparator sort(p.getName(), p.totalBLK());
+		playerSet.insert(sort);
+	}
+	return playerSet;
+}
+
+multiset<comparator> setTotalTO(vector<Player> pV) {
+	multiset<comparator> playerSet;
+	cout << "TOTAL 3 POINT LEADER BOARD" << endl;
+	for (int i = 0; i < pV.size(); i++) {
+		Player p = pV.at(i);
+		comparator sort(p.getName(), p.totalTO());
+		playerSet.insert(sort);
+	}
+	return playerSet;
+}
+
+multiset<comparator> setTotalPF(vector<Player> pV) {
+	multiset<comparator> playerSet;
+	cout << "TOTAL 3 POINT LEADER BOARD" << endl;
+	for (int i = 0; i < pV.size(); i++) {
+		Player p = pV.at(i);
+		comparator sort(p.getName(), p.totalPF());
+		playerSet.insert(sort);
+	}
+	return playerSet;
+}
+
+//Average Sets 
+multiset<comparator> setAveragePTS(vector<Player> pV) {
+	multiset<comparator> playerSet;
+	cout << "TOTAL 3 POINT LEADER BOARD" << endl;
+	for (int i = 0; i < pV.size(); i++) {
+		Player p = pV.at(i);
+		comparator sort(p.getName(), p.averagePTS());
+		playerSet.insert(sort);
+	}
+	return playerSet;
+}
+
 
 #endif
