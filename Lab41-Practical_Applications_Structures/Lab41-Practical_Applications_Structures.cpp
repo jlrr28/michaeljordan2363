@@ -405,18 +405,19 @@ void printPlayerComparison(Player p1, Player p2){
 	string chk = "\xfb";
 	string stringLength = p1.getName();
 	int spaces = stringLength.size();
+	cout << spaces << endl;
 	//string space = setw(spaces.size());
-	cout << setfill(' ') << setw(spaces) << "\n";
+	//cout << setfill(' ') << setw(spaces) <<  "BBB" << "\n";
 	cout << p1.getName() << " || " << p2.getName() << endl;
 	
-	if (p1.averageMIN() > p2.averageMIN()) cout << setfill(' ') << setw(spaces) << chk << p1.averageMIN() << " || " << p2.averageMIN() << endl;
-	else cout << p1.averageMIN() << " || " << p2.averageMIN() << chk << endl;
+	if (p1.averageMIN() > p2.averageMIN()) cout << chk << p1.averageMIN() << " || " << p2.averageMIN() << endl;
+	else cout << " " << p1.averageMIN() << " || " << p2.averageMIN() << chk << endl;
 
-	if (p1.averagePTS() > p2.averagePTS()) cout << setfill(' ') << setw(spaces) << chk << p1.averagePTS() << " || " << p2.averagePTS() << endl;
-	else cout << p1.averagePTS() << " || " << p2.averagePTS() << chk << endl;
+	if (p1.averagePTS() > p2.averagePTS()) cout << chk << p1.averagePTS() << " || " << p2.averagePTS() << endl;
+	else cout << " " << p1.averagePTS() << " || " << p2.averagePTS() << chk << endl;
 
 	if (p1.FGpercentage() > p2.FGpercentage()) cout << chk << p1.FGpercentage() << " || " << p2.FGpercentage() << endl;
-	else cout << p1.FGpercentage() << " || " << p2.FGpercentage() << chk << endl;
+	else cout << " " << p1.FGpercentage() << " || " << p2.FGpercentage() << chk << endl;
 
 	if (p1.ThreePTpercentage() > p2.ThreePTpercentage()) cout << chk << p1.ThreePTpercentage() << " || " << p2.ThreePTpercentage() << endl;
 	else cout << p1.ThreePTpercentage() << " || " << p2.ThreePTpercentage() << chk << endl;
