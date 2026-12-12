@@ -97,6 +97,12 @@ public:
 		return x;
 	}
 
+	int getWins() {
+		int x = 0;
+		for (Game g : Games) if (g.winLoss)x++;
+		return x;
+	}
+
 	void insertGame(Game g) { Games.push_back(g); }
 
 	//Averages
@@ -217,18 +223,21 @@ public:
 	double FGpercentage() {
 		double made = accumulate(Games.begin(), Games.end(), 0, [](int a, Game& g) { return a + g.madeFGoal; });
 		double attempt = accumulate(Games.begin(), Games.end(), 0, [](int a, Game& g) { return a + g.attemptFGoal; });
+		if (attempt == 0) return 0;
 		double percentage = (made / attempt) * 100;
 		return percentage;
 	}
 	double ThreePTpercentage() {
 		double made = accumulate(Games.begin(), Games.end(), 0, [](int a, Game& g) { return a + g.made3PTS; });
 		double attempt = accumulate(Games.begin(), Games.end(), 0, [](int a, Game& g) { return a + g.attempt3PTS; });
+		if (attempt == 0) return 0;
 		double percentage = (made / attempt) * 100;
 		return percentage;
 	}
 	double FTpercentage() {
 		double made = accumulate(Games.begin(), Games.end(), 0, [](int a, Game& g) { return a + g.madeFT; });
 		double attempt = accumulate(Games.begin(), Games.end(), 0, [](int a, Game& g) { return a + g.attemptFT; });
+		if (attempt == 0) return 0;
 		double percentage = (made / attempt) * 100;
 		return percentage;
 	}

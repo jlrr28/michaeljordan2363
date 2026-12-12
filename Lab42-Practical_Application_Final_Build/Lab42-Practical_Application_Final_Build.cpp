@@ -469,7 +469,7 @@ int main()
 				list<Player> l = teamMap.at(key.first);
 				Player p = l.front();
 				cout << "||| " << p.getTeamName() << " ||| " << l.size() <<
-				" in roster" << endl;
+				" in roster ||| " << p.getWins() << "/" << GAMESMEASURED << " won" << endl;
 				for (Player p : l) {
 					cout << p.getName() << " #" << p.getPlayerNum() << " Age:" << p.getAge() << endl;
 				}
