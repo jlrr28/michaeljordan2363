@@ -293,16 +293,20 @@ void printSet(multiset<comparator> pS) {
 }
 
 void sortStatsMenu(vector<Player> pV) {
-	cout << "|||SELECT STAT TO SORT BY|||" << endl;
-	cout << "[PTS][FG][3PTS][FT][REB][AST][STL][BLK][TO][PF]" << endl;
+	cout << "                      |||SELECT STAT TO SORT BY|||" << endl;
+	cout << "           [PTS][FG][3PTS][FT][REB][AST][STL][BLK][TO][PF]" << endl;
 	cout << "TYPE a IN FRONT FOR AVERAGES || TYPE t IN FRONT FOR TOTALS || X TO QUIT" << endl;
-
-
-
-
-	printSet(setTotalPTS(pV));
-
-
+	cin.ignore();
+	string choice;
+	getline(cin, choice);
+	if (choice == "aPTS") printSet(setAveragePTS(pV));
+	if (choice == "aFG") printSet(setPercentageFG(pV));
+	if (choice == "a3PTS") printSet(setPercentage3PTS(pV));
+	if (choice == "aFT") printSet(setPercentageFT(pV));
+	if (choice == "aREB") printSet(setAverageREB(pV));
+	if (choice == "aAST") printSet(setAverageAST(pV));
+	if (choice == "aSTL") printSet(setAverageSTL(pV));
+	if (choice == "aBLK") printSet(setAverageBLK(pV));
 
 }
 
