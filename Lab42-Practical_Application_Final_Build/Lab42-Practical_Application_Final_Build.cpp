@@ -292,16 +292,54 @@ void printSet(multiset<comparator> pS) {
 	}
 }
 
+void sortStatsMenu(vector<Player> pV) {
+	cout << "|||SELECT STAT TO SORT BY|||" << endl;
+	cout << "[PTS][FG][3PTS][FT][REB][AST][STL][BLK][TO][PF]" << endl;
+	cout << "TYPE a IN FRONT FOR AVERAGES || TYPE t IN FRONT FOR TOTALS || X TO QUIT" << endl;
+
+
+
+
+	printSet(setTotalPTS(pV));
+
+
+
+}
+
 void leaderBoardMenu(vector<Player> pV, map<int, list<Player>> pH) {
 	vector<vector<Player>> vVector;
 	vVector.push_back(pV);
 	vector<Player> customVector;
 
+	int choice = 0;
+	cout << "[1]Leaderboard all Players\n" << "[2]Custom Leaderboard\n"
+	<< "[3]Leave Menu\n";
+	choice = menuInput(3);
+	switch (choice) {
+	case 1: {
+		sortStatsMenu(vVector.at(0));
+		break;
+	}
+	case 2: {
+
+		break;
+	}
+	case 3: {
+		break;
+	}
+	default:
+		break;
+
+	}
 
 
-	printSetTotals(setTotalPTS(vVector.at(0)));
+
+
 
 }
+
+
+
 
 int main()
 {
@@ -445,7 +483,7 @@ int main()
 			break;
 		}
 		case 4:
-			leaderBoardMenu(playerVec, playerHash, teamMap);
+			leaderBoardMenu(playerVec, playerHash);
 			break;
 		case 5:
 			//
