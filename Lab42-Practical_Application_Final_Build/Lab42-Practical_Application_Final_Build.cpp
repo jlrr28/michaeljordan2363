@@ -322,7 +322,6 @@ void sortStatsMenu(vector<Player> pV) {
 		if (choice == "tBLK") printSet(setTotalBLK(pV));
 		if (choice == "tTO") printSet(setTotalTO(pV));
 		if (choice == "tPF") printSet(setTotalPF(pV));
-		else cout << "invalid" << endl;
 	}
 
 }
@@ -551,7 +550,11 @@ int menuInput(int i) {
 	int in = 0;
 	while (in < 1 || in > i) {
 		cout << "Choose: ";
-		cin >> in;
+		while (!(cin >> in)) {
+			cout << "Invalid input, choose a number" << endl;
+			cin.clear();
+			cin.ignore(10000, '\n');
+		}
 		if (in < 1 || in > i)
 			cout << "Invalid input\n" << endl;
 	}
