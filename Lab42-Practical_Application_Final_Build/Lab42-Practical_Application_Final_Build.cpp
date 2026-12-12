@@ -341,7 +341,7 @@ void leaderBoardMenu(vector<Player> pV, map<int, list<Player>> pH) {
 		break;
 	}
 	case 2: {
-
+		 
 		break;
 	}
 	case 3: {
