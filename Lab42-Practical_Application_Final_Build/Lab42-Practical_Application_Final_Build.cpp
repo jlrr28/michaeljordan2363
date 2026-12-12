@@ -268,13 +268,6 @@ void printPlayerComparison(Player p1, Player p2) {
 
 }
 
-void printSetAverages(multiset<comparator> pS) {
-	cout << setprecision(3);
-	for (auto value : pS) {
-		cout << value.y << " " << value.name << endl;
-	}
-}
-
 void printSetTwoValues(multiset<comparator> pS) {
 	cout << setprecision(3);
 	for (auto value : pS) {
@@ -289,6 +282,13 @@ void printSet(multiset<comparator> pS) {
 	}
 }
 
+void printSetPercentages(multiset<comparator> pS) {
+	cout << setprecision(3);
+	for (auto value : pS) {
+		cout << value.y << "%||" << value.name << endl;
+	}
+}
+
 void sortStatsMenu(vector<Player> pV) {
 	cout << "                      |||SELECT STAT TO SORT BY|||" << endl;
 	cout << "           [PTS][FG][3PTS][FT][REB][AST][STL][BLK][TO][PF]" << endl;
@@ -297,10 +297,13 @@ void sortStatsMenu(vector<Player> pV) {
 	while (choice != "X") {
 		cout << "TYPE aSTAT IN FRONT FOR AVERAGES || TYPE tSTAT IN FRONT FOR TOTALS || X TO QUIT" << endl;
 		getline(cin, choice); 
-		if (choice == "aPTS") printSet(setAveragePTS(pV));
-		if (choice == "aFG") printSet(setPercentageFG(pV));
-		if (choice == "a3PTS") printSet(setPercentage3PTS(pV));
-		if (choice == "aFT") printSet(setPercentageFT(pV));
+		if (choice == "aPTS")
+			cout << "AVERAGE POINTS PER GAMES\n"; printSet(setAveragePTS(pV));
+		if (choice == "aFG") 
+			cout << "||AVERAGE FIELD GOALS||\n"; printSetPercentages(setPercentageFG(pV));
+			
+		if (choice == "a3PTS") printSetPercentages(setPercentage3PTS(pV));
+		if (choice == "aFT") printSetPercentages(setPercentageFT(pV));
 		if (choice == "aREB") printSet(setAverageREB(pV));
 		if (choice == "aAST") printSet(setAverageAST(pV));
 		if (choice == "aSTL") printSet(setAverageSTL(pV));
