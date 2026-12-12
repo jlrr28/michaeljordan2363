@@ -16,8 +16,6 @@
 #include "NBAStatSets.h"
 using namespace std;
 
-//const int GAMESMEASURED = 10;
-
 int gen_hash_index(string str) {
 	int aSum = 0;
 	for (int i = 0; i < str.length(); i++) {
@@ -193,7 +191,6 @@ void inputPlayers(vector<Player>& pV, map<string, list<Player>>& tM, map<int, li
 
 Player playerSearch(map<int, list<Player>>pH) {
 
-	//cin.ignore();
 	string s;
 	cout << "Enter Name (Case Doesn't Matter)" << endl;
 	getline(cin, s);
@@ -202,11 +199,9 @@ Player playerSearch(map<int, list<Player>>pH) {
 	auto it = pH.find(searchKey);
 	Player p;
 	if (it != pH.end()) {
-		//cout << "Found key " << s << " , outputting contents." << endl;
 		auto findList = pH.at(searchKey);
 		for (auto it : findList) {
 			if (lower(it.getName()) == lower(s)) {
-				//cout << it.getName() << endl;
 				return it;
 			}
 			else cout << "Player " << s << " not found. Check Spelling." << endl;
@@ -280,7 +275,7 @@ void printSetAverages(multiset<comparator> pS) {
 	}
 }
 
-void printSetTwoValue(multiset<comparator> pS) {
+void printSetTwoValues(multiset<comparator> pS) {
 	cout << setprecision(3);
 	for (auto value : pS) {
 		cout << value.y << "/" << value.x << "||" << value.name << endl;
@@ -314,9 +309,9 @@ void sortStatsMenu(vector<Player> pV) {
 		if (choice == "aPF") printSet(setAveragePF(pV));
 	
 		if (choice == "tPTS") printSet(setTotalPTS(pV));
-		if (choice == "tFG") printSet(setTotalFG(pV));
-		if (choice == "t3PTS") printSet(setTotal3PTS(pV));
-		if (choice == "tFT") printSet(setTotalFT(pV));
+		if (choice == "tFG") printSetTwoValues(setTotalFG(pV));
+		if (choice == "t3PTS") printSetTwoValues(setTotal3PTS(pV));
+		if (choice == "tFT") printSetTwoValues(setTotalFT(pV));
 		if (choice == "tREB") printSet(setTotalREB(pV));
 		if (choice == "tAST") printSet(setTotalAST(pV));
 		if (choice == "tSTL") printSet(setTotalSTL(pV));
