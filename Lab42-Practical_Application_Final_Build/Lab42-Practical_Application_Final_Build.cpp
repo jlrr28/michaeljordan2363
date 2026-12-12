@@ -401,8 +401,10 @@ int main()
 	vector<string> playerFiles = { "VWembanyama10.txt", "SCastle10.txt", "DVassel.txt", "DHarper.txt",
 	"DFox.txt", "GSantos.txt", "BPodziemski.txt", "Curry.txt", "DGreen.txt", "YLendeborg.txt",
 	"JSmithJr.txt", "ASengun.txt", "FVanVleet.txt", "KDurant.txt", "AThompson.txt", "JLaravia.txt",
-	"LDoncic10.txt", "WKessler.txt", "AReaves.txt", "MThybulle.txt", "TMaxey.txt", "VEdgcombe.txt"
-	"JEmbiid.txt", "JBrown.txt", "LJames.txt"};
+	"LDoncic10.txt", "WKessler.txt", "AReaves.txt", "MThybulle.txt", "TMaxey.txt", "VEdgecombe.txt",
+	"JEmbiid.txt", "JBrown.txt", "LJames.txt", "DAcuff.txt", "DHunter.txt", "DSabonis.txt", "KMurray.txt",
+	"ZLaVine.txt","JTatum.txt","PGeorge.txt","JWalsh.txt","DWhite.txt","NQueta.txt","GAntetokounmpo.txt",
+	"KThompson.txt", "DMitchell.txt", "AWiggins.txt","BAdebayo.txt"};
 
 	vector<Player> playerVec;
 	map<string, list<Player>> teamMap;
