@@ -308,13 +308,14 @@ public:
 	}
 
 	bool operator< (const Player& other) const {
-		return age < other.age;
+		return age > other.age;
 	}
 
 };
 
 
 //Total Sets 
+
 multiset<comparator> setTotalMIN(vector<Player> pV) {
 	multiset<comparator> playerSet;
 	for (int i = 0; i < pV.size(); i++) {
@@ -535,5 +536,16 @@ multiset<comparator> setAveragePF(vector<Player> pV) {
 	}
 	return playerSet;
 }
+
+//Miscelaunueos
+multiset<Player> setSortAGE(vector<Player> pV) {
+	multiset<Player> playerSet;
+	for (int i = 0; i < pV.size(); i++) {
+		Player p = pV.at(i);
+		playerSet.insert(p);
+	}
+	return playerSet;
+}
+
 
 #endif

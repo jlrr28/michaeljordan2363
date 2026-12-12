@@ -293,9 +293,12 @@ void sortStatsMenu(vector<Player> pV) {
 	//cin.ignore();
 	string choice;
 	while (choice != "X") {
-		cout << "         [MIN][PTS][FG][3PTS][FT][REB][AST][STL][BLK][TO][PF]" << endl;
+		cout << "         [MIN][PTS][FG][3PTS][FT][REB][AST][STL][BLK][TO][PF]      [AGE]" << endl;
 		cout << "TYPE aSTAT IN FRONT FOR AVERAGES || TYPE tSTAT IN FRONT FOR TOTALS || X TO QUIT" << endl;
 		getline(cin, choice); 
+		if (choice == "aMIN")
+		{cout << "\n||  OLDEST  ||\n"; printSet(setSortAGE(pV));}
+		
 		if (choice == "aMIN")
 		{cout << "\n||AVERAGE MINUTES PER GAMES||\n"; printSet(setAverageMIN(pV));}
 		if (choice == "aPTS")
