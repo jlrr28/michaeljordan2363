@@ -297,11 +297,13 @@ void sortStatsMenu(vector<Player> pV) {
 	//cin.ignore();
 	string choice;
 	while (choice != "X") {
-		cout << "           [PTS][FG][3PTS][FT][REB][AST][STL][BLK][TO][PF]" << endl;
+		cout << "         [MIN][PTS][FG][3PTS][FT][REB][AST][STL][BLK][TO][PF]" << endl;
 		cout << "TYPE aSTAT IN FRONT FOR AVERAGES || TYPE tSTAT IN FRONT FOR TOTALS || X TO QUIT" << endl;
 		getline(cin, choice); 
+		if (choice == "aMIN")
+		{cout << "\n||AVERAGE MINUTES PER GAMES||\n"; printSet(setAverageMIN(pV));}
 		if (choice == "aPTS")
-		{cout << "\nAVERAGE POINTS PER GAMES\n"; printSet(setAveragePTS(pV));}
+		{cout << "\n||AVERAGE POINTS PER GAMES||\n"; printSet(setAveragePTS(pV));}
 		if (choice == "aFG")
 		{cout << "\n||FIELD GOALS PERCENTAGE||\n"; printSetPercentages(setPercentageFG(pV));}
 		if (choice == "a3PTS") 
@@ -317,10 +319,12 @@ void sortStatsMenu(vector<Player> pV) {
 		if (choice == "aBLK") 
 		{cout << "\n||AVERAGE BLOCKS||\n"; printSet(setAverageBLK(pV));}
 		if (choice == "aTO") 
-		{cout << "\n||AVERAGE TO||\n"; printSet(setAverageTO(pV));}
+		{cout << "\n||AVERAGE TURN OVERS||\n"; printSet(setAverageTO(pV));}
 		if (choice == "aPF") 
 		{cout << "\n||AVERAGE PERSONAL FOULS||\n"; printSet(setAveragePF(pV));}
 	
+		if (choice == "tMIN")
+		{cout << "\n||TOTAL MINUTES||\n"; printSet(setTotalMIN(pV));}
 		if (choice == "tPTS") 
 		{cout << "\n||TOTAL POINTS||\n"; printSet(setTotalPTS(pV));}
 		if (choice == "tFG")
@@ -396,15 +400,12 @@ void leaderBoardMenu(vector<Player> pV, map<int, list<Player>> pH) {
 	}
 }
 
-
-
-
 int main()
 {
 	vector<string> playerFiles = { "VWembanyama10.txt", "SCastle10.txt", "DVassel.txt", "DHarper.txt",
 	"DFox.txt", "GSantos.txt", "BPodziemski.txt", "Curry.txt", "DGreen.txt", "YLendeborg.txt",
 	"JSmithJr.txt", "ASengun.txt", "FVanVleet.txt", "KDurant.txt", "AThompson.txt", "JLaravia.txt",
-	"LDoncic10.txt", "WKessler.txt", "AReaves.txt", "MThybulle.txt", "testPlayer.txt" };
+	"LDoncic10.txt", "WKessler.txt", "AReaves.txt", "MThybulle.txt"};
 
 	vector<Player> playerVec;
 	map<string, list<Player>> teamMap;
@@ -415,7 +416,7 @@ int main()
 	}
 
 	cout << playerVec.size() << " players input" << endl;
-	cout << "NBA STATS PROGRAM" << endl;
+	cout << "NBA STATS PROGRAM:" << GAMESMEASURED << " MEASURED" << endl;
 
 	int input = 0;
 	while (input != 6) {

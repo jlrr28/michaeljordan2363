@@ -143,6 +143,11 @@ public:
 
 	//Totals
 
+	int totalMIN() {
+		int total = accumulate(Games.begin(), Games.end(), 0, [](int a, Game& g) { return a + g.MIN; });
+		return total;
+	}
+
 	int totalPTS() {
 		int total = accumulate(Games.begin(), Games.end(), 0, [](int a, Game& g) { return a + g.PTS; });
 		return total;
@@ -302,6 +307,16 @@ public:
 
 
 //Total Sets 
+multiset<comparator> setTotalMIN(vector<Player> pV) {
+	multiset<comparator> playerSet;
+	for (int i = 0; i < pV.size(); i++) {
+		Player p = pV.at(i);
+		comparator sort(p.getName(), p.totalMIN());
+		playerSet.insert(sort);
+	}
+	return playerSet;
+}
+
 multiset<comparator> setTotalPTS(vector<Player> pV) {
 	multiset<comparator> playerSet;
 	for (int i = 0; i < pV.size(); i++) {
@@ -403,6 +418,16 @@ multiset<comparator> setTotalPF(vector<Player> pV) {
 }
 
 //Average and Percentage Sets 
+multiset<comparator> setAverageMIN(vector<Player> pV) {
+	multiset<comparator> playerSet;
+	for (int i = 0; i < pV.size(); i++) {
+		Player p = pV.at(i);
+		comparator sort(p.getName(), p.averagePTS());
+		playerSet.insert(sort);
+	}
+	return playerSet;
+}
+
 multiset<comparator> setAveragePTS(vector<Player> pV) {
 	multiset<comparator> playerSet;
 	for (int i = 0; i < pV.size(); i++) {
