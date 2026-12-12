@@ -298,29 +298,48 @@ void sortStatsMenu(vector<Player> pV) {
 		cout << "TYPE aSTAT IN FRONT FOR AVERAGES || TYPE tSTAT IN FRONT FOR TOTALS || X TO QUIT" << endl;
 		getline(cin, choice); 
 		if (choice == "aPTS")
-			cout << "AVERAGE POINTS PER GAMES\n"; printSet(setAveragePTS(pV));
+		{
+			cout << "\nAVERAGE POINTS PER GAMES\n"; printSet(setAveragePTS(pV));
+		}
 		if (choice == "aFG") 
-			cout << "||AVERAGE FIELD GOALS||\n"; printSetPercentages(setPercentageFG(pV));
-			
-		if (choice == "a3PTS") printSetPercentages(setPercentage3PTS(pV));
-		if (choice == "aFT") printSetPercentages(setPercentageFT(pV));
-		if (choice == "aREB") printSet(setAverageREB(pV));
-		if (choice == "aAST") printSet(setAverageAST(pV));
-		if (choice == "aSTL") printSet(setAverageSTL(pV));
-		if (choice == "aBLK") printSet(setAverageBLK(pV));
-		if (choice == "aTO") printSet(setAverageTO(pV));
-		if (choice == "aPF") printSet(setAveragePF(pV));
+			cout << "\n||FIELD GOALS PERCENTAGE||\n"; printSetPercentages(setPercentageFG(pV));
+		if (choice == "a3PTS") 
+			cout << "\n||3 POINTER PERCENTAGE||\n"; printSetPercentages(setPercentage3PTS(pV));
+		if (choice == "aFT") 
+			cout << "\n||FREE THROW PERCENTAGE||\n"; printSetPercentages(setPercentageFT(pV));
+		if (choice == "aREB") 
+			cout << "\n||AVERAGE REBOUNDS||\n"; printSet(setAverageREB(pV));
+		if (choice == "aAST") 
+			cout << "\n||AVERAGE ASSISTS||\n"; printSet(setAverageAST(pV));
+		if (choice == "aSTL") 
+			cout << "\n||AVERAGE STEALS||\n"; printSet(setAverageSTL(pV));
+		if (choice == "aBLK") 
+			cout << "\n||AVERAGE BLOCKS||\n"; printSet(setAverageBLK(pV));
+		if (choice == "aTO") 
+			cout << "\n||AVERAGE TO||\n"; printSet(setAverageTO(pV));
+		if (choice == "aPF") 
+			cout << "\n||AVERAGE PERSONAL FOULS||\n"; printSet(setAveragePF(pV));
 	
-		if (choice == "tPTS") printSet(setTotalPTS(pV));
-		if (choice == "tFG") printSetTwoValues(setTotalFG(pV));
-		if (choice == "t3PTS") printSetTwoValues(setTotal3PTS(pV));
-		if (choice == "tFT") printSetTwoValues(setTotalFT(pV));
-		if (choice == "tREB") printSet(setTotalREB(pV));
-		if (choice == "tAST") printSet(setTotalAST(pV));
-		if (choice == "tSTL") printSet(setTotalSTL(pV));
-		if (choice == "tBLK") printSet(setTotalBLK(pV));
-		if (choice == "tTO") printSet(setTotalTO(pV));
-		if (choice == "tPF") printSet(setTotalPF(pV));
+		if (choice == "tPTS") 
+			cout << "\n||TOTAL POINTS||\n"; printSet(setTotalPTS(pV));
+		if (choice == "tFG")
+			cout << "\n||TOTAL FIELD GOALS||\n"; printSetTwoValues(setTotalFG(pV));
+		if (choice == "t3PTS")
+			cout << "\n||TOTAL THREE POINTERS||\n"; printSetTwoValues(setTotal3PTS(pV));
+		if (choice == "tFT") 
+			cout << "\n||TOTAL FREE THROWS||\n"; printSetTwoValues(setTotalFT(pV));
+		if (choice == "tREB") 
+			cout << "\n||TOTAL REBOUNDS||\n"; printSet(setTotalREB(pV));
+		if (choice == "tAST") 
+			cout << "\n||TOTAL ASSISTS||\n"; printSet(setTotalAST(pV));
+		if (choice == "tSTL") 
+			cout << "\n||TOTAL STEALS||\n"; printSet(setTotalSTL(pV));
+		if (choice == "tBLK") 
+			cout << "\n||TOTAL BLOCKS||\n"; printSet(setTotalBLK(pV));
+		if (choice == "tTO") 
+			cout << "\n||TOTAL TURN OVERS||\n"; printSet(setTotalTO(pV));
+		if (choice == "tPF") 
+			cout << "\n||TOTAL PERSONAL FOULS||\n"; printSet(setTotalPF(pV));
 	}
 
 }
