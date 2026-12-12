@@ -278,25 +278,28 @@ void printSetAverages(multiset<comparator> pS) {
 	}
 }
 
-void printSetTwoValueTotals(multiset<comparator> pS) {
+void printSetTwoValue(multiset<comparator> pS) {
 	cout << setprecision(3);
 	for (auto value : pS) {
 		cout << value.y << "/" << value.x << "||" << value.name << endl;
 	}
 }
 
-void printSetTotals(multiset<comparator> pS) {
+void printSet(multiset<comparator> pS) {
 	cout << setprecision(3);
 	for (auto value : pS) {
 		cout << value.y << "||" << value.name << endl;
 	}
 }
 
-void leaderBoardMenu(vector<Player> pV) {
+void leaderBoardMenu(vector<Player> pV, map<int, list<Player>> pH) {
+	vector<vector<Player>> vVector;
+	vVector.push_back(pV);
+	vector<Player> customVector;
 
- 
 
-	printSetTotals(setTotalPTS(pV));
+
+	printSetTotals(setTotalPTS(vVector.at(0)));
 
 }
 
@@ -442,7 +445,7 @@ int main()
 			break;
 		}
 		case 4:
-			leaderBoardMenu(playerVec);
+			leaderBoardMenu(playerVec, playerHash, teamMap);
 			break;
 		case 5:
 			//

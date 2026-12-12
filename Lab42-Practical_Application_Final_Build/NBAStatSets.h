@@ -304,7 +304,6 @@ public:
 //Total Sets 
 multiset<comparator> setTotalPTS(vector<Player> pV) {
 	multiset<comparator> playerSet;
-	cout << "TOTAL 3 POINT LEADER BOARD" << endl;
 	for (int i = 0; i < pV.size(); i++) {
 		Player p = pV.at(i);
 		comparator sort(p.getName(), p.totalPTS());
@@ -315,7 +314,6 @@ multiset<comparator> setTotalPTS(vector<Player> pV) {
 
 multiset<comparator> setTotalFG(vector<Player> pV) {
 	multiset<comparator> playerSet;
-	cout << "TOTAL 3 POINT LEADER BOARD" << endl;
 	for (int i = 0; i < pV.size(); i++) {
 		Player p = pV.at(i);
 		comparator sort(p.getName(), p.totalFGmade(), p.totalFGattempt());
@@ -326,7 +324,6 @@ multiset<comparator> setTotalFG(vector<Player> pV) {
 
 multiset<comparator> setTotal3Points(vector<Player> pV) {
 	multiset<comparator> playerSet;
-	cout << "TOTAL 3 POINT LEADER BOARD" << endl;
 	for (int i = 0; i < pV.size(); i++) {
 		Player p = pV.at(i);
 		comparator sort(p.getName(), p.total3PTSmade(), p.total3PTSattempt());
@@ -337,7 +334,6 @@ multiset<comparator> setTotal3Points(vector<Player> pV) {
 
 multiset<comparator> setTotalFT(vector<Player> pV) {
 	multiset<comparator> playerSet;
-	cout << "TOTAL 3 POINT LEADER BOARD" << endl;
 	for (int i = 0; i < pV.size(); i++) {
 		Player p = pV.at(i);
 		comparator sort(p.getName(), p.totalFTmade(), p.totalFTattempt());
@@ -348,7 +344,6 @@ multiset<comparator> setTotalFT(vector<Player> pV) {
 
 multiset<comparator> setTotalREB(vector<Player> pV) {
 	multiset<comparator> playerSet;
-	cout << "TOTAL 3 POINT LEADER BOARD" << endl;
 	for (int i = 0; i < pV.size(); i++) {
 		Player p = pV.at(i);
 		comparator sort(p.getName(), p.totalREB());
@@ -359,7 +354,6 @@ multiset<comparator> setTotalREB(vector<Player> pV) {
 
 multiset<comparator> setTotalAST(vector<Player> pV) {
 	multiset<comparator> playerSet;
-	cout << "TOTAL 3 POINT LEADER BOARD" << endl;
 	for (int i = 0; i < pV.size(); i++) {
 		Player p = pV.at(i);
 		comparator sort(p.getName(), p.totalAST());
@@ -370,7 +364,6 @@ multiset<comparator> setTotalAST(vector<Player> pV) {
 
 multiset<comparator> setTotalSTL(vector<Player> pV) {
 	multiset<comparator> playerSet;
-	cout << "TOTAL 3 POINT LEADER BOARD" << endl;
 	for (int i = 0; i < pV.size(); i++) {
 		Player p = pV.at(i);
 		comparator sort(p.getName(), p.totalSTL());
@@ -381,7 +374,6 @@ multiset<comparator> setTotalSTL(vector<Player> pV) {
 
 multiset<comparator> setTotalBLK(vector<Player> pV) {
 	multiset<comparator> playerSet;
-	cout << "TOTAL 3 POINT LEADER BOARD" << endl;
 	for (int i = 0; i < pV.size(); i++) {
 		Player p = pV.at(i);
 		comparator sort(p.getName(), p.totalBLK());
@@ -392,7 +384,6 @@ multiset<comparator> setTotalBLK(vector<Player> pV) {
 
 multiset<comparator> setTotalTO(vector<Player> pV) {
 	multiset<comparator> playerSet;
-	cout << "TOTAL 3 POINT LEADER BOARD" << endl;
 	for (int i = 0; i < pV.size(); i++) {
 		Player p = pV.at(i);
 		comparator sort(p.getName(), p.totalTO());
@@ -403,7 +394,6 @@ multiset<comparator> setTotalTO(vector<Player> pV) {
 
 multiset<comparator> setTotalPF(vector<Player> pV) {
 	multiset<comparator> playerSet;
-	cout << "TOTAL 3 POINT LEADER BOARD" << endl;
 	for (int i = 0; i < pV.size(); i++) {
 		Player p = pV.at(i);
 		comparator sort(p.getName(), p.totalPF());
@@ -412,10 +402,9 @@ multiset<comparator> setTotalPF(vector<Player> pV) {
 	return playerSet;
 }
 
-//Average Sets 
+//Average and Percentage Sets 
 multiset<comparator> setAveragePTS(vector<Player> pV) {
 	multiset<comparator> playerSet;
-	cout << "TOTAL 3 POINT LEADER BOARD" << endl;
 	for (int i = 0; i < pV.size(); i++) {
 		Player p = pV.at(i);
 		comparator sort(p.getName(), p.averagePTS());
@@ -424,5 +413,94 @@ multiset<comparator> setAveragePTS(vector<Player> pV) {
 	return playerSet;
 }
 
+multiset<comparator> setPercentageFG(vector<Player> pV) {
+	multiset<comparator> playerSet;
+	for (int i = 0; i < pV.size(); i++) {
+		Player p = pV.at(i);
+		comparator sort(p.getName(), p.FGpercentage());
+		playerSet.insert(sort);
+	}
+	return playerSet;
+}
+
+multiset<comparator> setPercentage3PTS(vector<Player> pV) {
+	multiset<comparator> playerSet;
+	for (int i = 0; i < pV.size(); i++) {
+		Player p = pV.at(i);
+		comparator sort(p.getName(), p.ThreePTpercentage());
+		playerSet.insert(sort);
+	}
+	return playerSet;
+}
+
+multiset<comparator> setPercentageFT(vector<Player> pV) {
+	multiset<comparator> playerSet;
+	for (int i = 0; i < pV.size(); i++) {
+		Player p = pV.at(i);
+		comparator sort(p.getName(), p.FTpercentage());
+		playerSet.insert(sort);
+	}
+	return playerSet;
+}
+
+multiset<comparator> setAverageREB(vector<Player> pV) {
+	multiset<comparator> playerSet;
+	for (int i = 0; i < pV.size(); i++) {
+		Player p = pV.at(i);
+		comparator sort(p.getName(), p.averageREB());
+		playerSet.insert(sort);
+	}
+	return playerSet;
+}
+
+multiset<comparator> setAverageAST(vector<Player> pV) {
+	multiset<comparator> playerSet;
+	for (int i = 0; i < pV.size(); i++) {
+		Player p = pV.at(i);
+		comparator sort(p.getName(), p.averageAST());
+		playerSet.insert(sort);
+	}
+	return playerSet;
+}
+
+multiset<comparator> setAverageSTL(vector<Player> pV) {
+	multiset<comparator> playerSet;
+	for (int i = 0; i < pV.size(); i++) {
+		Player p = pV.at(i);
+		comparator sort(p.getName(), p.averageSTL());
+		playerSet.insert(sort);
+	}
+	return playerSet;
+}
+
+multiset<comparator> setAverageBLK(vector<Player> pV) {
+	multiset<comparator> playerSet;
+	for (int i = 0; i < pV.size(); i++) {
+		Player p = pV.at(i);
+		comparator sort(p.getName(), p.averageBLK());
+		playerSet.insert(sort);
+	}
+	return playerSet;
+}
+
+multiset<comparator> setAverageTO(vector<Player> pV) {
+	multiset<comparator> playerSet;
+	for (int i = 0; i < pV.size(); i++) {
+		Player p = pV.at(i);
+		comparator sort(p.getName(), p.averageTO());
+		playerSet.insert(sort);
+	}
+	return playerSet;
+}
+
+multiset<comparator> setAveragePF(vector<Player> pV) {
+	multiset<comparator> playerSet;
+	for (int i = 0; i < pV.size(); i++) {
+		Player p = pV.at(i);
+		comparator sort(p.getName(), p.averagePF());
+		playerSet.insert(sort);
+	}
+	return playerSet;
+}
 
 #endif
