@@ -295,7 +295,7 @@ void printSet(multiset<comparator> pS) {
 void sortStatsMenu(vector<Player> pV) {
 	cout << "                      |||SELECT STAT TO SORT BY|||" << endl;
 	cout << "           [PTS][FG][3PTS][FT][REB][AST][STL][BLK][TO][PF]" << endl;
-	cin.ignore();
+	//cin.ignore();
 	string choice;
 	while (choice != "X") {
 		cout << "TYPE aSTAT IN FRONT FOR AVERAGES || TYPE tSTAT IN FRONT FOR TOTALS || X TO QUIT" << endl;
@@ -328,7 +328,7 @@ void sortStatsMenu(vector<Player> pV) {
 
 void leaderBoardMenu(vector<Player> pV, map<int, list<Player>> pH) {
 	vector<vector<Player>> vVector;
-	vVector.push_back(pV);
+	//vVector.push_back(pV);
 	vector<Player> customVector;
 
 	int choice = 0;
@@ -337,11 +337,20 @@ void leaderBoardMenu(vector<Player> pV, map<int, list<Player>> pH) {
 	choice = menuInput(3);
 	switch (choice) {
 	case 1: {
-		sortStatsMenu(vVector.at(0));
+		cin.ignore();
+		sortStatsMenu(pV);
 		break;
 	}
 	case 2: {
-		 
+		cout << "enter player to leader board" << endl;
+		cin.ignore();
+		customVector.push_back(playerSearch(pH));
+		customVector.push_back(playerSearch(pH));
+		customVector.push_back(playerSearch(pH));
+		
+		//vVector.push_back(customVector);
+		sortStatsMenu(customVector);
+
 		break;
 	}
 	case 3: {
