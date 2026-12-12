@@ -465,19 +465,26 @@ int main()
 			leaderBoardMenu(playerVec, playerHash);
 			break;
 		case 5: {
-
-
-
-		}
-			//
-			cout << "coming soon" << endl;
+			for (auto key : teamMap) {
+				list<Player> l = teamMap.at(key.first);
+				Player p = l.front();
+				cout << "||| " << p.getTeamName() << " ||| " << l.size() <<
+				" in roster" << endl;
+				for (Player p : l) {
+					cout << p.getName() << " #" << p.getPlayerNum() << " Age:" << p.getAge() << endl;
+				}
+				cout << endl;
+			}
 			break;
+		}
+
 
 		default: break;
 
 		}
 	}
 
+	cout << "bye" << endl;
 	return 0;
 
 }
