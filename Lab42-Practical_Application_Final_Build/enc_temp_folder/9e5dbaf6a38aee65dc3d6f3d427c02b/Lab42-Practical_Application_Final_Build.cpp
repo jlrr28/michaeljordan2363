@@ -197,6 +197,7 @@ void playerMenu(Player p) {
 			break;
 
 		}
+		choice = 0;
 	}
 }
 

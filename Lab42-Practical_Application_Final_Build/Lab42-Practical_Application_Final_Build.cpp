@@ -181,6 +181,7 @@ void playerMenu(Player p) {
 			cout << p.getName() << " Pick Game 1 to " << GAMESMEASURED << endl;
 			choice = menuInput(GAMESMEASURED);
 			p.printGameStats(choice - 1);
+			choice = 0;
 			break;
 		}
 		case 2: {
@@ -197,7 +198,7 @@ void playerMenu(Player p) {
 			break;
 
 		}
-		choice = 0;
+
 	}
 }
 
