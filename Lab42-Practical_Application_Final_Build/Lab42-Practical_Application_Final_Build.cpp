@@ -69,7 +69,8 @@ void playerMenu(Player p) {
 void teamMenu(list<Player> t) {
 	Player first = t.front();
 	cout << "|| " << first.getAbreviation() << " || " << first.getTeamName() << " || "
-		<< t.size() << " player input to roster ||\n";
+	<< t.size() << " players in roster || Games won " << first.getWins() << "/"
+	<< GAMESMEASURED << endl;
 	int choice = 0;
 	while (choice != 4) {
 		cout << "[1]Print Roster\n" << "[2]Pick Game\n"
@@ -212,14 +213,11 @@ Player playerSearch(map<int, list<Player>>pH) {
 }
 
 void printPlayerComparison(Player p1, Player p2) {
+	
 	string chk = "\xfb";
-	string stringLength = p1.getName();
-	int spaces = stringLength.size();
-	cout << spaces << endl;
-	//string space = setw(spaces.size());
-	//cout << setfill(' ') << setw(spaces) <<  "BBB" << "\n";
+	
 	cout << p1.getName() << " || " << p2.getName() << endl;
-
+	cout << setprecision(3);
 	cout << " MIN: ";
 	if (p1.averageMIN() > p2.averageMIN()) cout << chk << p1.averageMIN() << " || " << p2.averageMIN() << endl;
 	else cout << " " << p1.averageMIN() << " || " << p2.averageMIN() << chk << endl;
@@ -229,7 +227,6 @@ void printPlayerComparison(Player p1, Player p2) {
 	else cout << " " << p1.averagePTS() << " || " << p2.averagePTS() << chk << endl;
 
 	cout << " FG%: ";
-	cout << setprecision(3);
 	if (p1.FGpercentage() > p2.FGpercentage()) cout << chk << p1.FGpercentage() << " || " << p2.FGpercentage() << endl;
 	else cout << " " << p1.FGpercentage() << " || " << p2.FGpercentage() << chk << endl;
 
@@ -404,7 +401,8 @@ int main()
 	vector<string> playerFiles = { "VWembanyama10.txt", "SCastle10.txt", "DVassel.txt", "DHarper.txt",
 	"DFox.txt", "GSantos.txt", "BPodziemski.txt", "Curry.txt", "DGreen.txt", "YLendeborg.txt",
 	"JSmithJr.txt", "ASengun.txt", "FVanVleet.txt", "KDurant.txt", "AThompson.txt", "JLaravia.txt",
-	"LDoncic10.txt", "WKessler.txt", "AReaves.txt", "MThybulle.txt"};
+	"LDoncic10.txt", "WKessler.txt", "AReaves.txt", "MThybulle.txt", "TMaxey.txt", "VEdgcombe.txt"
+	"JEmbiid.txt", "JBrown.txt", "LJames.txt"};
 
 	vector<Player> playerVec;
 	map<string, list<Player>> teamMap;
@@ -469,7 +467,8 @@ int main()
 				list<Player> l = teamMap.at(key.first);
 				Player p = l.front();
 				cout << "||| " << p.getTeamName() << " ||| " << l.size() <<
-				" in roster ||| " << p.getWins() << "/" << GAMESMEASURED << " won" << endl;
+				" in roster ||| " << p.getWins() << "/" << GAMESMEASURED 
+				<< " games won |||" << endl;
 				for (Player p : l) {
 					cout << p.getName() << " #" << p.getPlayerNum() << " Age:" << p.getAge() << endl;
 				}
@@ -477,7 +476,6 @@ int main()
 			}
 			break;
 		}
-
 
 		default: break;
 
