@@ -298,8 +298,8 @@ void sortStatsMenu(vector<Player> pV) {
 	cin.ignore();
 	string choice;
 	while (choice != "X") {
-		cout << "TYPE a IN FRONT FOR AVERAGES || TYPE t IN FRONT FOR TOTALS || X TO QUIT" << endl;
-		getline(cin, choice);
+		cout << "TYPE aSTAT IN FRONT FOR AVERAGES || TYPE tSTAT IN FRONT FOR TOTALS || X TO QUIT" << endl;
+		getline(cin, choice); 
 		if (choice == "aPTS") printSet(setAveragePTS(pV));
 		if (choice == "aFG") printSet(setPercentageFG(pV));
 		if (choice == "a3PTS") printSet(setPercentage3PTS(pV));
@@ -321,7 +321,7 @@ void sortStatsMenu(vector<Player> pV) {
 		if (choice == "tBLK") printSet(setTotalBLK(pV));
 		if (choice == "tTO") printSet(setTotalTO(pV));
 		if (choice == "tPF") printSet(setTotalPF(pV));
-
+		else cout << "invalid" << endl;
 	}
 
 }
