@@ -209,6 +209,7 @@ Player playerSearch(map<int, list<Player>>pH) {
 				//cout << it.getName() << endl;
 				return it;
 			}
+			else cout << "Player " << s << " not found. Check Spelling." << endl;
 		}
 	}
 	else
@@ -397,70 +398,6 @@ int main()
 	for (int i = 0; i < playerFiles.size(); i++) {
 		inputPlayers(playerVec, teamMap, playerHash, playerFiles.at(i));
 	}
-	/*
-	cout << "PRINTING MAP CONTENTS" << endl;
-	for (auto pair : teamMap) {
-		cout << "TEAM:" << pair.first << endl;
-		for (auto player : teamMap.at(pair.first)) {
-			cout << player.getName() << endl;
-
-		}
-		cout << endl;
-	}
-
-	cout << "PRINTING PLAYER HASH CONTENTS" << endl;
-	for (auto pair : playerHash) {
-		cout << "Player Key:" << pair.first << endl;
-		for (auto player : playerHash.at(pair.first)) {
-			cout << player.getName() << endl;
-
-		}
-		cout << endl;
-	}*/
-
-	/*
-	multiset<comparator> playerSet;
-	cout << "Vector " << playerVec.size() << endl;
-	
-	
-	for (int i = 0; i < playerVec.size(); i++) {
-		Player p = playerVec.at(i);
-		comparator sort(p.getName(), p.averagePTS());
-		playerSet.insert(sort);
-	}
-
-	cout << "POINT PER GAME PERCENTAGE LEADER BOARD" << endl;
-	printSet(playerSet);
-
-
-	for (int i = 0; i < playerVec.size(); i++) {
-		Player p = playerVec.at(i);
-		comparator sort(p.getName(), p.totalPTS());
-		playerSet.insert(sort);
-	}
-
-	cout << "TOTAL POINTS LEADER BOARD: " << GAMESMEASURED << " GAMES" << endl;
-	printSet(playerSet);
-
-
-	cout << "3 POINT PERCENTAGE LEADER BOARD" << endl;
-	for (int i = 0; i < playerVec.size(); i++) {
-		Player p = playerVec.at(i);
-		comparator sort(p.getName(), p.ThreePTpercentage());
-		playerSet.insert(sort);
-	}
-
-	printSet(playerSet);
-
-	cout << "TOTAL 3 POINT LEADER BOARD" << endl;
-	for (int i = 0; i < playerVec.size(); i++) {
-		Player p = playerVec.at(i);
-		comparator sort(p.getName(), p.ThreePTpercentage());
-		playerSet.insert(sort);
-	}
-
-	printSet(playerSet);
-	*/
 
 	cout << playerVec.size() << " players input" << endl;
 	cout << "NBA STATS PROGRAM" << endl;
