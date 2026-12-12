@@ -86,6 +86,7 @@ void teamMenu(list<Player> t) {
 			break;
 		}
 		case 2: {
+			
 			cout << " Pick Game 1 to " << GAMESMEASURED << endl;
 			choice = menuInput(GAMESMEASURED);
 			cout << first.getTeamName() << " Game " << choice << " vs " << first.getOppTeamName(choice - 1) << endl;
@@ -95,7 +96,7 @@ void teamMenu(list<Player> t) {
 				cout << endl;
 				cout << setfill('-') << setw(100) << "\n";
 			}
-
+			choice = 0;
 			break;
 		}
 		case 3: {
@@ -327,8 +328,7 @@ void sortStatsMenu(vector<Player> pV) {
 }
 
 void leaderBoardMenu(vector<Player> pV, map<int, list<Player>> pH) {
-	vector<vector<Player>> vVector;
-	//vVector.push_back(pV);
+
 	vector<Player> customVector;
 
 	int choice = 0;
@@ -342,14 +342,28 @@ void leaderBoardMenu(vector<Player> pV, map<int, list<Player>> pH) {
 		break;
 	}
 	case 2: {
-		cout << "enter player to leader board" << endl;
-		cin.ignore();
-		customVector.push_back(playerSearch(pH));
-		customVector.push_back(playerSearch(pH));
-		customVector.push_back(playerSearch(pH));
-		
-		//vVector.push_back(customVector);
-		sortStatsMenu(customVector);
+		int input = 0;
+		while (input != 2) {
+			cout << "\n[1]Add player [2]Generate Leaderboard\n";
+			input = menuInput(2);
+
+			switch (input) {
+			case 1: {
+				cin.ignore();
+				Player player = playerSearch(pH);
+				if (player.getName() != "") {
+					customVector.push_back(player);
+				}
+			}
+			default:
+				break;
+			}
+		}
+		if (!customVector.empty()) {
+			cout << customVector.size() << " PLAYERS INPUT" << endl;
+			sortStatsMenu(customVector);
+		}
+		else cout << "Custom Leader Board empty" << endl;
 
 		break;
 	}
