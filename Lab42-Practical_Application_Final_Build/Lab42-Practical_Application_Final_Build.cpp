@@ -354,6 +354,7 @@ void leaderBoardMenu(vector<Player> pV, map<int, list<Player>> pH) {
 					cout << player.getName() << " added to custom leaderboard\n";
 					customVector.push_back(player);
 				}
+				break;
 			}
 			case 2: {
 				if (!customVector.empty()) {
@@ -362,7 +363,7 @@ void leaderBoardMenu(vector<Player> pV, map<int, list<Player>> pH) {
 					sortStatsMenu(customVector);
 				}
 				else cout << "Custom Leader Board empty" << endl;
-
+				break;
 			}
 			default:
 				break;
@@ -371,18 +372,9 @@ void leaderBoardMenu(vector<Player> pV, map<int, list<Player>> pH) {
 
 		break;
 	}
-	case 3: {
-		break;
-	}
 	default:
 		break;
-
 	}
-
-
-
-
-
 }
 
 
@@ -407,35 +399,22 @@ int main()
 	cout << "NBA STATS PROGRAM" << endl;
 
 	int input = 0;
-	while (input != 7) {
+	while (input != 6) {
 
 		cout << "\n[1]Player Search\n" << "[2]Compare Players\n"
-			<< "[3]Team Menu\n" << "[4]Leader Board\n" << "[5] \n";
+		<< "[3]Team Menu\n" << "[4]Leader Board\n" << "[5]Print All Teams and Players\n"
+		<< "[6]Exit program\n";
 
 		input = menuInput(7);
 
 		switch (input) {
-		case 1: {
-			/*
-			cout << "Player Search Menu (temporary, search by name when hash is implemented), pick index" << endl;
-			for (int i = 0; i < playerVec.size(); i++) {
-				Player p = playerVec.at(i);
-				cout << p.getName() << " index (" << i + 1 << ")\n";
-			}
-			//int choice = menuInput(playerVec.size());
-			*/
-			//if(playerSearch(playerHash, search))
+		case 1: {//Player Search
 			cin.ignore();
-
 			Player p = playerSearch(playerHash);
 			if (p.getName() != "") playerMenu(p);
-
-			//Player p = playerVec.at(choice - 1);
-
-			//cout << "Average points " << p.averagePTS() << endl;
 			break;
 		}
-		case 2: {
+		case 2: {//Player Comparison
 			cout << "Pick First Player" << endl;
 			cin.ignore();
 			Player player1 = playerSearch(playerHash);
@@ -444,7 +423,6 @@ int main()
 				Player player2 = playerSearch(playerHash);
 				if (player2.getName() != "") printPlayerComparison(player1, player2);
 			}
-
 			break;
 		}
 		case 3: {//Team menu
@@ -455,9 +433,8 @@ int main()
 			string search;
 			getline(cin, search);
 			auto it = teamMap.find(search);
-			//Player p;
 			if (it != teamMap.end()) {
-				cout << "Found key " << search << " " << endl;
+				//cout << "Found key " << search << " " << endl;
 				teamMenu(teamMap.at(search));
 			}
 			else

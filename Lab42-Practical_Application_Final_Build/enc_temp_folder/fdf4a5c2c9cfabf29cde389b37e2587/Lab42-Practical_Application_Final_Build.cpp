@@ -354,6 +354,7 @@ void leaderBoardMenu(vector<Player> pV, map<int, list<Player>> pH) {
 					cout << player.getName() << " added to custom leaderboard\n";
 					customVector.push_back(player);
 				}
+				break;
 			}
 			case 2: {
 				if (!customVector.empty()) {
@@ -362,10 +363,8 @@ void leaderBoardMenu(vector<Player> pV, map<int, list<Player>> pH) {
 					sortStatsMenu(customVector);
 				}
 				else cout << "Custom Leader Board empty" << endl;
-
+				break;
 			}
-			
-			
 			default:
 				break;
 			}
