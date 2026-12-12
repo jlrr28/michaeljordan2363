@@ -5,7 +5,6 @@
 #include<set>
 #include<vector>
 #include<array>
-#include<tuple>
 
 #include <algorithm>
 #include <iostream>
@@ -87,7 +86,7 @@ void teamMenu(list<Player> t) {
 			
 			cout << " Pick Game 1 to " << GAMESMEASURED << endl;
 			choice = menuInput(GAMESMEASURED);
-			cout << first.getTeamName() << " Game " << choice << " vs " << first.getOppTeamName(choice - 1) << endl;
+			cout << first.getTeamName() << "|| Game " << choice << " vs " << first.getOppTeamName(choice - 1) << endl;
 			cout << setfill('-') << setw(100) << "\n";
 			for (Player p : t) {
 				p.printStatLineSimple(choice - 1);
@@ -465,12 +464,11 @@ int main()
 		case 4:
 			leaderBoardMenu(playerVec, playerHash);
 			break;
-		case 5:
-			//
-			cout << "coming soon" << endl;
-			break;
+		case 5: {
 
-		case 6:
+
+
+		}
 			//
 			cout << "coming soon" << endl;
 			break;

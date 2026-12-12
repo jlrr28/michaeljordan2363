@@ -56,7 +56,6 @@ struct Game {
 };
 
 struct comparator {
-
 	string name;
 	int x;
 	double y;
