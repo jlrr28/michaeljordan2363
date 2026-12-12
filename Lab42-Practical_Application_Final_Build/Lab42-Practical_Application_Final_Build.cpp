@@ -295,18 +295,34 @@ void printSet(multiset<comparator> pS) {
 void sortStatsMenu(vector<Player> pV) {
 	cout << "                      |||SELECT STAT TO SORT BY|||" << endl;
 	cout << "           [PTS][FG][3PTS][FT][REB][AST][STL][BLK][TO][PF]" << endl;
-	cout << "TYPE a IN FRONT FOR AVERAGES || TYPE t IN FRONT FOR TOTALS || X TO QUIT" << endl;
 	cin.ignore();
 	string choice;
-	getline(cin, choice);
-	if (choice == "aPTS") printSet(setAveragePTS(pV));
-	if (choice == "aFG") printSet(setPercentageFG(pV));
-	if (choice == "a3PTS") printSet(setPercentage3PTS(pV));
-	if (choice == "aFT") printSet(setPercentageFT(pV));
-	if (choice == "aREB") printSet(setAverageREB(pV));
-	if (choice == "aAST") printSet(setAverageAST(pV));
-	if (choice == "aSTL") printSet(setAverageSTL(pV));
-	if (choice == "aBLK") printSet(setAverageBLK(pV));
+	while (choice != "X") {
+		cout << "TYPE a IN FRONT FOR AVERAGES || TYPE t IN FRONT FOR TOTALS || X TO QUIT" << endl;
+		getline(cin, choice);
+		if (choice == "aPTS") printSet(setAveragePTS(pV));
+		if (choice == "aFG") printSet(setPercentageFG(pV));
+		if (choice == "a3PTS") printSet(setPercentage3PTS(pV));
+		if (choice == "aFT") printSet(setPercentageFT(pV));
+		if (choice == "aREB") printSet(setAverageREB(pV));
+		if (choice == "aAST") printSet(setAverageAST(pV));
+		if (choice == "aSTL") printSet(setAverageSTL(pV));
+		if (choice == "aBLK") printSet(setAverageBLK(pV));
+		if (choice == "aTO") printSet(setAverageTO(pV));
+		if (choice == "aPF") printSet(setAveragePF(pV));
+	
+		if (choice == "tPTS") printSet(setTotalPTS(pV));
+		if (choice == "tFG") printSet(setTotalFG(pV));
+		if (choice == "t3PTS") printSet(setTotal3PTS(pV));
+		if (choice == "tFT") printSet(setTotalFT(pV));
+		if (choice == "tREB") printSet(setTotalREB(pV));
+		if (choice == "tAST") printSet(setTotalAST(pV));
+		if (choice == "tSTL") printSet(setTotalSTL(pV));
+		if (choice == "tBLK") printSet(setTotalBLK(pV));
+		if (choice == "tTO") printSet(setTotalTO(pV));
+		if (choice == "tPF") printSet(setTotalPF(pV));
+
+	}
 
 }
 

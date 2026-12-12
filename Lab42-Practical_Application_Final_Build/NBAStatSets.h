@@ -204,7 +204,7 @@ public:
 	}
 
 	int totalPF() {
-		int total = accumulate(Games.begin(), Games.end(), 0, [](int a, Game& g) { return a + g.PTS; });
+		int total = accumulate(Games.begin(), Games.end(), 0, [](int a, Game& g) { return a + g.PF; });
 		return total;
 	}
 
@@ -322,7 +322,7 @@ multiset<comparator> setTotalFG(vector<Player> pV) {
 	return playerSet;
 }
 
-multiset<comparator> setTotal3Points(vector<Player> pV) {
+multiset<comparator> setTotal3PTS(vector<Player> pV) {
 	multiset<comparator> playerSet;
 	for (int i = 0; i < pV.size(); i++) {
 		Player p = pV.at(i);
